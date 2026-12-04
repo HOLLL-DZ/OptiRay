@@ -4000,6 +4000,7 @@ window.applyPasteGroup = function () {
                 if(el) add(normRule(row.querySelector('.mt-rule-type')?.value,el.value),el);
             });
         });
+        var hideRepeats=!!document.querySelector('[name="hide_routing_duplicates"]')?.defaultChecked;
         var summaries = new Map();
         function countLabel(count, forms) {
             var last = count % 10, lastTwo = count % 100;
@@ -4009,6 +4010,7 @@ window.applyPasteGroup = function () {
         entries.forEach(matches => {
             if(matches.length < 2) return;
             var conflict = new Set(matches.map(m => m.direction)).size > 1;
+            if(hideRepeats && !conflict)return;
             var description = [...new Set(matches.map(m => m.name+' → '+(m.direction === 'blackhole' ? 'Блокировать' : m.direction)))].join('\n');
             matches.forEach(m => {
                 var info = summaries.get(m.card) || {repeat:0,conflict:0,details:new Set()};
@@ -4032,7 +4034,7 @@ window.applyPasteGroup = function () {
         entries.forEach(matches => {
             if(matches.length < 2) return;
             if(new Set(matches.map(m => m.direction)).size > 1) conflicts++;
-            else repeats++;
+            else if(!hideRepeats) repeats++;
         });
         summary.replaceChildren();
         [[repeats,'Повторы','mt-summary-repeat'],[conflicts,'Конфликты','mt-summary-conflict']].forEach(([count,label,style]) => {
@@ -6765,6 +6767,7 @@ function routingConfigSignature(kind,value){
                 }
             }
             var badge = button.querySelector('.routing-duplicate-badge');
+            if(document.querySelector('[name="hide_routing_duplicates"]')?.defaultChecked && !conflict) duplicate=false;
             if ((duplicate || notice) && !badge) {
                 badge = document.createElement('span');
                 badge.className = 'routing-duplicate-badge';

@@ -89,9 +89,9 @@
                     <div class="setting-field">
                         <label class="setting-label" for="subscription_client_profile">User-Agent:</label>
                         <select id="subscription_client_profile" aria-label="Клиент для подписки" name="subscription_client_profile" class="setting-input" style="min-width:0;max-width:100%;">
-                            <option value="happ" __UA_HAPP_SELECTED__>Happ 4.7.1 / Android 16</option>
+                            <option value="happ" __UA_HAPP_SELECTED__>Happ 4.13.0 / Android 16</option>
                             <option value="optiray" __UA_OPTIRAY_SELECTED__>OptiRay __APP_VER__ / Keenetic</option>
-                            <option value="incy" __UA_INCY_SELECTED__>Incy 3.7.0 / Android 16</option>
+                            <option value="incy" __UA_INCY_SELECTED__>Incy 4.0.4 / Android 16</option>
                         </select>
                     </div>
                     <p class="settings-description">Профиль для загрузки и обновления подписок. HWID сохраняется. Данные устройства передаются вместе с выбранным User-Agent.</p>
@@ -251,6 +251,13 @@
 <p class="settings-description" style="margin:0 0 12px;">Показывает избранные серверы первыми внутри каждой подписки при любой сортировке.</p>
 <label class="setting-label" style="display:flex;align-items:center;gap:8px;width:auto;cursor:pointer;"><input type="checkbox" id="settings_remember_server_browse" data-server-browse="__SERVER_BROWSE_STATE__" name="remember_server_browse" value="1" __REMEMBER_SERVER_BROWSE__>Сохранять отбор и сортировку серверов</label>
 <p class="settings-description" style="margin:8px 0 0;">Восстанавливает выбранный фильтр и порядок сортировки после обновления подписок и повторного открытия интерфейса. Выбор сохраняется в конфигурации OptiRay и восстанавливается в любом браузере. Поиск не сохраняется.</p>
+</div>
+<div class="settings-section-card">
+<div class="modal-section-title">Предупреждения в маршрутизации</div>
+<label class="setting-label" style="display:flex;align-items:center;gap:8px;width:auto;cursor:pointer;margin-bottom:10px;">
+<input type="checkbox" name="hide_routing_duplicates" value="1" __HIDE_ROUTING_DUPLICATES__>Скрывать повторы с одинаковым интерфейсом
+</label>
+<div style="color:var(--text-2);line-height:1.6;">Конфликты правил с разными интерфейсами отображаются всегда и требуют исправления перед сохранением.</div>
 </div>
 </section><section id="settings_panel_security" class="settings-panel" aria-label="Безопасность" hidden><div class="settings-section-card">
 <div class="modal-section-title">Безопасность</div>

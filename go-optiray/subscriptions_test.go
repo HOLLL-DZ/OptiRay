@@ -39,7 +39,7 @@ func TestFetchUsesHappAndPersistentHWID(t *testing.T) {
 	called := false
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		called = true
-		if r.Header.Get("User-Agent") != "Happ/4.7.1 (Linux; Android 16)" || r.Header.Get("x-hwid") != "existing-id" || r.URL.Query().Get("hwid") != "existing-id" {
+		if r.Header.Get("User-Agent") != "Happ/4.13.0 (Linux; Android 16)" || r.Header.Get("x-hwid") != "existing-id" || r.URL.Query().Get("hwid") != "existing-id" {
 			t.Error("incorrect subscription identity")
 		}
 		w.Header().Set("Profile-Title", "base64:"+base64.StdEncoding.EncodeToString([]byte("Подписка")))

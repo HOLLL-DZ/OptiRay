@@ -389,12 +389,12 @@ func subscriptionHeaders(profile string) http.Header {
 		h.Set("x-device-os", "Linux")
 		h.Set("x-device-model", "OptiRay / Keenetic")
 	case "incy":
-		h.Set("User-Agent", "Incy/3.7.0 (Linux; Android 16)")
+		h.Set("User-Agent", "Incy/4.0.4 (Linux; Android 16)")
 		h.Set("x-device-os", "Android")
 		h.Set("x-ver-os", "16")
 		h.Set("x-device-model", "Incy Android")
 	default:
-		h.Set("User-Agent", "Happ/4.7.1 (Linux; Android 16)")
+		h.Set("User-Agent", "Happ/4.13.0 (Linux; Android 16)")
 		h.Set("x-device-os", "Android")
 		h.Set("x-ver-os", "16")
 		h.Set("x-device-model", "Happ Android")
