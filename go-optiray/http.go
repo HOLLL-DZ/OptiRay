@@ -59,6 +59,14 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		a.saveServerBrowse(w, r)
 		return
 	}
+	if r.URL.Path == "/api/dns_templates" {
+		a.dnsTemplateAPI(w, r)
+		return
+	}
+	if r.URL.Path == "/api/router_dns" {
+		a.routerDNS(w, r)
+		return
+	}
 	if a.routingAPI(w, r) {
 		return
 	}

@@ -145,8 +145,10 @@ func (s *Store) saveOptirout(cfg Object) error {
 			return nil
 		}
 		if boolean(s.data["optirout_save_backups"]) {
-			name := backupName(str(s.data["proxy_name"]), "optirout_backup", "json", time.Now())
-			name = strings.TrimSuffix(name, ".json") + time.Now().Format("_150405.000000000") + ".json"
+			name, err := uniqueRoutingBackupName(str(s.data["proxy_name"]), "optirout_backup", time.Now())
+			if err != nil {
+				return err
+			}
 			if e = writeObject(filepath.Join(s.dir, "routing", "backups", "optirout", name), previous); e != nil {
 				return e
 			}

@@ -70,7 +70,10 @@ func (s *Store) backupGeoRouting(before, after Object) error {
 	if reflect.DeepEqual(before, after) {
 		return nil
 	}
-	name := "geo_sync_" + time.Now().Format("20060102_150405.000000000") + ".json"
+	name, err := uniqueRoutingBackupName("OptiRay", "geo_sync", time.Now())
+	if err != nil {
+		return err
+	}
 	return writeObject(filepath.Join(s.dir, "routing", "backups", "optirout", name), before)
 }
 

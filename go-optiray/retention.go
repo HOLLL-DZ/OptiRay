@@ -1,10 +1,13 @@
 package main
 
 import (
+	"crypto/rand"
+	"fmt"
 	"os"
 	"path/filepath"
 	"sort"
 	"strings"
+	"time"
 )
 
 func trimBackupDirectory(dir string, keep int) error {
@@ -38,4 +41,15 @@ func trimBackupDirectory(dir string, keep int) error {
 		}
 	}
 	return nil
+}
+
+// Wall-clock precision can repeat between writes. A random suffix keeps a new
+// backup from replacing an older one when the formatted timestamp is identical.
+func uniqueRoutingBackupName(connection, kind string, now time.Time) (string, error) {
+	var suffix [8]byte
+	if _, e := rand.Read(suffix[:]); e != nil {
+		return "", e
+	}
+	stem := strings.TrimSuffix(backupName(connection, kind, "json", now), ".json")
+	return fmt.Sprintf("%s%s_%x.json", stem, now.Format("_150405.000000000"), suffix), nil
 }

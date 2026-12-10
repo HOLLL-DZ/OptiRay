@@ -219,8 +219,10 @@ func (s *Store) persistExtra(d Object, extra map[string][]byte, diskFiles ...map
 	_ = json.Compact(oldCompact, oldRouting)
 	_ = json.Compact(newCompact, routing)
 	if readErr == nil && boolean(d["xray_save_backups"]) && !bytes.Equal(oldCompact.Bytes(), newCompact.Bytes()) {
-		name := backupName(str(d["proxy_name"]), "xray_backup", "json", time.Now())
-		name = strings.TrimSuffix(name, ".json") + time.Now().Format("_150405.000000000") + ".json"
+		name, err := uniqueRoutingBackupName(str(d["proxy_name"]), "xray_backup", time.Now())
+		if err != nil {
+			return err
+		}
 		if e = atomicBytes(filepath.Join(s.dir, "routing", "backups", "xray", name), oldRouting); e != nil {
 			return e
 		}
