@@ -158,6 +158,35 @@ function applySubsCollapseState() {
     }
 }
 
+async function setOptirayAppearance(appearance) {
+    const buttons = document.querySelectorAll('[data-appearance-choice]');
+    const error = document.getElementById('appearance_error');
+    error.hidden = true;
+    buttons.forEach(button => { button.disabled = true; });
+    try {
+        const response = await fetch('/api/appearance', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({appearance})
+        });
+        if (!response.ok) throw new Error('Failed to save appearance');
+        document.documentElement.dataset.appearance = appearance;
+        syncAppearanceChoices();
+    } catch {
+        error.textContent = 'Не удалось сохранить тему. Попробуй ещё раз.';
+        error.hidden = false;
+    } finally {
+        buttons.forEach(button => { button.disabled = false; });
+    }
+}
+
+function syncAppearanceChoices() {
+    const appearance = document.documentElement.dataset.appearance;
+    document.querySelectorAll('[data-appearance-choice]').forEach(button => {
+        button.setAttribute('aria-pressed', String(button.dataset.appearanceChoice === appearance));
+    });
+}
+
 function toggleTheme() {
     var doc = document.documentElement;
     var cur = doc.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
@@ -4953,6 +4982,7 @@ function selectSettingsTab(key) {
     modal.querySelector('.settings-scroll').scrollTop = 0;
     if (key === 'cores') { loadXrayVersions(); checkHysteria(); }
     if (key === 'routing') loadGeoData();
+    if (key === 'themes') syncAppearanceChoices();
 }
 document.addEventListener('keydown', function(event) {
     var modal = document.getElementById('settings_modal');
@@ -6571,11 +6601,11 @@ function setSettingsInfo(element,message,revision){
   }
   updatePickerButton();
  }
- function updatePickerButton(){var button=picker.querySelector('.geo-picker-add');button.disabled=!pickerState||pickerState.loading||!pickerState.selected.size;button.textContent=pickerState&&pickerState.selected.size?'Добавить ('+pickerState.selected.size+')':'Добавить выбранные';}
+ function updatePickerButton(){var button=picker.querySelector('.geo-picker-add');button.disabled=!pickerState||pickerState.loading||!pickerState.selected.size;button.textContent=pickerState&&pickerState.selected.size?'Добавить ('+pickerState.selected.size+')':'Добавить';}
  function ensurePicker(){
   if(picker)return;
   picker=document.createElement('div');picker.className='geo-picker-modal';picker.hidden=true;picker.setAttribute('role','dialog');picker.setAttribute('aria-modal','true');picker.setAttribute('aria-labelledby','geo_picker_title');
-  picker.innerHTML='<div class="geo-picker-card"><div class="geo-picker-header modal-header"><span class="modal-title" id="geo_picker_title">Из геобазы</span><button type="button" class="geo-picker-close modal-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="geo-picker-content"><div class="geo-picker-tabs" role="group" aria-label="Тип базы"><button type="button" data-geo-kind="geosite">GeoSite</button><button type="button" data-geo-kind="geoip">GeoIP</button></div><input type="search" placeholder="Поиск категории" aria-label="Поиск категории"><div class="geo-picker-message" role="status"></div><div class="geo-picker-list"></div></div><div class="geo-picker-footer"><button type="button" class="geo-picker-settings">Настройки баз</button><button type="button" class="geo-picker-cancel">Отмена</button><button type="button" class="geo-picker-add core-btn-install">Добавить выбранные</button></div></div>';
+  picker.innerHTML='<div class="geo-picker-card"><div class="geo-picker-header modal-header"><span class="modal-title" id="geo_picker_title">Из геобазы</span><button type="button" class="geo-picker-close modal-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="geo-picker-content"><div class="geo-picker-tabs" role="group" aria-label="Тип базы"><button type="button" data-geo-kind="geosite">GeoSite</button><button type="button" data-geo-kind="geoip">GeoIP</button></div><input type="search" placeholder="Поиск категории" aria-label="Поиск категории"><div class="geo-picker-message" role="status"></div><div class="geo-picker-list"></div></div><div class="geo-picker-footer"><button type="button" class="geo-picker-settings">Настройки баз</button><button type="button" class="geo-picker-cancel">Отмена</button><button type="button" class="geo-picker-add" disabled>Добавить</button></div></div>';
   document.body.append(picker);
   picker.querySelector('.geo-picker-close').onclick=closePicker;picker.querySelector('.geo-picker-cancel').onclick=closePicker;picker.addEventListener('click',function(event){if(event.target===picker)closePicker();});
   picker.querySelectorAll('[data-geo-kind]').forEach(function(button){button.onclick=function(){pickerState.kind=button.dataset.geoKind;drawPicker();};});picker.querySelector('input[type="search"]').oninput=drawPicker;

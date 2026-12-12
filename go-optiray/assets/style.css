@@ -1,3 +1,4 @@
+@layer optiray-appearance;
 @layer optiray-mobile;
 
 @layer optiray-danger, optiray-interactions;
@@ -14853,12 +14854,32 @@ hr.subscriptions-divider { height:0; border:0; border-top:2px solid var(--line);
 .geo-picker-item input::after { content:none !important; }
 .geo-picker-item > span { overflow-wrap:anywhere;min-width:0; }
 .geo-picker-item small { font:400 11px var(--text-font-family);color:var(--text-2);margin-left:auto;white-space:nowrap; }
-.geo-picker-footer { display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--line); }
-.geo-picker-footer button { font:400 13px var(--text-font-family);padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:var(--app-background);color:var(--text);cursor:pointer; }
-.geo-picker-footer .geo-picker-settings { margin-right:auto;color:var(--text-2); }
-.geo-picker-footer .geo-picker-add { color:white;background:#2B7FCA;border-color:#2B7FCA; }
-.geo-picker-footer button:disabled { opacity:.5;cursor:default; }
-@media(max-width:560px){.geo-picker-modal{padding:10px;}.geo-picker-card{max-height:calc(100dvh - 20px);}.geo-picker-footer{flex-wrap:wrap;}.geo-picker-item small{font-size:10px;}}
+/* Keep the settings shortcut separate from the dialog actions. */
+.geo-picker-footer {
+    display:grid;
+    grid-template-columns:max-content minmax(0,1fr) repeat(2,110px);
+    flex:0 0 auto;
+    align-items:center;
+    gap:8px;
+    padding:12px 20px;
+    border-top:1px solid var(--line);
+}
+.geo-picker-footer > .geo-picker-cancel { grid-column:3; }
+.geo-picker-footer > .geo-picker-add { grid-column:4; }
+@media(max-width:560px) {
+    .geo-picker-modal { padding:10px; }
+    .geo-picker-card { max-height:calc(100dvh - 20px); }
+    .geo-picker-item small { font-size:10px; }
+}
+@media(max-width:430px) {
+    .geo-picker-footer {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        padding:10px 14px;
+    }
+    .geo-picker-footer > .geo-picker-settings { grid-column:1/-1;justify-self:start; }
+    .geo-picker-footer > .geo-picker-cancel { grid-column:1; }
+    .geo-picker-footer > .geo-picker-add { grid-column:2; }
+}
 
 @layer optiray-interactions {
  :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #routing_modal .xr-geo-badge { order:0; }
@@ -14891,9 +14912,24 @@ hr.subscriptions-divider { height:0; border:0; border-top:2px solid var(--line);
  .geo-picker-modal .geo-picker-item input[type="checkbox"]:checked { background:var(--ui-primary-button-bg) !important;border-color:var(--ui-primary-button-bg) !important; }
  .geo-picker-modal .geo-picker-item input[type="checkbox"]:checked::after { content:"" !important;position:absolute !important;left:5px !important;top:1px !important;width:4px !important;height:8px !important;border:solid #fff !important;border-width:0 2px 2px 0 !important;border-radius:0 !important;background:transparent !important;transform:rotate(45deg) !important; }
  .geo-picker-modal .geo-picker-item input:disabled { opacity:.5 !important; }
- .geo-picker-modal .geo-picker-footer { padding:10px 20px !important;gap:8px !important; }
- .geo-picker-modal .geo-picker-footer button { min-height:38px !important;padding:0 14px !important;border:1px solid var(--line) !important;border-radius:10px !important;background:var(--app-background) !important;color:var(--text) !important;font:400 13px/20px var(--text-font-family) !important;box-shadow:none !important; }
- .geo-picker-modal .geo-picker-footer .geo-picker-add { background:var(--ui-primary-button-bg) !important;border-color:var(--ui-primary-button-bg) !important;color:white !important; }
+ .geo-picker-modal .geo-picker-footer > button {
+  display:inline-flex !important;align-items:center;justify-content:center;
+  width:100% !important;min-width:0 !important;height:38px !important;box-sizing:border-box;
+  padding:0 12px !important;margin:0 !important;white-space:nowrap;cursor:pointer;
+  border:1px solid var(--line) !important;border-radius:10px !important;background:var(--app-background) !important;
+  color:var(--text) !important;font:400 13px/18px var(--text-font-family) !important;box-shadow:none !important;
+ }
+ .geo-picker-modal .geo-picker-footer > .geo-picker-settings { width:auto !important;color:var(--btn-info-text) !important; }
+ .geo-picker-modal .geo-picker-footer > button:hover:not(:disabled) { background:var(--ui-control-hover) !important; }
+ .geo-picker-modal .geo-picker-footer > .geo-picker-add {
+  background:var(--ui-primary-button-bg) !important;border-color:var(--ui-primary-button-bg) !important;color:#fff !important;font-weight:600 !important;
+ }
+ .geo-picker-modal .geo-picker-footer > .geo-picker-add:hover:not(:disabled) {
+  background:color-mix(in srgb,var(--ui-primary-button-bg) 88%,#000) !important;
+ }
+ .geo-picker-modal .geo-picker-footer > .geo-picker-add:disabled {
+  opacity:1 !important;cursor:default;background:var(--ui-control-bg) !important;border-color:var(--line) !important;color:var(--text-2) !important;
+ }
  :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #routing_modal .xr-rule-duplicate { box-shadow:inset 0 0 0 1px #d93645 !important; }
  [data-theme="dark"] :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #routing_modal .xr-add-geo { background:rgba(255,255,255,.08) !important; }
 }
@@ -15778,3 +15814,268 @@ hr.subscriptions-divider { height:0; border:0; border-top:2px solid var(--line);
 
 /* DNS file actions use routing-header-actions/rt-import-export-btn directly. */
 #dns_templates_modal .dns-template-io.routing-header-actions{flex:0 0 auto;min-width:0;width:auto}
+
+/* Give the routing power control a distinct but soft state tint. */
+@layer optiray-interactions {
+    #mt_modal#mt_modal #mt_dialog_title#mt_dialog_title.routing-title-power[aria-pressed="true"] {
+        background-color:color-mix(in srgb, #278c45 11%, var(--app-background)) !important;
+        border-color:rgba(39,140,69,.42) !important;
+    }
+    #mt_modal#mt_modal #mt_dialog_title#mt_dialog_title.routing-title-power[aria-pressed="false"] {
+        background-color:color-mix(in srgb, #d93645 7%, var(--app-background)) !important;
+        border-color:rgba(217,54,69,.36) !important;
+    }
+}
+
+/* Appearance presets are independent of light and dark mode. */
+.appearance-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:12px; }
+#settings_modal .appearance-option {
+    display:grid; gap:8px; padding:10px; text-align:left; border:1px solid var(--line);
+    border-radius:8px; background:var(--surface); color:var(--text); cursor:pointer;
+}
+#settings_modal .appearance-option[aria-pressed="true"] { border-color:var(--btn-info-text); }
+#settings_modal .appearance-option:focus-visible { outline:2px solid var(--btn-info-text); outline-offset:2px; }
+.appearance-swatch { display:block; height:40px; border:1px solid #d6dde4; border-radius:5px; }
+.appearance-swatch-optiray { background:linear-gradient(90deg,#287ec9 22%,#fff 22%); }
+.appearance-swatch-keenetic { background:linear-gradient(90deg,#dceef8 34%,#f7fafc 34% 72%,#007eb7 72%); }
+
+:root[data-appearance="keenetic"] {
+    --app-background:#fff;
+    --app-sidebar-background:#f5f6f7;
+    --app-group-background:#f2f4f6;
+    --bg:#eef0f2;
+    --surface:#fff;
+    --surface-2:#f6f7f8;
+    --surface-3:#e5eff6;
+    --line:#dce1e5;
+    --text:#182128;
+    --text-2:#52606b;
+    --btn-info-text:#006da4;
+    --ui-primary-button-bg:#0079af;
+    --ui-control-bg:#e9f1f6;
+    --ui-control-hover:#dcebf4;
+    --ui-action-hover:#dcebf4;
+    --keenetic-accent:#0097c9;
+    --keenetic-field:#8a98a2;
+    --keenetic-switch-off:#c9d2d8;
+    --keenetic-switch-on:#c3e6f4;
+    --keenetic-knob:#63727e;
+    --keenetic-card:#eaf4fa;
+}
+:root[data-appearance="keenetic"][data-theme="dark"] {
+    --app-background:#18232c;
+    --app-sidebar-background:#202e39;
+    --app-group-background:#202d38;
+    --bg:#131c24;
+    --surface:#18232c;
+    --surface-2:#202e39;
+    --surface-3:#293b49;
+    --line:#3a505f;
+    --text:#e6eff5;
+    --text-2:#acbfcc;
+    --btn-info-text:#79caef;
+    --ui-primary-button-bg:#086c9d;
+    --ui-control-bg:#293b49;
+    --ui-control-hover:#344c5e;
+    --ui-action-hover:#344c5e;
+    --ui-control-surface:#22323e;
+    --keenetic-accent:#57bce5;
+    --keenetic-field:#718898;
+    --keenetic-switch-off:#465866;
+    --keenetic-switch-on:#28566d;
+    --keenetic-knob:#a4b8c5;
+    --keenetic-card:#223746;
+}
+
+@layer optiray-appearance {
+    [data-appearance="keenetic"] body { background:var(--bg) !important; color:var(--text) !important; }
+    [data-appearance="keenetic"] :is(.modal-content,.modal-header,.mt-sticky-top,.mt-sticky-bar,.mt-modal-footer,.modal-footer-btns) {
+        background-color:var(--app-background) !important;
+        border-color:var(--line) !important;
+    }
+    [data-appearance="keenetic"] :is(.settings-sidebar,.router-metrics-card,.sub-section) {
+        background-color:var(--app-sidebar-background) !important;
+        border-color:var(--line) !important;
+    }
+    [data-appearance="keenetic"] :is(.settings-section-card,.server-card:not(.active):not(.connected):not(:has(.badge-connected)),.dns-template-row) {
+        background-color:var(--surface) !important;
+        border-color:var(--line) !important;
+    }
+    [data-appearance="keenetic"] :is(.dns-card,.settings-nav-item[aria-current="page"]) {
+        background-color:var(--keenetic-card) !important;
+        border-color:var(--line) !important;
+    }
+    [data-appearance="keenetic"] .settings-nav-item[aria-current="page"] { color:var(--btn-info-text) !important; }
+    [data-appearance="keenetic"] :is(.btn-settings-icon,.optiray-select-trigger) { background-color:var(--ui-control-bg) !important; }
+    [data-appearance="keenetic"] :is(.btn-settings-icon,.optiray-select-trigger):hover { background-color:var(--ui-control-hover) !important; }
+    @media(min-width:761px) {
+        [data-appearance="keenetic"] :is(.modal-content,.settings-section-card,.dns-card,.dns-template-row) { border-radius:8px !important; }
+    }
+}
+
+/* Shared Keenetic-inspired treatments for the existing OptiRay controls. */
+@layer optiray-appearance {
+    [data-appearance="keenetic"] :is(.settings-section-card,.server-card,.sub-section,.router-metrics-card,.dns-card,.dns-editor) {
+        border-radius:6px !important;
+        box-shadow:none !important;
+    }
+    [data-appearance="keenetic"] :is(.dns-template-row,#subs_container .sub-row) {
+        background:var(--surface) !important;
+        border:0 !important;
+        border-bottom:1px solid var(--line) !important;
+        border-radius:0 !important;
+        box-shadow:none !important;
+        margin-bottom:0 !important;
+    }
+    [data-appearance="keenetic"] .dns-template-row:nth-child(even) { background:var(--surface-2) !important; }
+    [data-appearance="keenetic"] .dns-template-empty {
+        background:var(--surface-2) !important;
+        border:1px solid var(--line) !important;
+        border-radius:4px !important;
+    }
+    [data-appearance="keenetic"] .dns-card {
+        border-color:color-mix(in srgb,var(--keenetic-accent) 25%,var(--line)) !important;
+    }
+    [data-appearance="keenetic"] .dns-card.dns-card-pending { border-color:var(--keenetic-accent) !important; }
+    [data-appearance="keenetic"] .mt-group-head {
+        background:linear-gradient(90deg,color-mix(in srgb,var(--rule-group-color,transparent) 9%,var(--surface)),var(--surface) 44%) !important;
+        border-radius:0 !important;
+    }
+    [data-appearance="keenetic"] .mt-group-head:hover {
+        background:linear-gradient(90deg,color-mix(in srgb,var(--rule-group-color,transparent) 14%,var(--surface)),var(--surface-2) 44%) !important;
+    }
+    [data-appearance="keenetic"] .settings-nav-item { border-radius:3px !important; }
+    [data-appearance="keenetic"] .settings-nav-item[aria-current="page"] {
+        background:var(--ui-control-hover) !important;
+        box-shadow:inset 3px 0 var(--keenetic-accent) !important;
+    }
+    [data-appearance="keenetic"] :is(#settings_modal,#router_dns_modal) .modal-title {
+        color:var(--text) !important;
+        font-size:clamp(16px,2vw,20px) !important;
+        line-height:1.25 !important;
+        font-weight:650 !important;
+    }
+    [data-appearance="keenetic"] :is(.server-view-switch,.unified-rule-switch,.paste-mode-toggle,.geo-picker-tabs) {
+        background:transparent !important;
+        border:0 !important;
+        border-bottom:1px solid var(--line) !important;
+        border-radius:0 !important;
+        box-shadow:none !important;
+        padding:0 !important;
+        outline:none !important;
+        gap:0 !important;
+    }
+    [data-appearance="keenetic"] :is(.server-view-switch,.unified-rule-switch,.paste-mode-toggle,.geo-picker-tabs) > button {
+        background:transparent !important;
+        border:0 !important;
+        color:var(--text-2) !important;
+        border-radius:3px 3px 0 0 !important;
+        box-shadow:none !important;
+    }
+    [data-appearance="keenetic"] :is(.server-view-switch,.unified-rule-switch,.paste-mode-toggle,.geo-picker-tabs) > button[aria-pressed="true"] {
+        color:var(--btn-info-text) !important;
+        box-shadow:inset 0 -2px var(--keenetic-accent) !important;
+    }
+    [data-appearance="keenetic"] :is(.server-view-switch,.unified-rule-switch,.paste-mode-toggle,.geo-picker-tabs) > button:hover:not(:disabled) {
+        background:var(--ui-control-hover) !important;
+    }
+    [data-appearance="keenetic"] :is(.paste-mode-toggle,.geo-picker-tabs) { height:auto !important; }
+    [data-appearance="keenetic"] :is(.paste-mode-toggle,.geo-picker-tabs) > button {
+        height:34px !important;
+        padding:0 12px !important;
+        font:400 14px/20px var(--text-font-family) !important;
+    }
+    [data-appearance="keenetic"] :is(.settings-panel,.dns-editor) :is(input.setting-input,textarea.setting-input,.optiray-select-trigger),
+    [data-appearance="keenetic"] :is(#mt_group_search,#xr_group_search,#server_search) {
+        background:var(--surface) !important;
+        color:var(--text) !important;
+        border:1px solid var(--keenetic-field) !important;
+        border-radius:4px !important;
+        clip-path:none !important;
+        box-shadow:none !important;
+    }
+    [data-appearance="keenetic"] :is(.settings-panel,.dns-editor) :is(input.setting-input,textarea.setting-input,.optiray-select-trigger):is(:focus,.is-menu-attached),
+    [data-appearance="keenetic"] :is(#mt_group_search,#xr_group_search,#server_search):focus {
+        border-color:var(--keenetic-accent) !important;
+        box-shadow:0 0 0 1px var(--keenetic-accent) !important;
+        outline:none !important;
+    }
+    [data-appearance="keenetic"] .dns-editor :is(input.setting-input,textarea.setting-input):is([aria-invalid="true"],.dns-invalid-field) {
+        border-color:var(--ui-danger-button-bg,#d63645) !important;
+        box-shadow:0 0 0 1px var(--ui-danger-button-bg,#d63645) !important;
+    }
+    [data-appearance="keenetic"] :is(.btn-settings-icon,.rt-import-export-btn,.modal-close,.theme-toggle-btn,.mt-cancel-btn,.core-btn-install,.btn-connect,.badge-connected) {
+        border-radius:5px !important;
+    }
+    [data-appearance="keenetic"] :is(.btn-settings-icon,.rt-import-export-btn,.theme-toggle-btn,.btn-connect):not(:disabled) {
+        background-color:var(--surface) !important;
+        color:var(--btn-info-text) !important;
+        border:1px solid var(--line) !important;
+    }
+    [data-appearance="keenetic"] :is(.btn-settings-icon,.rt-import-export-btn,.theme-toggle-btn,.btn-connect):hover:not(:disabled) {
+        background-color:var(--ui-control-hover) !important;
+        border-color:var(--keenetic-accent) !important;
+    }
+    [data-appearance="keenetic"] :is(:is(#settings_modal,#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .modal-footer-btns,.mt-modal-footer,.geo-picker-footer) > button {
+        border-radius:5px !important;
+    }
+    [data-appearance="keenetic"] button:is(.modal-footer-cancel,.mt-cancel-btn,.geo-picker-cancel) {
+        background:var(--surface) !important;
+        color:var(--btn-info-text) !important;
+        border-radius:5px !important;
+        border:1px solid var(--keenetic-field) !important;
+    }
+    [data-appearance="keenetic"] button:is(.modal-footer-cancel,.mt-cancel-btn,.geo-picker-cancel):hover:not(:disabled) {
+        background:var(--ui-control-hover) !important;
+        border-color:var(--keenetic-accent) !important;
+    }
+    [data-appearance="keenetic"] :is(.mt-group-controls,.rt-group-actions) :is(.mt-iface-display,.rt-icon-btn) {
+        border-radius:4px !important;
+    }
+    [data-appearance="keenetic"] :is(.mt-group-controls,.rt-group-actions) :is(.mt-iface-display,.rt-icon-btn):hover:not(:disabled,.rt-group-del) {
+        background:var(--ui-control-hover) !important;
+    }
+    [data-appearance="keenetic"] :is(#subs_container .sub-row-controls,.mt-group-controls,.dns-card-actions,.dns-template-actions) {
+        border-radius:5px !important;
+    }
+    [data-appearance="keenetic"] :is(#settings_modal,.rt-check,.xr-enable,.hwid-label,.dns-transit-label) input[type="checkbox"] {
+        --keenetic-track:var(--keenetic-switch-off);
+        --keenetic-thumb:var(--keenetic-knob);
+        --keenetic-thumb-offset:0px;
+        background:transparent !important;
+        box-shadow:none !important;
+        width:36px !important;
+        min-width:36px !important;
+        max-width:36px !important;
+        height:20px !important;
+        min-height:20px !important;
+        max-height:20px !important;
+        flex:0 0 36px !important;
+    }
+    [data-appearance="keenetic"] :is(#settings_modal,.rt-check,.xr-enable,.hwid-label,.dns-transit-label) input[type="checkbox"]:checked {
+        --keenetic-track:var(--keenetic-switch-on);
+        --keenetic-thumb:var(--keenetic-accent);
+        --keenetic-thumb-offset:18px;
+    }
+    [data-appearance="keenetic"] :is(#settings_modal,.rt-check,.xr-enable,.hwid-label,.dns-transit-label) input[type="checkbox"]::before {
+        content:"" !important;
+        position:absolute !important;
+        inset:4px 2px !important;
+        border-radius:999px !important;
+        background:var(--keenetic-track) !important;
+        transition:background-color .16s ease;
+    }
+    [data-appearance="keenetic"] :is(#settings_modal,.rt-check,.xr-enable,.hwid-label,.dns-transit-label) input[type="checkbox"]::after {
+        left:0 !important;
+        top:1px !important;
+        width:18px !important;
+        height:18px !important;
+        border-radius:50% !important;
+        background:var(--keenetic-thumb) !important;
+        transform:translateX(var(--keenetic-thumb-offset)) !important;
+    }
+    [data-appearance="keenetic"] :is(#settings_modal,.rt-check,.xr-enable,.hwid-label,.dns-transit-label) input[type="checkbox"]:focus-visible {
+        outline:2px solid var(--keenetic-accent) !important;
+        outline-offset:2px !important;
+    }
+}

@@ -20,7 +20,11 @@ func uiPreferences(d Object) Object {
 	if state := obj(d["server_browse"]); validServerBrowse(state) {
 		browse = Object{"filter": state["filter"], "sort": state["sort"]}
 	}
-	return Object{"subscription_colors": colors, "server_browse": browse}
+	ui := Object{"subscription_colors": colors, "server_browse": browse}
+	if _, ok := d["appearance"]; ok {
+		ui["appearance"] = uiAppearance(d)
+	}
+	return ui
 }
 
 func loadUIPreferences(dir string, d Object) {
@@ -37,6 +41,9 @@ func loadUIPreferences(dir string, d Object) {
 	}
 	if ui == nil {
 		return
+	}
+	if _, ok := ui["appearance"]; ok {
+		d["appearance"] = uiAppearance(ui)
 	}
 	colors := obj(ui["subscription_colors"])
 	for _, v := range list(d["subscriptions"]) {
@@ -88,5 +95,24 @@ func (s *Store) setServerBrowse(state Object) error {
 		return err
 	}
 	s.data["server_browse"] = state
+	return nil
+}
+
+func uiAppearance(d Object) string {
+	if str(d["appearance"]) == "keenetic" {
+		return "keenetic"
+	}
+	return "optiray"
+}
+
+func (s *Store) setAppearance(appearance string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	ui := uiPreferences(s.data)
+	ui["appearance"] = appearance
+	if err := writeObject(filepath.Join(s.dir, "ui.json"), ui); err != nil {
+		return err
+	}
+	s.data["appearance"] = appearance
 	return nil
 }

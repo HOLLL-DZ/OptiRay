@@ -55,6 +55,10 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	r.Body = http.MaxBytesReader(w, r.Body, 16<<20)
+	if r.URL.Path == "/api/appearance" {
+		a.saveAppearance(w, r)
+		return
+	}
 	if r.URL.Path == "/api/server_browse" {
 		a.saveServerBrowse(w, r)
 		return
@@ -504,7 +508,7 @@ func (a *App) render(w http.ResponseWriter) {
 	if optirayEnabled(d) {
 		powerLabel = "OptiRay вкл."
 	}
-	values := map[string]string{"__OPTIRAY_POWER_LABEL__": powerLabel, "__APP_VER__": version, "__PROXY_NAME__": str(d["proxy_name"]), "__PROXY_HOST__": str(d["proxy_host"]), "__PROXY_PORT__": str(d["proxy_port"]), "__HWID_VAL__": str(d["hwid"]), "__TEST_URL__": str(d["test_url"]), "__TEST_BUTTON_URL__": str(d["test_button_url"]), "__ROUTING_URL__": str(d["routing_url"]), "__PING_TIMEOUT__": str(d["ping_timeout"]), "__PING_TCP_CONC__": str(d["ping_tcp_concurrency"]), "__PING_REAL_CONC__": str(d["ping_real_concurrency"]), "__PING_SAMPLE_DELAY_MS__": str(d["ping_sample_delay_ms"]), "__SUBS_COUNT__": fmt.Sprint(len(list(d["subscriptions"]))), "__ACTIVE_SUB_COLOR__": "#6c757d", "__ACTIVE_SUB_NAME__": "Не выбрано", "__ACTIVE_DOT_CLASS__": "disconnected", "__ACTIVE_CORE_HIDDEN__": "display:none;", "__ROUTING_ENGINE__": str(d["routing_engine"])}
+	values := map[string]string{"__UI_APPEARANCE__": uiAppearance(d), "__OPTIRAY_POWER_LABEL__": powerLabel, "__APP_VER__": version, "__PROXY_NAME__": str(d["proxy_name"]), "__PROXY_HOST__": str(d["proxy_host"]), "__PROXY_PORT__": str(d["proxy_port"]), "__HWID_VAL__": str(d["hwid"]), "__TEST_URL__": str(d["test_url"]), "__TEST_BUTTON_URL__": str(d["test_button_url"]), "__ROUTING_URL__": str(d["routing_url"]), "__PING_TIMEOUT__": str(d["ping_timeout"]), "__PING_TCP_CONC__": str(d["ping_tcp_concurrency"]), "__PING_REAL_CONC__": str(d["ping_real_concurrency"]), "__PING_SAMPLE_DELAY_MS__": str(d["ping_sample_delay_ms"]), "__SUBS_COUNT__": fmt.Sprint(len(list(d["subscriptions"]))), "__ACTIVE_SUB_COLOR__": "#6c757d", "__ACTIVE_SUB_NAME__": "Не выбрано", "__ACTIVE_DOT_CLASS__": "disconnected", "__ACTIVE_CORE_HIDDEN__": "display:none;", "__ROUTING_ENGINE__": str(d["routing_engine"])}
 	if server, sub := findServer(d, str(d["selected"]), ""); server != nil {
 		values["__ACTIVE_SUB_COLOR__"] = colorOf(sub)
 		values["__ACTIVE_SUB_NAME__"] = str(sub["name"])
@@ -581,4 +585,24 @@ func (a *App) render(w http.ResponseWriter) {
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
 	_, _ = w.Write([]byte(s))
+}
+
+func (a *App) saveAppearance(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		w.Header().Set("Allow", http.MethodPost)
+		jsonReply(w, http.StatusMethodNotAllowed, Object{"error": "Method not allowed"})
+		return
+	}
+	var request struct {
+		Appearance string `json:"appearance"`
+	}
+	if json.NewDecoder(r.Body).Decode(&request) != nil || (request.Appearance != "optiray" && request.Appearance != "keenetic") {
+		jsonReply(w, http.StatusBadRequest, Object{"error": "Invalid appearance"})
+		return
+	}
+	if err := a.store.setAppearance(request.Appearance); err != nil {
+		jsonReply(w, http.StatusInternalServerError, Object{"error": "Failed to save appearance"})
+		return
+	}
+	jsonReply(w, http.StatusOK, Object{"appearance": request.Appearance})
 }
