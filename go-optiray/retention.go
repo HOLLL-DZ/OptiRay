@@ -11,6 +11,9 @@ import (
 )
 
 func trimBackupDirectory(dir string, keep int) error {
+	return trimMatchingBackups(dir, keep, func(name string) bool { return strings.HasSuffix(name, ".json") })
+}
+func trimMatchingBackups(dir string, keep int, matches func(string) bool) error {
 	entries, e := os.ReadDir(dir)
 	if os.IsNotExist(e) {
 		return nil
@@ -20,7 +23,7 @@ func trimBackupDirectory(dir string, keep int) error {
 	}
 	items := []os.FileInfo{}
 	for _, entry := range entries {
-		if entry.IsDir() || entry.Type()&os.ModeSymlink != 0 || !strings.HasSuffix(entry.Name(), ".json") {
+		if entry.IsDir() || entry.Type()&os.ModeSymlink != 0 || !matches(entry.Name()) {
 			continue
 		}
 		info, e := entry.Info()

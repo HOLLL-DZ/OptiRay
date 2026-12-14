@@ -145,6 +145,9 @@ func (a *App) restoreState(ctx context.Context, payload Object) error {
 	for k, v := range clone(payload) {
 		next[k] = v
 	}
+	if err := normalizeRestoredDNS(next); err != nil {
+		return err
+	}
 	if payload["routing"] == nil {
 		next["routing"] = before["routing"]
 	}

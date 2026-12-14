@@ -1,0 +1,2711 @@
+/* ============================================================
+   MOBILE FIX v2 — Routing: полная 2-строчная раскладка
+   ============================================================ */
+@media (max-width: 640px) {
+
+    /* ---------- Шапка модалки ---------- */
+    #routing_modal .modal-header {
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
+        grid-template-areas:
+            "title   close"
+            "actions actions" !important;
+        gap: 8px 10px !important;
+        padding: 12px 12px 10px !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+    }
+    #routing_modal .modal-header .modal-title {
+        grid-area: title !important;
+        margin: 0 !important;
+        font-size:var(--text-size) !important;
+        line-height: 1.25 !important;
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        min-width: 0 !important;
+        align-self: center !important;
+    }
+    #routing_modal .modal-header .modal-close {
+        grid-area: close !important;
+        width: 36px !important;
+        height: 36px !important;
+        margin: 0 !important;
+        align-self: start !important;
+        justify-self: end !important;
+    }
+    #routing_modal .modal-header .routing-header-actions {
+        grid-area: actions !important;
+        display: grid !important;
+        grid-template-columns: 44px 44px 1fr 1fr !important;
+        gap: 8px !important;
+        width: 100% !important;
+        align-items: stretch !important;
+        flex-wrap: unset !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .rt-io-group {
+        display: contents !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .rt-import-export-btn {
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .modal-footer-btn,
+    #routing_modal .modal-header .routing-header-actions .core-btn {
+        width: 100% !important;
+        padding: 0 8px !important;
+        font-size:var(--text-size) !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        margin: 0 !important;
+    }
+
+    /* ---------- Шапка группы: 2 строки ---------- */
+    #routing_modal .rt-group-head {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        padding: 8px 10px !important;
+        gap: 6px 6px !important;
+        align-items: center !important;
+    }
+    #routing_modal .rt-group-head::after {
+        content: "";
+        flex-basis: 100%;
+        height: 0;
+        order: 15;
+    }
+    /* Строка 1: drag, checkbox, title */
+    #routing_modal .rt-group-head .rt-group-drag,
+    #routing_modal .rt-group-head .rt-check,
+    #routing_modal .rt-group-head .rt-group-title {
+        order: 10;
+    }
+    /* Строка 2: кнопки */
+    #routing_modal .rt-group-head .rt-icon-btn,
+    #routing_modal .rt-group-head .rt-group-toggle {
+        order: 20;
+    }
+    #routing_modal .rt-group-head .rt-group-title {
+        flex: 1 1 80px !important;
+        min-width: 60px !important;
+        font-size:var(--text-size) !important;
+        padding: 6px 8px !important;
+    }
+    /* Первая кнопка второй строки — толкает всё вправо */
+    #routing_modal .rt-group-head .rt-group-bulk {
+        margin-left: auto !important;
+    }
+    #routing_modal .rt-group-head .rt-icon-btn {
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+        height: 34px !important;
+        margin: 0 !important;
+    }
+    #routing_modal .rt-group-head .rt-group-toggle {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 34px !important;
+        margin: 0 !important;
+    }
+    #routing_modal .rt-group-head .rt-dup-badge-group {
+        order: 11;
+    }
+
+    /* ---------- Правила: 2 строки, каждое — карточка ---------- */
+    #routing_modal .rt-rules {
+        gap: 10px !important;
+    }
+    #routing_modal .rt-rules > .rt-rule {
+        margin-left: 0 !important;
+    }
+    #routing_modal .rt-rule {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+        padding: 10px !important;
+        align-items: center !important;
+        background: var(--surface-2) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: var(--r-md) !important;
+    }
+    #routing_modal .rt-rule::after {
+        content: "";
+        flex-basis: 100%;
+        height: 0;
+        order: 5;
+    }
+    /* Строка 1: drag, checkbox, input-del */
+    #routing_modal .rt-rule > .rt-rule-drag,
+    #routing_modal .rt-rule > .rt-check,
+    #routing_modal .rt-rule > .rt-icon-btn {
+        order: 1;
+    }
+    #routing_modal .rt-rule > .rt-icon-btn {
+        margin-left: auto !important;
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 32px !important;
+    }
+    #routing_modal .rt-rule > .rt-rule-drag {
+        font-size:var(--text-size) !important;
+        padding: 0 4px !important;
+        flex: 0 0 auto !important;
+    }
+    /* Строка 2: input на всю ширину */
+    #routing_modal .rt-rule > .rt-rule-input {
+        order: 10;
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 7px 10px !important;
+        font-size:var(--text-size) !important;
+    }
+
+    /* ---------- Корневой блок, отступы ---------- */
+    #routing_modal .xray-manager-box.rt-routing-root,
+    #routing_modal .rt-routing-root {
+        padding: 10px 10px 20px !important;
+    }
+    #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) {
+        padding: 10px 10px 12px !important;
+        margin-bottom: 12px !important;
+        overflow: hidden !important;
+    }
+    #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) > .setting-label {
+        font-size:var(--text-size) !important;
+        margin: 0 0 8px 0 !important;
+        line-height: 1.25 !important;
+        word-break: break-word !important;
+    }
+
+    /* ---------- Кнопка «+ Добавить группу» и «вставить» — в 1 строке ---------- */
+    #routing_modal .rt-add-group-row {
+        gap: 6px !important;
+        margin: 6px 0 12px !important;
+        display: flex !important;
+    }
+    #routing_modal .rt-add-group-row .rt-add-group {
+        width: auto !important;
+        flex: 1 1 auto !important;
+        padding: 9px 12px !important;
+        font-size:var(--text-size) !important;
+    }
+    #routing_modal .rt-add-group-paste {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+    }
+
+    /* ---------- Textarea внизу категории ---------- */
+    #routing_modal textarea.setting-input {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        font-size:var(--text-size) !important;
+    }
+}
+
+/* Очень узкие экраны (≤400px) */
+@media (max-width: 400px) {
+    #routing_modal .modal-header { padding: 10px 10px 8px !important; }
+    #routing_modal .modal-header .routing-header-actions {
+        grid-template-columns: 40px 40px 1fr 1fr !important;
+        gap: 6px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .rt-import-export-btn {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .modal-footer-btn,
+    #routing_modal .modal-header .routing-header-actions .core-btn {
+        height: 40px !important;
+        min-height: 40px !important;
+        font-size:var(--text-size) !important;
+    }
+    #routing_modal .rt-group-head .rt-icon-btn {
+        flex: 0 0 32px !important;
+        width: 32px !important;
+        min-width: 32px !important;
+    }
+    #routing_modal .rt-group-head .rt-group-toggle {
+        flex: 0 0 36px !important;
+        width: 36px !important;
+        min-width: 36px !important;
+    }
+    #routing_modal .rt-group-head .rt-group-title {
+        font-size:var(--text-size) !important;
+    }
+}
+
+
+/* ============================================================
+   Routing mobile: полный экран + выровненная шапка
+   ============================================================ */
+@media (max-width: 640px) {
+
+    /* --- Форсируем fullscreen: overlay + content --- */
+    #routing_modal.modal-overlay {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+        border-radius: 0 !important;
+    }
+    #routing_modal .modal-content {
+        max-width: 100vw !important;
+        width: 100vw !important;
+        max-height: 100vh !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+    }
+
+    /* --- Шапка: полная ширина, без скруглений --- */
+    #routing_modal .modal-header {
+        border-radius: 0 !important;
+        padding: 12px 14px 10px !important;
+    }
+
+    /* --- Сетка кнопок: чуть уже иконки, больше места тексту --- */
+    #routing_modal .modal-header .routing-header-actions {
+        grid-template-columns: 42px 42px 1fr 1.2fr !important;
+        gap: 8px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .rt-import-export-btn {
+        width: 42px !important;
+        min-width: 42px !important;
+        height: 42px !important;
+        min-height: 42px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .modal-footer-btn,
+    #routing_modal .modal-header .routing-header-actions .core-btn {
+        height: 42px !important;
+        min-height: 42px !important;
+        font-size:var(--text-size) !important;
+        padding: 0 6px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    #routing_modal .modal-header .modal-close {
+        width: 34px !important;
+        height: 34px !important;
+    }
+
+    /* --- Контент: сохраняем скругления у полей, а не у modal --- */
+    #routing_modal .xray-manager-box.rt-routing-root,
+    #routing_modal .rt-routing-root {
+        padding: 12px 14px 24px !important;
+        border-radius: 0 !important;
+    }
+}
+
+/* Очень узкие экраны ≤400px */
+@media (max-width: 400px) {
+    #routing_modal .modal-header {
+        padding: 10px 10px 8px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions {
+        grid-template-columns: 40px 40px 1fr 1.2fr !important;
+        gap: 6px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .rt-import-export-btn {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .modal-footer-btn,
+    #routing_modal .modal-header .routing-header-actions .core-btn {
+        height: 40px !important;
+        min-height: 40px !important;
+        font-size:var(--text-size) !important;
+        padding: 0 4px !important;
+    }
+    #routing_modal .xray-manager-box.rt-routing-root,
+    #routing_modal .rt-routing-root {
+        padding: 10px 10px 20px !important;
+    }
+}
+
+
+/* ============================================================
+   MOBILE: все модалки — fullscreen (100vw × 100vh, без скруглений)
+   ============================================================ */
+@media (max-width: 640px) {
+
+    /* --- Оверлеи: убираем padding и центрирование --- */
+    .modal-overlay {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+    }
+    .wait-modal-overlay {
+        padding: 0 !important;
+        align-items: stretch !important;
+        justify-content: stretch !important;
+    }
+
+    /* --- Содержимое: на весь экран --- */
+    .modal-content {
+        max-width: 100vw !important;
+        width: 100vw !important;
+        max-height: 100vh !important;
+        height: 100vh !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow-y: auto !important;
+    }
+    .wait-modal-card {
+        max-width: 100vw !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        justify-content: center !important;
+    }
+
+    /* --- Шапка модалок: без верхних скруглений --- */
+    .modal-header {
+        border-radius: 0 !important;
+        padding: 12px 14px 10px !important;
+        margin: 0 !important;
+    }
+    [data-theme="dark"] .modal-content,
+    [data-theme="dark"] .wait-modal-card {
+        border-radius: 0 !important;
+        border: none !important;
+    }
+
+    /* --- Специфичные для каждой модалки отступы контента --- */
+    /* settings_modal — без sticky-шапки */
+    #settings_modal .modal-content > .modal-section-title,
+    #settings_modal .modal-content > .setting-field,
+    #settings_modal .modal-content > .xray-manager-box,
+    #settings_modal .modal-content > .backup-box,
+    #settings_modal .modal-content > .modal-footer-btns {
+        margin-left: 14px !important;
+        margin-right: 14px !important;
+    }
+    #settings_modal .modal-content > .modal-footer-btns {
+        margin-bottom: 20px !important;
+    }
+
+    /* routing_modal, mt_modal — паддинги уже в rt-root */
+    #routing_modal .xray-manager-box.rt-routing-root,
+    #routing_modal .rt-routing-root {
+        padding: 12px 14px 24px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-root {
+        padding: 12px 14px 24px !important;
+    }
+
+    /* paste/bulk/mt_bulk — паддинги setting-field и footer */
+    #paste_group_modal .modal-content > .setting-field,
+    #bulk_rules_modal .modal-content > .setting-field,
+    #mt_bulk_rules_modal .modal-content > .setting-field {
+        padding: 12px 14px 0 !important;
+    }
+    #paste_group_modal .modal-content > .modal-footer-btns,
+    #bulk_rules_modal .modal-content > .modal-footer-btns,
+    #mt_bulk_rules_modal .modal-content > .modal-footer-btns {
+        padding: 12px 14px 20px !important;
+    }
+
+    /* Modal-close — чуть компактнее */
+    .modal-header .modal-close {
+        width: 34px !important;
+        height: 34px !important;
+        min-width: 34px !important;
+        flex: 0 0 auto !important;
+    }
+
+    /* --- Кнопки футера на всю ширину, одинаковой высоты --- */
+    .modal-footer-btns {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    .modal-footer-btns .modal-footer-btn {
+        width: 100% !important;
+        height: 44px !important;
+        padding: 0 10px !important;
+    }
+    /* Три-кнопочный футер (paste/bulk/routing save) */
+    #paste_group_modal .modal-footer-btns,
+    #bulk_rules_modal .modal-footer-btns,
+    #mt_bulk_rules_modal .modal-footer-btns {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+}
+
+/* Очень узкие экраны ≤400px — те же правила, чуть компактнее */
+@media (max-width: 400px) {
+    .modal-header {
+        padding: 10px 10px 8px !important;
+    }
+    .modal-header .modal-close {
+        width: 32px !important;
+        height: 32px !important;
+        min-width: 32px !important;
+    }
+    #routing_modal .xray-manager-box.rt-routing-root,
+    #routing_modal .rt-routing-root,
+    :is(#mt_modal,#router_dns_modal) .mt-root {
+        padding: 10px 10px 20px !important;
+    }
+    #settings_modal .modal-content > .modal-section-title,
+    #settings_modal .modal-content > .setting-field,
+    #settings_modal .modal-content > .xray-manager-box,
+    #settings_modal .modal-content > .backup-box,
+    #settings_modal .modal-content > .modal-footer-btns {
+        margin-left: 10px !important;
+        margin-right: 10px !important;
+    }
+    .modal-footer-btns .modal-footer-btn {
+        height: 42px !important;
+        font-size:var(--text-size) !important;
+    }
+}
+
+
+/* ============================================================
+   MODAL FOOTER FIX v3 — safe-area + унифицированные кнопки
+   ============================================================ */
+@media (max-width: 640px) {
+
+    /* --- Оверлеи: отступ снизу под жест-бар браузера --- */
+    .modal-overlay,
+    .wait-modal-overlay {
+        padding-bottom: env(safe-area-inset-bottom, 0) !important;
+    }
+
+    /* --- Содержимое модалок: max-height учитывает safe-area --- */
+    .modal-content,
+    .wait-modal-card {
+        max-height: calc(100vh - env(safe-area-inset-bottom, 0px)) !important;
+        padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)) !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* --- Отступ снизу у footer-контейнеров --- */
+    .modal-footer-btns {
+        padding-bottom: calc(21px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* Специфичные для модалок с .xray-manager-box (внутри них свои отступы) */
+    #routing_modal .xray-manager-box.rt-routing-root,
+    #routing_modal .rt-routing-root,
+    :is(#mt_modal,#router_dns_modal) .mt-root {
+        padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    #settings_modal .modal-content > .modal-footer-btns {
+        margin-bottom: calc(21px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    #paste_group_modal .modal-content > .modal-footer-btns,
+    #bulk_rules_modal .modal-content > .modal-footer-btns,
+    #mt_bulk_rules_modal .modal-content > .modal-footer-btns {
+        padding-bottom: calc(21px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    /* ============================================================
+       Универсальный размер кнопок в модалках
+       ============================================================ */
+
+    /* --- Нижние кнопки футера (Отмена / Сохранить / Добавить / Заменить) --- */
+    .modal-footer-btns .modal-footer-btn,
+    .modal-footer-btns .core-btn,
+    .modal-footer-btns .btn {
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+        padding: 0 14px !important;
+        font-size:var(--text-size) !important;
+        font-weight:var(--text-weight) !important;
+        border-radius: var(--r-md, 12px) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Кнопки в шапке модалок (Импорт/Экспорт/Отмена/Сохранить) --- */
+    #routing_modal .modal-header .routing-header-actions .modal-footer-btn,
+    #routing_modal .modal-header .routing-header-actions .core-btn,
+    :is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .modal-footer-btn,
+    :is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .core-btn {
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        padding: 0 8px !important;
+        font-size:var(--text-size) !important;
+        border-radius: var(--r-md, 12px) !important;
+        box-sizing: border-box !important;
+    }
+    #routing_modal .modal-header .rt-import-export-btn,
+    :is(#mt_modal,#router_dns_modal) .modal-header .rt-import-export-btn {
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        width: 42px !important;
+        min-width: 42px !important;
+        border-radius: var(--r-md, 12px) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Кнопки «+ Добавить группу» и «📋 Вставить» --- */
+    #routing_modal .rt-add-group,
+    #routing_modal .rt-add-group-paste,
+    :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-add-group,
+    :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-paste-group-btn {
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        border-radius: var(--r-md, 12px) !important;
+        box-sizing: border-box !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    #routing_modal .rt-add-group-paste,
+    :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-paste-group-btn {
+        width: 40px !important;
+        min-width: 40px !important;
+        flex: 0 0 40px !important;
+    }
+
+    /* --- Кнопки «+ Добавить правило» / «+ Добавить группу» внутри группы --- */
+    :is(#mt_modal,#router_dns_modal) .mt-add-rule,
+    #routing_modal .rt-add-btn {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 0 14px !important;
+        font-size:var(--text-size) !important;
+        border-radius: var(--r-sm, 8px) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Иконочные кнопки в шапке группы (bulk/copy/del/toggle) --- */
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .rt-icon-btn,
+    #routing_modal .rt-group-head .rt-icon-btn {
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        padding: 0 !important;
+        border-radius: var(--r-sm, 8px) !important;
+        box-sizing: border-box !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+    #routing_modal .rt-group-head .rt-group-toggle {
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        border-radius: var(--r-sm, 8px) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Кнопка удаления правила ✕ и drag --- */
+    :is(#mt_modal,#router_dns_modal) .mt-rule > .rt-icon-btn,
+    #routing_modal .rt-rule > .rt-icon-btn {
+        height: 32px !important;
+        min-height: 32px !important;
+        max-height: 32px !important;
+        border-radius: var(--r-sm, 8px) !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- HWID-кнопки (Сгенерировать/Записать) в настройках --- */
+    #settings_modal .hwid-buttons .hwid-btn,
+    #settings_modal .hwid-buttons .core-btn,
+    #settings_modal .core-buttons .core-btn {
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 12px !important;
+        font-size:var(--text-size) !important;
+        border-radius: var(--r-sm, 8px) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Кнопки бэкапа (Скачать/Восстановить/Сброс) --- */
+    #settings_modal .backup-btn,
+    #settings_modal .backup-btn-reset,
+    #settings_modal .backup-btns-row .btn,
+    #settings_modal .backup-reset-row .btn {
+        height: 40px !important;
+        min-height: 40px !important;
+        padding: 0 12px !important;
+        font-size:var(--text-size) !important;
+        border-radius: var(--r-sm, 8px) !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* --- Кнопка закрытия модалки (✕) --- */
+    .modal-header .modal-close {
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+        border-radius: 50% !important;
+        box-sizing: border-box !important;
+    }
+}
+
+/* Очень узкие экраны ≤400px */
+@media (max-width: 400px) {
+    .modal-footer-btns .modal-footer-btn,
+    .modal-footer-btns .core-btn,
+    .modal-footer-btns .btn {
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        font-size:var(--text-size) !important;
+        padding: 0 10px !important;
+    }
+    #routing_modal .modal-header .routing-header-actions .modal-footer-btn,
+    #routing_modal .modal-header .routing-header-actions .core-btn,
+    :is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .modal-footer-btn,
+    :is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .core-btn {
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        font-size:var(--text-size) !important;
+    }
+    #routing_modal .modal-header .rt-import-export-btn,
+    :is(#mt_modal,#router_dns_modal) .modal-header .rt-import-export-btn {
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+    }
+}
+
+
+/* MOBILE MODAL PAD +30% (применён) */
+
+
+/* ============================================================
+   GROUP HEADER v4: полукруглый блок actions, круглые удаления
+   ============================================================ */
+
+/* --- Полукруглая подложка вокруг bulk+copy --- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+#routing_modal .rt-group-head .rt-group-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    /* Горизонтальный padding +20%: было 3px → стало 4px с каждой стороны.
+       Слева от bulk и справа от copy теперь больше воздуха. */
+    padding: 2px 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    height: 34px;
+    box-sizing: border-box;
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+[data-theme="dark"] #routing_modal .rt-group-head .rt-group-actions {
+    background: var(--surface-3, var(--surface-2));
+}
+
+/* Кнопки внутри — без собственной подложки, круглые, компактные */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn,
+#routing_modal .rt-group-head .rt-group-actions .rt-icon-btn {
+    background: transparent !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn:hover,
+#routing_modal .rt-group-head .rt-group-actions .rt-icon-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover));
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn svg,
+#routing_modal .rt-group-head .rt-group-actions .rt-icon-btn svg {
+    display: block;
+}
+
+/* Убираем margin-left:auto у bulk (переехал на .mt-group-actions) */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-bulk,
+#routing_modal .rt-group-head .rt-group-bulk {
+    margin-left: 0 !important;
+}
+
+/* --- Удаление группы — круглая с обводкой --- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+#routing_modal .rt-group-head .rt-group-del {
+    background: transparent !important;
+    border: 1px solid var(--btn-danger-border) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del:hover,
+#routing_modal .rt-group-head .rt-group-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border-color: color-mix(in srgb, var(--btn-danger-text), transparent 40%) !important;
+}
+
+/* --- Toggle группы — без подложки --- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+#routing_modal .rt-group-head .rt-group-toggle {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--text-2) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:hover,
+#routing_modal .rt-group-head .rt-group-toggle:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+
+/* --- Удаление правила — круглая БЕЗ подложки (ghost-кнопка) --- */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del,
+#routing_modal .rt-rule .rt-rule-del {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+}
+/* При наведении — мягкий красный кружок (без рамки) */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:hover,
+#routing_modal .rt-rule .rt-rule-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border: none !important;
+}
+/* При нажатии — чуть плотнее, чтобы был тактильный отклик */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:active,
+#routing_modal .rt-rule .rt-rule-del:active {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%)
+    ) !important;
+}
+/* Иконка по центру */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del svg,
+#routing_modal .rt-rule .rt-rule-del svg {
+    display: block;
+    margin: 0;
+}
+
+/* --- Мобильный: actions получает order 20 (2-я строка) --- */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+    #routing_modal .rt-group-head .rt-group-actions {
+        order: 20 !important;
+        margin-left: auto !important;
+        height: 34px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn,
+    #routing_modal .rt-group-head .rt-group-actions .rt-icon-btn {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+    }
+}
+
+
+/* DEL BORDER v5 (применён) */
+
+
+/* PILL PAD v6 (применён) */
+
+
+/* DEL RULE GHOST v7 (применён) */
+
+
+/* ============================================================
+   BUTTON UNIFY v8 — все кнопки действий = ghost (только иконка)
+   Применяется поверх v4/v5/v6/v7, чтобы привести всё к одному виду.
+   ============================================================ */
+
+/* ---------- Удаление ГРУППЫ: ghost, круглая, без рамки ---------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+#routing_modal .rt-group-head .rt-group-del {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del:hover,
+#routing_modal .rt-group-head .rt-group-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del:active,
+#routing_modal .rt-group-head .rt-group-del:active {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%)
+    ) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del svg,
+#routing_modal .rt-group-head .rt-group-del svg {
+    display: block;
+    margin: 0;
+}
+
+/* ---------- Удаление ПРАВИЛА: ghost, круглая, без рамки ---------- */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del,
+#routing_modal .rt-rule .rt-rule-del {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:hover,
+#routing_modal .rt-rule .rt-rule-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:active,
+#routing_modal .rt-rule .rt-rule-del:active {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%)
+    ) !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del svg,
+#routing_modal .rt-rule .rt-rule-del svg {
+    display: block;
+    margin: 0;
+}
+
+/* ---------- Toggle группы: ghost (уже так, но фиксируем) ---------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+#routing_modal .rt-group-head .rt-group-toggle {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--text-2) !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: var(--r-sm, 8px) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:hover,
+#routing_modal .rt-group-head .rt-group-toggle:hover {
+    background-image: linear-gradient(
+        var(--btnclc-hover),
+        var(--btnclc-hover)
+    ) !important;
+}
+
+/* ---------- Пилюля bulk+copy: только контейнер с рамкой ---------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+#routing_modal .rt-group-head .rt-group-actions {
+    height: 34px !important;
+}
+
+/* Кнопки внутри пилюли — ghost без рамки (уже так, но на всякий) */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn,
+#routing_modal .rt-group-head .rt-group-actions .rt-icon-btn {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+}
+
+/* ---------- Выравнивание всех кнопок в шапке группы по одной высоте ---------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-icon-btn,
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+#routing_modal .rt-group-head .rt-icon-btn,
+#routing_modal .rt-group-head .mt-group-toggle,
+#routing_modal .rt-group-head .rt-group-del {
+    align-self: center !important;
+}
+
+
+/* ============================================================
+   UNIFY FINAL v9 — del group с обводкой, единый стиль RT+MT
+   ============================================================ */
+
+/* ---------- Удаление ГРУППЫ: круглая с обводкой ---------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+#routing_modal .rt-group-head .rt-group-del {
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid var(--btn-danger-border) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del:hover,
+#routing_modal .rt-group-head .rt-group-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border-color: color-mix(in srgb, var(--btn-danger-text), transparent 40%) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del:active,
+#routing_modal .rt-group-head .rt-group-del:active {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%)
+    ) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del svg,
+#routing_modal .rt-group-head .rt-group-del svg {
+    display: block;
+    margin: 0;
+}
+
+/* ---------- Пилюля bulk+copy: единая для MT и RT ---------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+#routing_modal .rt-group-head .rt-group-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 2px 4px !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px !important;
+    height: 34px !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+}
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+[data-theme="dark"] #routing_modal .rt-group-head .rt-group-actions {
+    background: var(--surface-3, var(--surface-2)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn,
+#routing_modal .rt-group-head .rt-group-actions .rt-icon-btn {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn:hover,
+#routing_modal .rt-group-head .rt-group-actions .rt-icon-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn svg,
+#routing_modal .rt-group-head .rt-group-actions .rt-icon-btn svg {
+    display: block;
+    margin: 0;
+}
+
+/* Убираем лишний margin-left:auto у самих bulk/copy (переехал на контейнер) */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-bulk,
+#routing_modal .rt-group-head .rt-group-bulk {
+    margin-left: 0 !important;
+}
+
+/* ---------- Toggle группы: ghost без рамки (единый) ---------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+#routing_modal .rt-group-head .rt-group-toggle {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    color: var(--text-2) !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: var(--r-sm, 8px) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:hover,
+#routing_modal .rt-group-head .rt-group-toggle:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+
+/* ---------- Удаление ПРАВИЛА: ghost круглый (единый) ---------- */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del,
+#routing_modal .rt-rule .rt-rule-del {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:hover,
+#routing_modal .rt-rule .rt-rule-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del svg,
+#routing_modal .rt-rule .rt-rule-del svg {
+    display: block;
+    margin: 0;
+}
+
+/* ---------- Мобильный: порядок и размеры пилюли в обеих модалках ---------- */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+    #routing_modal .rt-group-head .rt-group-actions {
+        order: 20 !important;
+        margin-left: auto !important;
+        height: 34px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn,
+    #routing_modal .rt-group-head .rt-group-actions .rt-icon-btn {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+    #routing_modal .rt-group-head .rt-group-del {
+        order: 20 !important;
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+    #routing_modal .rt-group-head .rt-group-toggle {
+        order: 20 !important;
+    }
+}
+
+
+/* ============================================================
+   UNIFIED BUTTON CSS v10 — единый стиль для MT и Routing
+   Применяется в конце, перебивает все предыдущие v4..v9.
+   ============================================================ */
+
+/* -----------------------------------------------------------------
+   1. Пилюля-контейнер вокруг bulk + copy (одинаковая в обеих модалках)
+   ----------------------------------------------------------------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+#routing_modal .rt-group-head .rt-group-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 2px 4px !important;
+    height: 34px !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+}
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+[data-theme="dark"] #routing_modal .rt-group-head .rt-group-actions {
+    background: var(--surface-3, var(--surface-2)) !important;
+    border-color: var(--line) !important;
+}
+
+/* Кнопки внутри пилюли (bulk + copy) — ghost, круглые, без рамок */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    color: var(--text-2) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn:hover,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn svg,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+
+/* Убираем лишний margin-left:auto у bulk/copy — он теперь у контейнера */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-bulk,
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-copy,
+#routing_modal .rt-group-head .rt-group-bulk,
+#routing_modal .rt-group-head .rt-group-copy {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* -----------------------------------------------------------------
+   2. Кнопка удаления ГРУППЫ — круглая с обводкой (единообразно)
+   ----------------------------------------------------------------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+#routing_modal .rt-group-head .rt-group-del {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid var(--btn-danger-border) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del:hover,
+#routing_modal .rt-group-head .rt-group-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border-color: color-mix(in srgb, var(--btn-danger-text), transparent 40%) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del svg,
+#routing_modal .rt-group-head .rt-group-del svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+
+/* -----------------------------------------------------------------
+   3. Toggle группы — ghost (без фона/рамки), единый
+   ----------------------------------------------------------------- */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+#routing_modal .rt-group-head .rt-group-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: var(--r-sm, 8px) !important;
+    box-shadow: none !important;
+    color: var(--text-2) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:hover,
+#routing_modal .rt-group-head .rt-group-toggle:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle svg,
+#routing_modal .rt-group-head .rt-group-toggle svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+    transition: transform .18s ease;
+    transform-origin: 50% 50%;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-card.collapsed .mt-group-toggle svg,
+#routing_modal .rt-group-card.collapsed .rt-group-toggle svg {
+    transform: rotate(-90deg) !important;
+}
+
+/* -----------------------------------------------------------------
+   4. Кнопка удаления ПРАВИЛА — ghost, БЕЗ рамки, круглый hover
+   ----------------------------------------------------------------- */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del,
+#routing_modal .rt-rule .rt-rule-del {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;                 /* ← РАМКИ НЕТ */
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    color: var(--btn-danger-text) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:hover,
+#routing_modal .rt-rule .rt-rule-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:active,
+#routing_modal .rt-rule .rt-rule-del:active {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%)
+    ) !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del svg,
+#routing_modal .rt-rule .rt-rule-del svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+
+/* -----------------------------------------------------------------
+   5. Кнопка «+ Добавить правило» — единый стиль
+   ----------------------------------------------------------------- */
+:is(#mt_modal,#router_dns_modal) .mt-add-rule,
+#routing_modal .rt-add-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 6px 14px !important;
+    margin-top: 8px !important;
+    font-size:var(--text-size) !important;
+    background: var(--btn-info-bg) !important;
+    color: var(--btn-info-text) !important;
+    border: 1px solid var(--btn-info-border) !important;
+    border-radius: var(--r-sm) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .mt-add-rule:hover,
+#routing_modal .rt-add-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+
+/* -----------------------------------------------------------------
+   6. Мобильный: тот же стиль, чуть компактнее
+   ----------------------------------------------------------------- */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn,
+    #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        max-height: 30px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+    #routing_modal .rt-group-head .rt-group-del {
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+    #routing_modal .rt-group-head .rt-group-toggle {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+    }
+}
+
+/* UNIFIED BUTTON CSS v10 (применён) */
+
+
+/* ============================================================
+   UNIFIED BUTTON CSS v11 — финал: ролевые цвета иконок в пилюле
+   Перебивает v10, где был неправильный color: var(--text-2).
+   ============================================================ */
+
+/* Пилюля-контейнер — без изменений, идентична в MT и Routing */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+#routing_modal .rt-group-head .rt-group-actions {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 4px !important;
+    padding: 2px 4px !important;
+    height: 34px !important;
+    background: var(--surface-2) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 999px !important;
+    box-sizing: border-box !important;
+    flex: 0 0 auto !important;
+    margin-left: auto !important;
+}
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+[data-theme="dark"] #routing_modal .rt-group-head .rt-group-actions {
+    background: var(--surface-3, var(--surface-2)) !important;
+    border-color: var(--line) !important;
+}
+
+/* Кнопки внутри пилюли — базовые */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 28px !important;
+    width: 28px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    cursor: pointer;
+    color: var(--text-2); /* fallback */
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn:hover,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn svg,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+
+/* РОЛЕВЫЕ ЦВЕТА — bulk синий, copy зелёный (одинаково в MT и Routing) */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .mt-group-bulk,
+#routing_modal .rt-group-head .rt-group-actions > .rt-group-bulk {
+    color: var(--btn-info-text) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .mt-group-copy,
+#routing_modal .rt-group-head .rt-group-actions > .rt-group-copy {
+    color: var(--btn-primary-text) !important;
+}
+
+/* Удаление группы — круглая с обводкой, идентична в обеих */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+#routing_modal .rt-group-head .rt-group-del {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    min-width: 34px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: 1px solid var(--btn-danger-border) !important;
+    border-radius: 50% !important;
+    box-shadow: none !important;
+    color: var(--btn-danger-text) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del:hover,
+#routing_modal .rt-group-head .rt-group-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border-color: color-mix(in srgb, var(--btn-danger-text), transparent 40%) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del svg,
+#routing_modal .rt-group-head .rt-group-del svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+
+/* Toggle группы — ghost, идентичен в обеих */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+#routing_modal .rt-group-head .rt-group-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 40px !important;
+    width: 40px !important;
+    min-width: 40px !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    max-height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: var(--r-sm, 8px) !important;
+    box-shadow: none !important;
+    color: var(--text-2) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:hover,
+#routing_modal .rt-group-head .rt-group-toggle:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle svg,
+#routing_modal .rt-group-head .rt-group-toggle svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+    transition: transform .18s ease;
+    transform-origin: 50% 50%;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-card.collapsed .mt-group-toggle svg,
+#routing_modal .rt-group-card.collapsed .rt-group-toggle svg {
+    transform: rotate(-90deg) !important;
+}
+
+/* Удаление правила — ghost, круглая, БЕЗ рамки, идентично в обеих */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del,
+#routing_modal .rt-rule .rt-rule-del {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 50% !important;
+    color: var(--btn-danger-text) !important;
+    cursor: pointer;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:hover,
+#routing_modal .rt-rule .rt-rule-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:active,
+#routing_modal .rt-rule .rt-rule-del:active {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%)
+    ) !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del svg,
+#routing_modal .rt-rule .rt-rule-del svg {
+    display: block !important;
+    margin: 0 !important;
+    pointer-events: none;
+}
+
+/* Мобильный: те же размеры в обеих */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn,
+    #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+        flex: 0 0 30px !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 30px !important;
+        min-height: 30px !important;
+        max-height: 30px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .rt-group-del,
+    #routing_modal .rt-group-head .rt-group-del {
+        flex: 0 0 34px !important;
+        width: 34px !important;
+        min-width: 34px !important;
+        height: 34px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+    #routing_modal .rt-group-head .rt-group-toggle {
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+    }
+}
+
+/* UNIFIED BUTTON CSS v11 (применён) */
+
+
+/* ============================================================
+   DEL RULE NO-BORDER v12 — окончательно убираем рамку/подложку
+   Перебивает все предыдущие v4..v11 и базовый .rt-icon-btn
+   ============================================================ */
+
+/* Обнуляем ВСЕ свойства рамки/фона для кнопки удаления правила
+   во всех состояниях (default / hover / active / focus) — в MT и Routing. */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del,
+#routing_modal .rt-rule .rt-rule-del,
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:hover,
+#routing_modal .rt-rule .rt-rule-del:hover,
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:active,
+#routing_modal .rt-rule .rt-rule-del:active,
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:focus,
+#routing_modal .rt-rule .rt-rule-del:focus,
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:focus-visible,
+#routing_modal .rt-rule .rt-rule-del:focus-visible,
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:focus-within,
+#routing_modal .rt-rule .rt-rule-del:focus-within {
+    border: 0 !important;
+    border-width: 0 !important;
+    border-style: none !important;
+    border-color: transparent !important;
+    outline: 0 !important;
+    outline-offset: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    color: var(--btn-danger-text) !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+}
+
+/* Размеры и центрирование — как в v10/v11 (без изменений) */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del,
+#routing_modal .rt-rule .rt-rule-del {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    min-width: 32px !important;
+    height: 32px !important;
+    min-height: 32px !important;
+    max-height: 32px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border-radius: 50% !important;
+    cursor: pointer;
+}
+
+/* Мягкий красный кружок ТОЛЬКО при наведении (UX-подсказка) */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:hover,
+#routing_modal .rt-rule .rt-rule-del:hover {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 88%)
+    ) !important;
+    border: 0 !important;
+}
+/* При нажатии — чуть плотнее */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del:active,
+#routing_modal .rt-rule .rt-rule-del:active {
+    background-image: linear-gradient(
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%),
+        color-mix(in srgb, var(--btn-danger-text), transparent 75%)
+    ) !important;
+    border: 0 !important;
+}
+
+/* Иконка по центру, никакой обводки от родителя */
+:is(#mt_modal,#router_dns_modal) .rt-rule .rt-rule-del svg,
+#routing_modal .rt-rule .rt-rule-del svg {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    pointer-events: none;
+}
+
+/* Убираем базовый border-color у .rt-rule-del (без !important — чтобы не мешало ниже) */
+.rt-rule-del {
+    border-color: transparent !important;
+}
+
+/* DEL RULE NO-BORDER v12 (применён) */
+
+
+/* ============================================================
+   BACKUP ICON v1 — иконочная кнопка «Бэкапы»
+   ============================================================ */
+
+/* Десктоп: нейтральный серый стиль, как «system action» */
+:is(#mt_modal,#router_dns_modal) .modal-header .rt-import-export-btn.mt-io-backup {
+    background: var(--btn-neutral-bg) !important;
+    color:      var(--btn-neutral-text) !important;
+    border:     1px solid var(--btn-neutral-border) !important;
+}
+:is(#mt_modal,#router_dns_modal) .modal-header .rt-import-export-btn.mt-io-backup:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover)) !important;
+}
+
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) .modal-header .rt-import-export-btn.mt-io-backup {
+    background: var(--btn-neutral-bg) !important;
+    color:      var(--btn-neutral-text) !important;
+    border-color: var(--btn-neutral-border) !important;
+}
+
+/* Иконка по центру */
+:is(#mt_modal,#router_dns_modal) .modal-header .rt-import-export-btn.mt-io-backup svg {
+    display: block !important;
+    margin: 0 !important;
+}
+
+/* Мобильный: 44×44 как у import/export */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .rt-import-export-btn.mt-io-backup {
+        width: 44px !important;
+        min-width: 44px !important;
+        height: 44px !important;
+        min-height: 44px !important;
+        max-height: 44px !important;
+    }
+}
+
+/* Очень узкие экраны: 40×40 */
+@media (max-width: 400px) {
+    :is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .rt-import-export-btn.mt-io-backup {
+        width: 40px !important;
+        min-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+    }
+}
+
+/* BACKUP ICON v1 (применён) */
+
+
+/* ============================================================
+   MT STICKY TOOLBAR v1 — закреплённый блок статус+панель
+   ============================================================ */
+
+/* Sticky-обёртка: modal-header + mt-sticky-bar вместе */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 6px 20px 10px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 9;
+}
+
+/* Отменяем прежний sticky у modal-header — теперь sticky на обёртке */
+:is(#mt_modal,#router_dns_modal) .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+}
+
+/* mt-sticky-bar — сразу под шапкой; нижняя граница только у неё */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar {
+    top: 0;   /* переопределяется ниже через calc, если нужно */
+}
+
+/* Status bar внутри sticky — без верхнего margin */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-status {
+    margin: 0;
+    align-self: stretch;
+}
+
+/* Toolbar внутри sticky — те же стили что и раньше */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: stretch;
+    margin: 0;
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-add-group {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-paste-group-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-reload-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    min-width: 42px;
+    height: auto;
+    min-height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--btn-info-bg);
+    color: var(--btn-info-text);
+    border: 1px solid var(--btn-info-border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-paste-group-btn:hover,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-reload-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover));
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-paste-group-btn:active,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-reload-btn:active {
+    transform: scale(.97);
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-paste-group-btn svg,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-reload-btn svg {
+    display: block;
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-reload-btn:disabled {
+    filter: opacity(.55);
+    cursor: wait;
+}
+
+/* Скрываем скрытый блок глобальных — не влияет на layout */
+:is(#mt_modal,#router_dns_modal) #mt_global_box[style*="display:none"],
+:is(#mt_modal,#router_dns_modal) #mt_global_box[style*="display: none"] {
+    display: none !important;
+}
+
+/* mt-root — без верхнего padding, т.к. sticky-bar уже даёт отступ */
+:is(#mt_modal,#router_dns_modal) .mt-root {
+    padding-top: 8px !important;
+}
+
+/* Мобильный */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar {
+        padding: 6px 12px 10px;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-paste-group-btn,
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-reload-btn {
+        flex: 0 0 40px;
+        width: 40px;
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+/* MT STICKY TOOLBAR v1 (применён) */
+
+
+/* ============================================================
+   MT STICKY FIX v2 — один sticky-контейнер для header+toolbar
+   ============================================================ */
+
+/* Обёртка — единственный sticky-элемент */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 10 !important;
+    background: var(--bg) !important;
+    border-radius: var(--r-xl) var(--r-xl) 0 0 !important;
+}
+
+/* Внутри обёртки modal-header больше НЕ sticky */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top .modal-header,
+:is(#mt_modal,#router_dns_modal) .modal-header {
+    position: relative !important;
+    top: auto !important;
+    z-index: auto !important;
+    border-radius: 0 !important;
+}
+
+/* Внутри обёртки mt-sticky-bar тоже НЕ sticky */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar {
+    position: relative !important;
+    top: auto !important;
+    z-index: auto !important;
+}
+
+/* Скругления и границы: шапка сверху, sticky-bar снизу */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top .modal-header {
+    border-bottom: none !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 4px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar {
+    padding-top: 4px !important;
+    border-bottom: 1px solid var(--line) !important;
+}
+
+/* Мобильный: те же правила */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top {
+        border-radius: 0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top .modal-header {
+        border-radius: 0 !important;
+    }
+}
+
+/* MT STICKY FIX v2 (применён) */
+
+
+/* ============================================================
+   MT GLOBAL IFACE v1 — кнопка глобального интерфейса + бейдж «Авто»
+   ============================================================ */
+
+/* Кнопка 🌐 — зелёная (primary), справа от «+ Добавить группу» */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-global-iface-btn,
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-global-iface-btn {
+    flex: 0 0 42px;
+    width: 42px;
+    min-width: 42px;
+    height: auto;
+    min-height: 34px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
+    border: 1px solid var(--btn-primary-border);
+    border-radius: var(--r-sm);
+    cursor: pointer;
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-global-iface-btn:hover,
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-global-iface-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover));
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-global-iface-btn:active,
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-global-iface-btn:active {
+    transform: scale(.97);
+}
+:is(#mt_modal,#router_dns_modal) .mt-global-iface-btn svg {
+    display: block;
+}
+
+/* Бейдж «Авто» — для пикеров, где выбран глобальный интерфейс */
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker[data-auto="1"] .mt-iface-name {
+    color: var(--btn-primary-text);
+    font-weight:var(--text-weight);
+}
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker[data-auto="1"] .mt-iface-display {
+    border-color: color-mix(in srgb, var(--btn-primary-text), transparent 60%);
+}
+
+/* Мобильный: 40×40 */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-global-iface-btn,
+    :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-global-iface-btn {
+        flex: 0 0 40px;
+        width: 40px;
+        min-width: 40px;
+        min-height: 40px;
+    }
+}
+
+/* MT GLOBAL IFACE v1 (применён) */
+
+
+/* ============================================================
+   MT GLOBAL IFACE DD v2 — dropdown + откат «Авто»
+   ============================================================ */
+
+/* Контейнер dropdown — fixed позиционирование рядом с кнопкой */
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) {
+    position: fixed;
+    z-index: 5000;
+    min-width: 220px;
+    max-width: 320px;
+    max-height: 60vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--ui-control-outline);
+    border-radius: var(--r-md);
+    box-shadow: 0 8px 24px -6px rgba(0,0,0,.18), 0 2px 6px rgba(0,0,0,.08);
+    padding: 4px;
+    -webkit-overflow-scrolling: touch;
+}
+[data-theme="dark"] :is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) {
+    background: var(--surface-2);
+    border-color: var(--ui-control-outline);
+    box-shadow: 0 8px 24px -6px rgba(0,0,0,.55), 0 2px 6px rgba(0,0,0,.35);
+}
+
+/* Пункт списка */
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) :is(.mt-global-iface-dd-item, .mt-group-iface-dd-item) {
+    display:block; width:100%; box-sizing:border-box; position:relative;
+    border:0; background:transparent; color:var(--text); font-family:var(--text-font-family); text-align:left;
+    padding:10px 30px 10px 10px;
+    border-radius:var(--r-sm);
+    cursor:pointer;
+    transition:background .12s;
+    line-height: 1.25;
+}
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) :is(.mt-global-iface-dd-item, .mt-group-iface-dd-item):hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover));
+}
+
+/* Selected dropdown options use the shared blue accent. */
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) :is(.mt-global-iface-dd-item, .mt-group-iface-dd-item).is-current {
+    background: color-mix(in srgb, var(--btn-info-text), transparent 90%);
+}
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) :is(.mt-global-iface-dd-item, .mt-group-iface-dd-item).is-current .mt-global-iface-dd-name {
+    color: var(--btn-info-text);
+    font-weight:var(--text-weight);
+}
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) :is(.mt-global-iface-dd-item, .mt-group-iface-dd-item).is-current::after {
+    content: "✓";
+    position:absolute; right:10px; top:50%; transform:translateY(-50%);
+    color: var(--btn-info-text);
+    font-weight:var(--text-weight);
+}
+
+/* Имя интерфейса */
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) .mt-global-iface-dd-name {
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+/* Описание серым снизу */
+:is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) .mt-global-iface-dd-desc {
+    font-size:var(--text-size);
+    color: var(--text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+}
+
+/* Отменяем подсветку пикера для data-auto (не используется) */
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker[data-auto="1"] .mt-iface-name {
+    color: inherit;
+    font-weight:var(--text-weight);
+}
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker[data-auto="1"] .mt-iface-display {
+    border-color: var(--line);
+}
+
+/* MT GLOBAL IFACE DD v2 (применён) */
+
+
+/* MT REMOVE CANCEL v1 (применён) */
+
+
+/* RT REMOVE CANCEL v1 (применён) */
+
+
+/* ============================================================
+   SETTINGS MERGE ROUTING v1 — заголовок «Маршрутизация»
+   ============================================================ */
+
+/* Ровный отступ URL-поля внутри объединённого блока */
+#settings_modal #routing_url_field {
+    margin-left: 24px !important;
+    padding-left: 0 !important;
+}
+#settings_modal #routing_engine_block {
+    transition: opacity .15s ease;
+}
+
+/* Мобильный: уменьшенный отступ */
+@media (max-width: 640px) {
+    #settings_modal #routing_url_field {
+        margin-left: 8px !important;
+    }
+    #settings_modal #routing_engine_block {
+        margin-left: 0 !important;
+        padding: 10px 10px !important;
+    }
+}
+
+/* SETTINGS MERGE ROUTING v1 (применён) */
+
+
+/* SETTINGS BOX KEENETIC-HWID-PING v1 (применён) */
+
+
+/* ============================================================
+   SETTINGS STICKY FOOTER v2 — скролл внутри modal-content,
+   шапка/футер sticky относительно него.
+   ============================================================ */
+
+/* modal-content — обычный скролл-контейнер, НЕ flex, overflow-y: auto */
+#settings_modal .modal-content {
+    padding: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: block !important;
+    max-height: calc(100vh - 100px) !important;
+    /* Скролл-контейнер — сам .modal-content, sticky работает относительно него */
+}
+
+/* Шапка — sticky сверху */
+#settings_modal .modal-header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 12 !important;
+    background: var(--bg) !important;
+    margin: 0 !important;
+    padding: 16px 20px 12px !important;
+    border-bottom: 1px solid var(--line) !important;
+}
+
+/* Футер — sticky снизу */
+#settings_modal .modal-footer-btns {
+    position: sticky !important;
+    bottom: 0 !important;
+    z-index: 12 !important;
+    background: var(--bg) !important;
+    margin: 0 !important;
+    padding: 12px 20px 16px !important;
+    border-top: 1px solid var(--line) !important;
+    box-shadow: 0 -6px 12px -8px rgba(0,0,0,.10);
+}
+[data-theme="dark"] #settings_modal .modal-footer-btns {
+    box-shadow: 0 -6px 12px -8px rgba(0,0,0,.45);
+}
+
+/* Все секции — обычные отступы */
+#settings_modal .modal-content > .modal-section-title {
+    padding: 0 20px !important;
+    margin: 14px 0 8px !important;
+}
+#settings_modal .modal-content > .setting-field,
+#settings_modal .modal-content > .xray-manager-box,
+#settings_modal .modal-content > .backup-box {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+}
+#settings_modal .modal-header + .modal-section-title {
+    margin-top: 8px !important;
+}
+
+/* Мобильный */
+@media (max-width: 640px) {
+    #settings_modal .modal-content {
+        max-height: 100vh !important;
+        height: 100vh !important;
+    }
+    #settings_modal .modal-header {
+        padding: 12px 14px 10px !important;
+    }
+    #settings_modal .modal-footer-btns {
+        padding: 10px 14px calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+    #settings_modal .modal-content > .modal-section-title {
+        padding: 0 14px !important;
+    }
+    #settings_modal .modal-content > .setting-field,
+    #settings_modal .modal-content > .xray-manager-box,
+    #settings_modal .modal-content > .backup-box {
+        margin-left: 14px !important;
+        margin-right: 14px !important;
+    }
+}
+
+/* SETTINGS STICKY FOOTER v2 (применён) */
+
+
+/* MT SAVE BACKUPS v1 (применён) */
+
+
+/* MT SAVE BACKUPS FIX v2 (применён) */
+
+
+/* ============================================================
+   MT RESET RULES v1 — кнопка «Сбросить правила» внизу модалки
+   ============================================================ */
+
+/* Footer внизу modal-content — кнопка слева, отдельной строкой */
+:is(#mt_modal,#router_dns_modal) .mt-modal-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 12px 20px 16px;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    background: var(--bg);
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    background: var(--btn-danger-bg);
+    color:      var(--btn-danger-text);
+    border:     1px solid var(--btn-danger-border);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+:is(#mt_modal,#router_dns_modal) .mt-reset-btn:hover {
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover));
+}
+:is(#mt_modal,#router_dns_modal) .mt-reset-btn:active { transform: scale(.97); }
+:is(#mt_modal,#router_dns_modal) .mt-reset-btn:disabled {
+    opacity: .55;
+    cursor: wait;
+}
+:is(#mt_modal,#router_dns_modal) .mt-reset-btn svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Мобильный: кнопка на всю ширину */
+@media (max-width: 640px) {
+    :is(#mt_modal,#router_dns_modal) .mt-modal-footer {
+        padding: 10px 12px calc(14px + env(safe-area-inset-bottom, 0px));
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-reset-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 11px 16px;
+        font-size:var(--text-size);
+    }
+}
+
+/* MT RESET RULES v1 (применён) */
+
+/* Настройки: навигация по разделам, отдельная прокрутка содержимого. */
+#settings_modal { padding:24px !important; }
+#settings_modal .modal-content { display:flex; flex-direction:column; width:960px !important; max-width:calc(100vw - 48px) !important; height:760px !important; max-height:calc(100dvh - 48px) !important; overflow:hidden !important; padding:0 !important; border-radius:20px !important; }
+#settings_modal .modal-header { position:relative !important; flex-shrink:0; padding:20px 26px !important; }
+#settings_modal .modal-title { font-size:var(--text-size) !important; line-height:1.35; }
+#settings_modal .settings-header-description { margin-top:5px; font-size:var(--text-size); color:var(--text-2); }
+#settings_modal .settings-workspace { display:flex; flex:1; min-height:0; overflow:hidden; }
+#settings_modal .settings-sidebar { display:flex; flex-direction:column; gap:6px; flex:0 0 206px; padding:22px 14px; background:var(--surface-2); border-right:1px solid var(--line); }
+#settings_modal .settings-nav-item { text-align:left; border:0; background:transparent; color:var(--text-2); font:inherit; font-size:var(--text-size) !important; font-weight:var(--text-weight) !important; padding:12px 14px; border-radius:10px; cursor:pointer; min-height:44px; white-space:nowrap; }
+#settings_modal .settings-nav-item:hover { background:var(--bg); color:var(--text); }
+#settings_modal .settings-nav-item[aria-current="page"] { background:var(--bg); color:#1971c2; font-weight:var(--text-weight) !important; box-shadow:0 1px 4px rgba(0,0,0,.05); }
+[data-theme="dark"] #settings_modal .settings-nav-item[aria-current="page"] { color:#74b9ff; }
+#settings_modal .settings-sidebar-version { margin-top:auto; padding:24px 14px 0; color:var(--text-2); font-size:var(--text-size); }
+#settings_modal .settings-scroll { flex:1; min-width:0; overflow-y:auto; overscroll-behavior:contain; padding:26px 30px 32px; scrollbar-gutter:stable; }
+#settings_modal .settings-panel[hidden] { display:none !important; }
+#settings_modal .settings-panel h3 { margin:0 0 6px; color:var(--text); font-size:var(--text-size); font-weight:var(--text-weight); }
+#settings_modal .settings-description { margin:0 0 28px; line-height:1.6; color:var(--text-2); font-size:var(--text-size); }
+#settings_modal .settings-panel .modal-section-title { font-size:var(--text-size) !important; font-weight:var(--text-weight); text-transform:none !important; margin:26px 0 12px !important; padding:0 !important; }
+#settings_modal .settings-panel .modal-section-title::after { display:none; }
+#settings_modal .settings-panel .xray-manager-box, #settings_modal .settings-panel .backup-box { background:transparent !important; border:0 !important; border-radius:0 !important; padding:0 !important; margin:0 0 24px !important; box-shadow:none !important; }
+#settings_modal .settings-panel .setting-field { margin-bottom:14px; gap:16px; }
+#settings_modal .setting-label { font-size:var(--text-size) !important; line-height:1.5; }
+#subs_container .sub-url-input,
+#settings_modal .settings-panel input:not([type="checkbox"]):not([type="file"]):not([type="hidden"]), #settings_modal .settings-panel select { min-height:40px; border-radius:9px !important; font-size:var(--text-size) !important; }
+#settings_modal .setting-input { min-width:0 !important; }
+#settings_modal .hwid-input-row { display:flex; align-items:center; gap:8px; min-width:0; }
+#settings_modal .hwid-input-row #hwid_input { flex:1 1 0; width:0 !important; min-width:0 !important; }
+#settings_modal .settings-hwid-generate {
+ display:inline-flex; align-items:center; justify-content:center;
+ flex:0 0 36px; width:36px; height:40px; padding:8px;
+ border:0; border-radius:10px; background:transparent; box-shadow:none;
+ color:var(--settings-action-text); cursor:pointer;
+ transition:background-color .15s,transform .08s;
+}
+#settings_modal .settings-hwid-generate svg { display:block; width:18px; height:18px; }
+#settings_modal .settings-hwid-generate:hover {
+ background:var(--settings-action-bg); background-image:none; filter:none;
+}
+#settings_modal .settings-hwid-generate:active {
+ background:color-mix(in srgb,var(--settings-action-text) 15%,transparent);
+ background-image:none; transform:scale(.94);
+}
+#settings_modal .hwid-editor > .hwid-buttons { padding-left:44px; }
+#settings_modal input[name="proxy_port"] { flex:0 0 100px !important; width:100px !important; }
+#settings_modal .core-controls { gap:12px; }
+#settings_modal .core-select { min-width:0; }
+#settings_modal .btn { min-height:38px; font-size:var(--text-size); border-radius:9px !important; }
+#settings_modal .modal-footer-btns { position:relative !important; flex-shrink:0; padding:16px 26px !important; display:flex !important; justify-content:flex-end; gap:10px; }
+#settings_modal .modal-footer-btns button { width:auto !important; min-height:42px; padding:10px 20px !important; }
+#settings_modal .modal-footer-btns button[type="submit"] { background:var(--ui-primary-button-bg) !important; border-color:var(--ui-primary-button-bg) !important; color:#fff !important; font-weight:var(--text-weight); }
+#subs_container .sub-url-input:focus-visible, #settings_modal button:focus-visible, #settings_modal input:focus-visible, #settings_modal select:focus-visible { outline:2px solid #1971c2; outline-offset:3px; }
+@media(max-width:760px) {
+ #settings_modal { padding:0 !important; }
+ #settings_modal .modal-content { width:100vw !important; max-width:100vw !important; height:100dvh !important; max-height:100dvh !important; border-radius:0 !important; }
+ #settings_modal .modal-header { padding:16px 18px !important; }
+ #settings_modal .modal-title { font-size:var(--text-size) !important; }
+ #settings_modal .settings-header-description { display:none; }
+ #settings_modal .settings-workspace { flex-direction:column; }
+ #settings_modal .settings-sidebar { flex:0 0 auto; flex-direction:row; overflow-x:auto; border-right:0; border-bottom:1px solid var(--line); padding:10px 12px; gap:4px; }
+ #settings_modal .settings-nav-item { padding:10px 12px; min-height:40px; }
+ #settings_modal .settings-sidebar-version { display:none; }
+ #settings_modal .settings-scroll { padding:22px 18px 28px; }
+ #settings_modal .settings-panel .setting-field { flex-direction:column; align-items:stretch; gap:7px; }
+ #settings_modal .settings-panel .setting-label { width:auto !important; margin:0 !important; }
+ #settings_modal .settings-panel .setting-field > div { min-width:0 !important; }
+ #settings_modal .core-controls { flex-wrap:wrap; }
+ #settings_modal .core-select { flex:1 1 100%; width:100%; }
+ #settings_modal .modal-footer-btns { padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px)) !important; }
+}
+
+/* Фиксированная геометрия: шапка, содержимое, нижняя панель. */
+#settings_modal .modal-content {
+    display:grid !important;
+    grid-template-rows:auto minmax(0,1fr) auto !important;
+    align-content:stretch !important;
+}
+#settings_modal .settings-workspace { min-height:0 !important; height:100% !important; }
+#settings_modal .settings-scroll { min-height:0 !important; }
+#settings_modal .settings-sidebar { min-height:0 !important; overflow-y:auto; }
+#settings_modal .modal-footer-btns {
+    flex:0 0 auto !important;
+    min-height:0 !important;
+    height:auto !important;
+    align-self:stretch !important;
+    align-items:center !important;
+    flex-wrap:nowrap !important;
+}
+#settings_modal .settings-footer-version {
+    margin-right:auto;
+    color:var(--text-2);
+    font-size:var(--text-size);
+    white-space:nowrap;
+}
+@media(max-width:760px) {
+    #settings_modal .settings-sidebar { overflow-y:hidden; }
+    #settings_modal .modal-footer-btns { flex-direction:row !important; }
+    #settings_modal .modal-footer-btns button { padding:10px 14px !important; }
+}
+
+/* Единые кнопки управления в настройках. */
+#settings_modal {
+ --settings-action-bg:#edf4ff;
+ --settings-action-border:#c5d8f5;
+ --settings-action-text:#205dab;
+ --settings-danger-bg:#fff1f0;
+ --settings-danger-border:#f3cdca;
+ --settings-danger-text:#b53730;
+}
+[data-theme="dark"] #settings_modal {
+ --settings-action-bg:#192e48;
+ --settings-action-border:#33577e;
+ --settings-action-text:#a4ccff;
+ --settings-danger-bg:#3b2225;
+ --settings-danger-border:#694044;
+ --settings-danger-text:#ffb2ac;
+}
+#settings_modal .settings-panel .btn, #settings_modal .modal-footer-btns .btn {
+ display:inline-flex !important;
+ align-items:center !important;
+ justify-content:center !important;
+ gap:8px;
+ width:auto !important;
+ min-height:40px !important;
+ padding:10px 16px !important;
+ border-radius:10px !important;
+ border:1px solid var(--settings-action-border) !important;
+ background:var(--settings-action-bg) !important;
+ color:var(--settings-action-text) !important;
+ font-family:var(--text-font-family);
+ font-size:var(--text-size) !important;
+ font-weight:var(--text-weight) !important;
+ line-height:1.3 !important;
+ cursor:pointer;
+ text-decoration:none;
+ transition:filter .15s,border-color .15s;
+}
+#settings_modal .settings-panel .btn:hover, #settings_modal .modal-footer-btns .btn:hover { filter:brightness(.96); }
+[data-theme="dark"] #settings_modal .settings-panel .btn:hover { filter:brightness(1.15); }
+#settings_modal .settings-panel .core-btn-remove, #settings_modal .settings-panel .backup-btn-reset {
+ background:var(--settings-danger-bg) !important;
+ border-color:var(--settings-danger-border) !important;
+ color:var(--settings-danger-text) !important;
+}
+#settings_modal .btn:disabled { opacity:.55; cursor:wait; }
+#settings_modal .modal-footer-btns .modal-footer-cancel {
+ background:var(--bg) !important; border-color:var(--line) !important; color:var(--text) !important;
+}
+#settings_modal .modal-footer-btns button[type="submit"] {
+ background:var(--ui-primary-button-bg) !important; border-color:var(--ui-primary-button-bg) !important; color:white !important;
+}
+#settings_modal .settings-panel .settings-backup-grid {
+ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:14px;
+}
+#settings_modal .settings-backup-card {
+ display:flex; flex-direction:column; align-items:flex-start;
+ padding:20px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2);
+}
+#settings_modal .settings-backup-icon {
+ width:34px; height:34px; display:grid; place-items:center;
+ color:var(--settings-action-text); background:var(--settings-action-bg); border-radius:10px; font-size:var(--text-size);
+ margin-bottom:14px;
+}
+#settings_modal .settings-backup-card h4, #settings_modal .settings-reset-card h4 { margin:0 0 8px; font-size:var(--text-size); font-weight:var(--text-weight); color:var(--text); }
+#settings_modal .settings-backup-card p, #settings_modal .settings-reset-card p { margin:0 0 18px; font-size:var(--text-size); line-height:1.6; color:var(--text-2); }
+#settings_modal .settings-backup-card .btn { margin-top:auto !important; }
+#settings_modal .settings-reset-card {
+ grid-column:1 / -1; display:flex; gap:20px; align-items:center; justify-content:space-between;
+ padding:20px; border:1px solid var(--settings-danger-border); border-radius:14px;
+}
+#settings_modal .settings-reset-card p { margin:0; }
+#settings_modal .settings-reset-card .btn { flex-shrink:0; }
+@media(max-width:760px) {
+ #settings_modal .settings-panel .settings-backup-grid { grid-template-columns:minmax(0,1fr); }
+ #settings_modal .settings-reset-card { flex-direction:column; align-items:flex-start; gap:16px; }
+ #settings_modal .settings-panel .btn { min-height:44px !important; }
+}
+
+/* OptiRout: общий стиль окон OptiRay. */
+:is(#mt_modal,#router_dns_modal) { padding:24px !important; --mt-action-bg:#edf4ff; --mt-action-line:#c5d8f5; --mt-action-text:#205dab; --mt-danger-bg:#fff1f0; --mt-danger-line:#f3cdca; --mt-danger-text:#b53730; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) { --mt-action-bg:#192e48; --mt-action-line:#33577e; --mt-action-text:#a4ccff; --mt-danger-bg:#3b2225; --mt-danger-line:#694044; --mt-danger-text:#ffb2ac; }
+:is(#mt_modal,#router_dns_modal) .modal-content { display:grid !important; grid-template-rows:auto minmax(0,1fr) auto; width:960px !important; max-width:calc(100vw - 48px) !important; height:760px !important; max-height:calc(100dvh - 48px) !important; overflow:hidden !important; padding:0 !important; border-radius:20px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top { position:relative !important; top:auto !important; padding:0 !important; margin:0 !important; }
+:is(#mt_modal,#router_dns_modal) .modal-header { padding:20px 26px !important; margin:0 !important; position:relative !important; display:flex !important; align-items:center; gap:16px; border-bottom:1px solid var(--line); }
+:is(#mt_modal,#router_dns_modal) .modal-title { font-size:var(--text-size) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-header-description { margin-top:5px; font-size:var(--text-size); color:var(--text-2); }
+:is(#mt_modal,#router_dns_modal) .routing-header-actions { margin-left:auto; }
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar { position:relative !important; padding:14px 26px !important; margin:0 !important; border-bottom:1px solid var(--line); }
+:is(#mt_modal,#router_dns_modal) .mt-status { font-size:var(--text-size); background:transparent !important; padding:0 0 12px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+#mt_group_search { flex:1; min-width:0; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar input, :is(#mt_modal,#router_dns_modal) .mt-search-toolbar select { height:40px; padding:8px 12px; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:10px; font-size:var(--text-size); }
+#mt_filter_count { white-space:nowrap; font-size:var(--text-size); color:var(--text-2); }
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar { margin:0 !important; }
+:is(#mt_modal,#router_dns_modal) .mt-add-group { flex:0 0 auto !important; }
+:is(#mt_modal,#router_dns_modal) .mt-root { min-height:0 !important; overflow-y:auto !important; overscroll-behavior:contain; padding:18px 26px 26px !important; margin:0 !important; border:0 !important; border-radius:0 !important; background:var(--bg) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-card { margin-bottom:10px; border:1px solid var(--line); border-radius:12px; background:var(--bg); overflow:visible; }
+:is(#mt_modal,#router_dns_modal) .mt-group-card[hidden] { display:none !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-head { display:flex !important; align-items:center; gap:10px !important; padding:12px 14px !important; background:var(--surface-2); border-radius:12px; flex-wrap:nowrap !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-name { flex:1 !important; width:auto !important; min-width:90px !important; font-size:var(--text-size) !important; font-weight:var(--text-weight); }
+:is(#mt_modal,#router_dns_modal) .mt-group-off > .mt-group-head .mt-group-name { text-decoration:none !important; opacity:.55; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker { width:142px !important; min-width:142px !important; flex:0 0 142px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-display { min-height:40px; border-radius:9px; padding:5px 10px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-name { font-size:var(--text-size) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-desc { font-size:var(--text-size) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-color { width:20px !important; height:20px !important; min-width:20px; }
+:is(#mt_modal,#router_dns_modal) .mt-group-rule-count { color:var(--text-2); font-size:var(--text-size); white-space:nowrap; }
+:is(#mt_modal,#router_dns_modal) .mt-group-body { padding:16px !important; border-top:1px solid var(--line); }
+:is(#mt_modal,#router_dns_modal) .mt-group-actions { gap:6px; }
+:is(#mt_modal,#router_dns_modal) .rt-icon-btn, :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar button, :is(#mt_modal,#router_dns_modal) .rt-import-export-btn, :is(#mt_modal,#router_dns_modal) .mt-add-rule, :is(#mt_modal,#router_dns_modal) .mt-modal-footer .btn, :is(#mt_modal,#router_dns_modal) .mt-reset-btn {
+ display:inline-flex !important; align-items:center; justify-content:center; gap:8px; border:1px solid var(--mt-action-line) !important; border-radius:10px !important; background:var(--mt-action-bg) !important; color:var(--mt-action-text) !important; min-height:38px; font-family:var(--text-font-family); font-size:var(--text-size); font-weight:var(--text-weight); cursor:pointer;
+}
+:is(#mt_modal,#router_dns_modal) .rt-icon-btn, :is(#mt_modal,#router_dns_modal) .rt-import-export-btn { width:36px !important; height:36px !important; min-height:36px; flex-shrink:0; padding:7px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar button, :is(#mt_modal,#router_dns_modal) .mt-add-rule, :is(#mt_modal,#router_dns_modal) .mt-reset-btn { padding:9px 14px !important; }
+:is(#mt_modal,#router_dns_modal) .rt-group-del, :is(#mt_modal,#router_dns_modal) .rt-rule-del, :is(#mt_modal,#router_dns_modal) .mt-reset-btn { color:var(--mt-danger-text) !important; background:var(--mt-danger-bg) !important; border-color:var(--mt-danger-line) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-toggle { background:transparent !important; color:var(--text-2) !important; border-color:transparent !important; }
+:is(#mt_modal,#router_dns_modal) .mt-modal-footer { display:flex !important; position:relative !important; bottom:auto !important; gap:10px; align-items:center; min-height:0 !important; height:auto !important; margin:0 !important; padding:16px 26px !important; border-top:1px solid var(--line); background:var(--bg); }
+:is(#mt_modal,#router_dns_modal) .mt-modal-footer .btn { width:auto !important; padding:10px 20px !important; min-height:42px; }
+:is(#mt_modal,#router_dns_modal) .mt-footer-version { margin-right:auto; color:var(--text-2); font-size:var(--text-size); white-space:nowrap; }
+#mt_dirty_notice { color:var(--text-2); font-size:var(--text-size); }
+:is(#mt_modal,#router_dns_modal) .mt-modal-footer .mt-cancel-btn { background:var(--bg) !important; border-color:var(--line) !important; color:var(--text) !important; }
+:is(#mt_modal,#router_dns_modal) :is(#mt_save_btn,#dns_save) { background:var(--ui-primary-button-bg) !important; border-color:var(--ui-primary-button-bg) !important; color:#fff !important; }
+:is(#mt_modal,#router_dns_modal) :is(#mt_save_btn,#dns_save).mt-save-idle { opacity:.6; }
+:is(#mt_modal,#router_dns_modal) :is(#mt_save_btn,#dns_save).mt-blocked { background:var(--mt-danger-bg) !important; border-color:var(--mt-danger-line) !important; color:var(--mt-danger-text) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-maintenance { margin-top:22px; border-top:1px solid var(--line); padding-top:16px; color:var(--text-2); font-size:var(--text-size); }
+:is(#mt_modal,#router_dns_modal) .mt-maintenance summary { cursor:pointer; }
+#mt_filter_empty { padding:28px; text-align:center; color:var(--text-2); font-size:var(--text-size); }
+#mt_filter_empty[hidden] { display:none; }
+:is(#mt_modal,#router_dns_modal) button:focus-visible, :is(#mt_modal,#router_dns_modal) input:focus-visible, :is(#mt_modal,#router_dns_modal) select:focus-visible { outline:2px solid #1971c2; outline-offset:2px; }
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) { padding:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .modal-content { width:100vw !important; max-width:100vw !important; height:100dvh !important; max-height:100dvh !important; border-radius:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .modal-header { padding:16px !important; }
+ :is(#mt_modal,#router_dns_modal) .modal-title { font-size:var(--text-size) !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-header-description { display:none; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-bar { padding:12px 16px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-root { padding:14px 16px !important; }
+ #mt_filter_count { display:none; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head { flex-wrap:wrap !important; gap:8px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head::after { display:none !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-name { flex:1 1 calc(100% - 110px) !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-iface-picker { margin-left:auto; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-rule-count { display:none; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer { padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px)) !important; }
+ #mt_dirty_notice { display:none; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer .btn { padding:10px 14px !important; }
+}
+
+/* OptiRout: строгая сетка и единые состояния действий. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head {
+ display:grid !important;
+ grid-template-columns:24px 48px 0px minmax(80px,1fr) 68px 142px 78px 36px 36px;
+ gap:10px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head > * { margin:0 !important; min-width:0 !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-name { width:100% !important; min-width:0 !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-rule-count { text-align:right; font-variant-numeric:tabular-nums; }
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-iface-picker { width:142px !important; height:40px !important; max-width:none !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker .mt-iface-display {
+ width:100% !important; height:40px !important; flex:1 1 auto !important;
+ padding:5px 28px 5px 10px !important; overflow:hidden !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-iface-name, :is(#mt_modal,#router_dns_modal) .mt-iface-desc { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions {
+ display:flex !important; gap:6px !important; padding:0 !important;
+ background:transparent !important; border:0 !important; border-radius:0 !important;
+ width:78px !important; box-shadow:none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn {
+ width:36px !important; height:36px !important; padding:7px !important;
+ border:1px solid var(--mt-action-line) !important; border-radius:10px !important;
+ background:var(--mt-action-bg) !important; color:var(--mt-action-text) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions .rt-icon-btn svg,
+:is(#mt_modal,#router_dns_modal) .rt-icon-btn svg, :is(#mt_modal,#router_dns_modal) .rt-import-export-btn svg { width:18px !important; height:18px !important; stroke:currentColor !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-drag, :is(#mt_modal,#router_dns_modal) .mt-rule-drag { display:inline-flex; align-items:center; color:var(--text-2); opacity:.5; }
+:is(#mt_modal,#router_dns_modal) .mt-group-drag svg, :is(#mt_modal,#router_dns_modal) .mt-rule-drag svg { width:16px; height:20px; }
+:is(#mt_modal,#router_dns_modal) .mt-group-toggle svg { transform:rotate(90deg) !important; transition:transform .15s; }
+:is(#mt_modal,#router_dns_modal) .mt-group-card.collapsed .mt-group-toggle svg { transform:rotate(0) !important; }
+:is(#mt_modal,#router_dns_modal) button {
+ transition:background-color .15s,border-color .15s,box-shadow .15s,transform .08s,opacity .15s !important;
+ background-image:none !important; filter:none !important;
+}
+:is(#mt_modal,#router_dns_modal) button:not(:disabled):hover {
+ background-image:linear-gradient(rgba(25,113,194,.08),rgba(25,113,194,.08)) !important;
+ box-shadow:0 2px 5px rgba(15,35,55,.08) !important;
+}
+:is(#mt_modal,#router_dns_modal) button:not(:disabled):active {
+ transform:translateY(1px) !important;
+ background-image:linear-gradient(rgba(25,113,194,.15),rgba(25,113,194,.15)) !important;
+ box-shadow:inset 0 1px 3px rgba(15,35,55,.12) !important;
+}
+:is(#mt_modal,#router_dns_modal) .rt-group-del:not(:disabled):hover, :is(#mt_modal,#router_dns_modal) .rt-rule-del:not(:disabled):hover, :is(#mt_modal,#router_dns_modal) .mt-reset-btn:not(:disabled):hover {
+ background-image:linear-gradient(rgba(181,55,48,.09),rgba(181,55,48,.09)) !important;
+}
+:is(#mt_modal,#router_dns_modal) button:disabled { cursor:not-allowed !important; box-shadow:none !important; transform:none !important; opacity:.5 !important; }
+:is(#mt_modal,#router_dns_modal) button:focus-visible { outline:2px solid #1971c2 !important; outline-offset:3px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker:focus-within .mt-iface-display { outline:2px solid #1971c2; outline-offset:2px; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker:hover .mt-iface-display { border-color:var(--mt-action-line); }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) button:not(:disabled):hover { background-image:linear-gradient(rgba(164,204,255,.1),rgba(164,204,255,.1)) !important; }
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-group-head { grid-template-columns:24px 48px 0px minmax(0,1fr) 36px; gap:8px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-name { grid-column:4; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-iface-picker { grid-column:4; grid-row:2; width:100% !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions { grid-column:1 / 4; grid-row:2; }
+ :is(#mt_modal,#router_dns_modal) .rt-group-del { grid-column:5; grid-row:2; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-toggle { grid-column:5; grid-row:1; }
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(#mt_modal,#router_dns_modal) button, :is(#mt_modal,#router_dns_modal) .mt-group-toggle svg { transition:none !important; }
+}
+
+:is(#mt_modal,#router_dns_modal) button svg { width:18px !important; height:18px !important; min-width:18px; flex-shrink:0; }
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar button svg { width:18px !important; height:18px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker .mt-group-iface { display:none !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker button.mt-iface-display { pointer-events:auto !important; cursor:pointer; text-align:left; font-family:var(--text-font-family); color:var(--text); }
+
+/* Компактные вертикальные отступы OptiRout. */
+:is(#mt_modal,#router_dns_modal) .modal-header { padding:14px 26px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-header-description { margin-top:3px; }
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar { padding:8px 26px 12px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-status { padding:0 0 8px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar { margin-bottom:8px; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar input, :is(#mt_modal,#router_dns_modal) .mt-search-toolbar select { height:36px; }
+:is(#mt_modal,#router_dns_modal) .mt-root { padding-top:12px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-card { margin-bottom:7px; }
+:is(#mt_modal,#router_dns_modal) .mt-group-head { padding:7px 14px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-iface-picker, :is(#mt_modal,#router_dns_modal) .mt-iface-picker .mt-iface-display { height:36px !important; min-height:36px !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-picker .mt-iface-display { padding-top:3px !important; padding-bottom:3px !important; }
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .modal-header { padding:12px 16px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-bar { padding:8px 16px 10px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head { padding:8px 10px !important; }
+}
+
+/* Кнопки слева, поиск справа; статус остаётся отдельной строкой. */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar { display:grid !important; grid-template-columns:auto minmax(0,1fr); gap:10px 14px; align-items:center; }
+:is(#mt_modal,#router_dns_modal) .mt-status { grid-column:1 / -1; margin:0 !important; padding:0 !important; }
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar { grid-column:1; grid-row:2; margin:0 !important; gap:6px; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar { grid-column:2; grid-row:2; margin:0 !important; min-width:0; gap:8px; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar input { width:100%; min-width:0; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar select { max-width:132px; }
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-add-group { padding-left:12px !important; padding-right:12px !important; }
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-bar { grid-template-columns:minmax(0,1fr); gap:10px; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar { grid-column:1; grid-row:2; }
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar { grid-column:1; grid-row:3; }
+}
+
+/* Статус и второстепенные действия OptiRout. */
+:is(#mt_modal,#router_dns_modal) #mt_status_bar {
+ display:flex; align-items:center; gap:8px;
+ padding:8px 12px !important; margin:0 !important;
+ border:1px solid #dbe7f5; border-radius:9px;
+ background:#f1f6fc !important; color:#426183;
+ font-size:var(--text-size); line-height:1.4;
+}
+:is(#mt_modal,#router_dns_modal) #mt_status_bar::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; flex-shrink:0; }
+:is(#mt_modal,#router_dns_modal) #mt_status_bar.ok { background:#eef7f2 !important; border-color:#d8eade; color:#287247; }
+:is(#mt_modal,#router_dns_modal) #mt_status_bar.err { background:#fff2f0 !important; border-color:#f2d5d1; color:#a93830; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #mt_status_bar { background:#1e2d40 !important; border-color:#334a63; color:#b4cae3; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #mt_status_bar.ok { background:#1e3329 !important; border-color:#345443; color:#a5d4b7; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #mt_status_bar.err { background:#3b2527 !important; border-color:#654044; color:#efb4ae; }
+:is(#mt_modal,#router_dns_modal) .mt-rule button.rt-rule-del {
+ background:transparent !important; background-image:none !important;
+ border:0 !important; box-shadow:none !important; color:var(--mt-danger-text) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-rule button.rt-rule-del:not(:disabled):hover {
+ background:transparent !important; background-image:none !important; box-shadow:none !important; opacity:.7;
+}
+:is(#mt_modal,#router_dns_modal) .mt-rule button.rt-rule-del:not(:disabled):active {
+ background:transparent !important; background-image:none !important; box-shadow:none !important; opacity:.5;
+}
+:is(#mt_modal,#router_dns_modal) .modal-header button.modal-close {
+ display:inline-flex; align-items:center; justify-content:center;
+ width:32px !important; height:32px !important; min-height:32px !important; padding:0 !important;
+ border-radius:50% !important; border:1px solid var(--line) !important;
+ background:var(--surface-2) !important; color:var(--text) !important;
+ font-family:var(--text-font-family); font-size:var(--text-size); font-weight:var(--text-weight); line-height:1;
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-title-line { display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+:is(#mt_modal,#router_dns_modal) .modal-header .mt-title-line .modal-title { flex:0 0 auto; }
+:is(#mt_modal,#router_dns_modal) .mt-title-line #mt_status_bar {
+ display:inline-flex !important; width:auto !important; max-width:100%;
+ flex:0 1 auto; padding:6px 10px !important; margin:0 !important;
+ white-space:normal; overflow-wrap:anywhere; font-size:var(--text-size);
+}
+:is(#mt_modal,#router_dns_modal) .mt-groups-toolbar, :is(#mt_modal,#router_dns_modal) .mt-search-toolbar { grid-row:1; }
+/* Общая кнопка закрытия: все модалки используют эти переменные и состояния. */
+.modal-overlay {
+ --modal-close-size:32px;
+ --modal-close-bg:var(--surface-2);
+ --modal-close-color:var(--text-2);
+ --modal-close-border:var(--line);
+}
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header button.modal-close {
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+ flex:0 0 var(--modal-close-size) !important;
+ width:var(--modal-close-size) !important; height:var(--modal-close-size) !important;
+ min-width:var(--modal-close-size) !important; min-height:var(--modal-close-size) !important;
+ padding:0 !important; margin:0 !important; border-radius:50% !important;
+ border:1px solid var(--modal-close-border) !important;
+ background:var(--modal-close-bg) !important; background-image:none !important;
+ color:var(--modal-close-color) !important; box-shadow:none !important;
+ cursor:pointer; filter:none !important; transform:none !important;
+ transition:background-color .15s,color .15s,transform .08s !important;
+}
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header button.modal-close svg {
+ width:18px !important; height:18px !important; min-width:18px !important; stroke:currentColor !important;
+}
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header button.modal-close:hover {
+ background:var(--surface) !important; background-image:none !important;
+ color:var(--text) !important; box-shadow:none !important;
+}
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header button.modal-close:active {
+ transform:scale(.94) !important; background:var(--surface-2) !important; background-image:none !important; box-shadow:none !important;
+}
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header button.modal-close:focus-visible { outline:2px solid #1971c2 !important; outline-offset:3px !important; }
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-title-line { gap:6px 10px; }
+ :is(#mt_modal,#router_dns_modal) .mt-title-line #mt_status_bar { font-size:var(--text-size); padding:4px 8px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar { grid-row:2; }
+}
+

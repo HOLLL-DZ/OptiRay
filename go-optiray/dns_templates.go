@@ -5,6 +5,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"regexp"
+	"strconv"
 	"strings"
 )
 
@@ -21,6 +23,65 @@ func validateDNSTemplate(v dnsUserTemplate) error {
 	_, e := dnsCommand(v.Server)
 	return e
 }
+
+var dnsUserID = regexp.MustCompile(`^user-[A-Za-z0-9_-]+$`)
+
+// Older backups can contain a saved interface. Templates are connection-independent.
+func normalizeRestoredDNS(d Object) error {
+	for _, key := range []string{"router_dns", "dns_servers", "dns_transit", "dns_builtin_templates"} {
+		delete(d, key)
+	}
+	raw, ok := d["dns_user_templates"]
+	if !ok {
+		return nil
+	}
+	entries, ok := raw.([]any)
+	if !ok || len(entries) > 64 {
+		return fmt.Errorf("Некорректный список DNS-шаблонов")
+	}
+	ids := map[string]bool{}
+	names := []string{}
+	for i, entry := range entries {
+		data, err := json.Marshal(entry)
+		var v dnsUserTemplate
+		if err != nil || json.Unmarshal(data, &v) != nil || !dnsUserID.MatchString(v.ID) || ids[v.ID] {
+			return fmt.Errorf("Некорректный идентификатор DNS-шаблона %d", i+1)
+		}
+		ids[v.ID] = true
+		v.Name = strings.TrimSpace(v.Name)
+		for _, name := range names {
+			if strings.EqualFold(name, v.Name) {
+				return fmt.Errorf("Повтор названия DNS-шаблона %d", i+1)
+			}
+		}
+		names = append(names, v.Name)
+		v.Server.Interface = ""
+		v.Server.Command = ""
+		if err := validateDNSTemplate(v); err != nil {
+			return fmt.Errorf("DNS-шаблон %d: %w", i+1, err)
+		}
+		entries[i] = clone(v)
+	}
+	return nil
+}
+
+func importedName(base string, n int) string {
+	return fmt.Sprintf("%.65s (%d)", base, n)
+}
+
+// Match only suffixes that the importer itself could have assigned.
+func sameImportedName(name, base string) bool {
+	if strings.EqualFold(name, base) {
+		return true
+	}
+	i := strings.LastIndex(name, " (")
+	if i < 0 || !strings.HasSuffix(name, ")") {
+		return false
+	}
+	n, err := strconv.Atoi(name[i+2 : len(name)-1])
+	return err == nil && n >= 2 && strings.EqualFold(name, importedName(base, n))
+}
+
 func (a *App) dnsTemplateAPI(w http.ResponseWriter, r *http.Request) {
 	if r.Method == "GET" {
 		values := a.store.snapshot()["dns_user_templates"]
@@ -89,7 +150,7 @@ func (a *App) dnsTemplateAPI(w http.ResponseWriter, r *http.Request) {
 					var x dnsUserTemplate
 					_ = json.Unmarshal(raw, &x)
 					oldCmd, _ := dnsCommand(x.Server)
-					if strings.EqualFold(x.Name, v.Name) && oldCmd == cmd {
+					if sameImportedName(x.Name, v.Name) && oldCmd == cmd {
 						duplicate = true
 						break
 					}
@@ -113,7 +174,7 @@ func (a *App) dnsTemplateAPI(w http.ResponseWriter, r *http.Request) {
 					if !exists {
 						break
 					}
-					v.Name = fmt.Sprintf("%.65s (%d)", base, n)
+					v.Name = importedName(base, n)
 				}
 				var id [16]byte
 				if _, e := rand.Read(id[:]); e != nil {

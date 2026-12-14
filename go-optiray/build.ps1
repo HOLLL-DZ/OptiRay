@@ -7,6 +7,8 @@ $savedEnvironment=@{}
 foreach($key in @('CGO_ENABLED','GOOS','GOARCH','GOMIPS')){$savedEnvironment[$key]=[Environment]::GetEnvironmentVariable($key,'Process')}
 Push-Location $projectDir
 try {
+    & node tools/bundle-ui.cjs
+    if($LASTEXITCODE -ne 0){throw 'UI bundle failed'}
     # Host tests must run before setting Linux cross-compilation variables.
     foreach($key in @('GOOS','GOARCH','GOMIPS')){[Environment]::SetEnvironmentVariable($key,$null,'Process')}
     & $goPath test ./...

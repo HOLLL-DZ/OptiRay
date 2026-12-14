@@ -98,9 +98,13 @@ func (s *Store) setServerBrowse(state Object) error {
 	return nil
 }
 
+func validAppearance(name string) bool {
+	return name == "optiray" || name == "keenetic" || name == "lagoon"
+}
+
 func uiAppearance(d Object) string {
-	if str(d["appearance"]) == "keenetic" {
-		return "keenetic"
+	if name := str(d["appearance"]); validAppearance(name) {
+		return name
 	}
 	return "optiray"
 }
@@ -108,6 +112,9 @@ func uiAppearance(d Object) string {
 func (s *Store) setAppearance(appearance string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if str(s.data["appearance"]) == appearance {
+		return nil
+	}
 	ui := uiPreferences(s.data)
 	ui["appearance"] = appearance
 	if err := writeObject(filepath.Join(s.dir, "ui.json"), ui); err != nil {

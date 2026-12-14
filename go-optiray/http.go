@@ -596,7 +596,7 @@ func (a *App) saveAppearance(w http.ResponseWriter, r *http.Request) {
 	var request struct {
 		Appearance string `json:"appearance"`
 	}
-	if json.NewDecoder(r.Body).Decode(&request) != nil || (request.Appearance != "optiray" && request.Appearance != "keenetic") {
+	if json.NewDecoder(r.Body).Decode(&request) != nil || !validAppearance(request.Appearance) {
 		jsonReply(w, http.StatusBadRequest, Object{"error": "Invalid appearance"})
 		return
 	}

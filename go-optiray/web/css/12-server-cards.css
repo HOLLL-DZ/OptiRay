@@ -1,0 +1,144 @@
+/* Card view keeps the latency, connection action and menu on a common baseline. */
+@layer optiray-appearance {
+    @media(min-width:480px) and (max-width:760px) {
+        #servers_container.server-view-cards .server-grid {
+            grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr)) !important;
+        }
+    }
+    #servers_container.server-view-cards .server-card {
+        grid-template-columns: max-content minmax(0,1fr) 32px !important;
+        grid-template-rows: 1fr auto !important;
+        align-items:center !important;
+        gap:10px 6px !important;
+        padding:12px 10px 10px 12px !important;
+        height:auto !important;
+        align-self:stretch !important;
+        min-height:128px !important;
+        max-height:none !important;
+    }
+    #servers_container.server-view-cards .server-row-main {
+        grid-area:1 / 1 / 2 / -1 !important;
+        grid-template-rows:auto auto !important;
+        align-content:start !important;
+        align-self:start !important;
+        gap:6px !important;
+        min-width:0 !important;
+    }
+    #servers_container.server-view-cards .server-identity {
+        position:static !important;
+        min-height:24px !important;
+        height:auto !important;
+        gap:8px !important;
+        justify-content:flex-start !important;
+        align-items:flex-start !important;
+        padding:0 31px 0 0 !important;
+        box-sizing:border-box !important;
+    }
+    #servers_container.server-view-cards .server-name {
+        font-size:14px !important;
+        font-weight:600 !important;
+        text-align:left !important;
+    }
+    #servers_container.server-view-cards .server-identity .srv-flag { margin-top:2px !important; }
+    #servers_container .server-card .fav-btn {
+        --bookmark-color:var(--skin-accent, #287ec9);
+        color:color-mix(in srgb,var(--text-2) 60%,var(--surface)) !important;
+        background:transparent !important;
+    }
+    #servers_container .server-card .fav-btn:is(.active,:hover,:focus-visible) {
+        color:var(--bookmark-color) !important;
+    }
+    #servers_container .server-card .fav-btn svg {
+        display:block !important;
+        width:13px !important;
+        height:17px !important;
+        margin:auto !important;
+        pointer-events:none;
+    }
+    #servers_container .server-card .fav-btn path {
+        stroke:currentColor !important;
+        stroke-width:1.4px !important;
+        stroke-linejoin:round;
+        fill:transparent !important;
+        transition:fill .15s,stroke .15s;
+    }
+    #servers_container .server-card .fav-btn.active path { fill:currentColor !important; }
+    #servers_container.server-view-cards .server-card .fav-btn {
+        inset:-1px 6px auto auto !important;
+        width:34px !important;
+        height:34px !important;
+        padding:0 8px 8px !important;
+        box-sizing:border-box !important;
+        border-radius:4px !important;
+    }
+    #servers_container.server-view-cards .server-card .fav-btn svg {
+        width:18px !important;
+        height:26px !important;
+        transform-origin:top;
+        transition:transform .15s ease;
+    }
+    @media (hover:hover) and (prefers-reduced-motion:no-preference) {
+        #servers_container.server-view-cards .fav-btn:hover:not(:disabled) svg { transform:scaleY(1.09); }
+    }
+    #servers_container .fav-btn:focus-visible { outline:2px solid var(--bookmark-color) !important; }
+    #servers_container.server-view-cards .server-subtitle {
+        justify-content:flex-start !important;
+        text-align:left !important;
+        font-size:12px !important;
+        height:auto !important;
+        max-height:none !important;
+        white-space:normal !important;
+        overflow-wrap:anywhere !important;
+        flex-wrap:wrap !important;
+    }
+    #servers_container.server-view-cards .ping-badge {
+        position:static !important;
+        grid-area:2 / 1 !important;
+        align-self:center !important;
+        margin:0 !important;
+        line-height:20px !important;
+        min-width:56px !important;
+        padding:0 6px !important;
+        box-sizing:border-box !important;
+        font-size:12px !important;
+    }
+    #servers_container.server-view-cards .server-card > .action-slot {
+        grid-area:2 / 2 !important;
+        margin:0 !important;
+        align-self:center !important;
+        padding:0 !important;
+    }
+    #servers_container.server-view-cards .action-slot :is(.btn-connect,.badge-connected) {
+        width:100% !important;
+        padding-inline:4px !important;
+        box-sizing:border-box !important;
+    }
+    #servers_container.server-view-cards .badge-unsupported {
+        white-space:normal !important;
+        overflow-wrap:anywhere !important;
+    }
+    #servers_container.server-view-cards .server-card > .server-menu-trigger {
+        position:static !important;
+        grid-area:2 / 3 !important;
+        width:32px !important;
+    }
+}
+
+#favorite_error {
+    position:fixed;
+    z-index:12010;
+    bottom:calc(20px + env(safe-area-inset-bottom));
+    left:50%;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:calc(100vw - 32px);
+    box-sizing:border-box;
+    padding:12px 16px;
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--line);
+    border-inline-start:4px solid var(--danger);
+    border-radius:var(--skin-radius,10px);
+    box-shadow:0 4px 20px #0002;
+    pointer-events:none;
+}

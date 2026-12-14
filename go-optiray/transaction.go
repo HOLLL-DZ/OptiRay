@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
@@ -119,6 +120,9 @@ func writeSettingsTransaction(dir string, files map[string][]byte, diskFiles ...
 		}
 		b, e := os.ReadFile(filepath.Join(dir, filepath.FromSlash(name)))
 		if e == nil {
+			if bytes.Equal(b, files[name]) {
+				continue
+			}
 			journal[name] = b
 		} else if os.IsNotExist(e) {
 			journal[name] = nil
@@ -126,6 +130,9 @@ func writeSettingsTransaction(dir string, files map[string][]byte, diskFiles ...
 			return e
 		}
 		names = append(names, name)
+	}
+	if len(names) == 0 {
+		return nil
 	}
 	sort.Strings(names)
 	path := filepath.Join(dir, ".settings-transaction.json")

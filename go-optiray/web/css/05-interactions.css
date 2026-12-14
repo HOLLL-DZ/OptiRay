@@ -1,0 +1,3331 @@
+@layer optiray-interactions {
+ button.btn-add {
+  height:38px !important; min-height:38px !important; max-height:38px !important;
+  padding:0 16px !important; box-sizing:border-box !important;
+  background:var(--ui-primary-button-bg) !important; background-image:none !important;
+  border:1px solid var(--ui-primary-button-bg) !important; color:#fff !important;
+  border-radius:10px !important; box-shadow:none !important;
+ }
+}
+/* Buttons shown in the supplied screenshots use shared text style 7 (14/400). */
+:is(.core-btn-install,.core-btn-remove,.backup-btn,.backup-btn-reset,
+    .modal-footer-cancel,.mt-cancel-btn,.rt-add-group,.mt-add-group,
+    .settings-backup-card .btn) {
+ --text-size:var(--text-style-7-size);
+ --text-weight:var(--text-style-7-weight);
+}
+
+:root { --subscription-hover-overlay:color-mix(in srgb,var(--text) 10%,transparent); --subscription-press-overlay:color-mix(in srgb,var(--text) 16%,transparent); }
+/* Unified interaction: edit these tokens to change every clickable control. */
+:root { --interactive-hover-brightness:.9; --interactive-press-scale:.96; }
+[data-theme="dark"] { --interactive-hover-brightness:1.2; }
+/* Important layered rules take precedence over legacy component effects. */
+@layer optiray-interactions {
+ :is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],label:has(input),[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):not(:disabled):not([aria-disabled="true"]):not(label:has(input:disabled)) {
+  transition:filter .15s ease,transform .1s ease !important;
+ }
+ :is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],label:has(input),[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):not(:disabled):not([aria-disabled="true"]):not(label:has(input:disabled)):not(:is(textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"]))):hover:not(:has(:is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):hover)) {
+  filter:brightness(var(--interactive-hover-brightness)) !important;
+  background-image:none !important;
+  box-shadow:none !important;
+ }
+ :is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],label:has(input),[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):not(:disabled):not([aria-disabled="true"]):not(label:has(input:disabled)):not(textarea):not(input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"])):active:not(:has(:is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):active)) {
+  transform:scale(var(--interactive-press-scale)) !important;
+  background-image:none !important;
+  box-shadow:none !important;
+ }
+ /* Text-entry fields keep their dimensions during clicks and selection. */
+ :is(textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"])):hover,:is(textarea,input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="image"]):not([type="hidden"])):active {
+  filter:none !important; transform:none !important;
+ }
+ /* Only the individual controls within routing groups receive hover feedback. */
+ :is(.mt-group-card,.rt-group-card,.mt-group-head,.rt-group-head):hover {
+  filter:none !important; background-image:none !important;
+ }
+ /* The server-card toggle stays clear between interactions. */
+ #servers_container .sub-header .btn-toggle-collapse,
+ #servers_container .sub-header .btn-toggle-collapse:hover,
+ #servers_container .sub-header .btn-toggle-collapse:active {
+  background:transparent !important; background-image:none !important; box-shadow:none !important;
+ }
+ /* Do not apply a second effect to an actionable ancestor of the current control. */
+ :is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],label:has(input),[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):hover:has(:is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):hover) { filter:none !important; background-image:none !important; box-shadow:none !important; }
+ :is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],label:has(input),[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):active:has(:is(
+ button,.btn,a[href],summary,select,textarea,input:not([type="hidden"]),
+ label[for],[role="button"],[role="tab"],[role="menuitem"],
+ [role="menuitemradio"],[role="checkbox"],[role="switch"],
+ [onclick]:not(.modal-overlay):not(.modal-content):not(.mt-group-head):not(.rt-group-head):not(.mt-group-card):not(.rt-group-card),
+ .ping-badge,.hwid-label,
+ .mt-global-iface-dd-item,.mt-group-iface-dd-item,
+ .drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag
+):active) { transform:none !important; }
+ /* Explicit states for the two subscription disclosure controls. */
+#subs_collapse_btn:hover,
+#servers_container .sub-header .btn-toggle-collapse:hover {
+ filter:brightness(var(--interactive-hover-brightness)) !important;
+ background:var(--subscription-hover-overlay) !important; background-image:none !important;
+ box-shadow:none !important; border-radius:8px !important;
+}
+#subs_collapse_btn:active,
+#servers_container .sub-header .btn-toggle-collapse:active {
+ filter:brightness(var(--interactive-hover-brightness)) !important;
+ transform:scale(var(--interactive-press-scale)) !important;
+ background:var(--subscription-press-overlay) !important; background-image:none !important;
+ box-shadow:none !important; border-radius:8px !important;
+}
+}
+a[href]:not(.btn),label[for],label:has(input),span[onclick],span[role="button"] { display:inline-block; }
+
+/* Selected navigation and section labels use shared text style 8 (14/600). */
+:is(#subs_collapse_btn > span:not(#subs_arrow):not(#subs_count_badge),
+    .interface-section-title,#mt_dialog_title,#settings_dialog_title) {
+ --text-size:var(--text-style-8-size);
+ --text-weight:var(--text-style-8-weight);
+}
+/* Settings navigation labels use regular weight (14/400). */
+#settings_modal .settings-nav-item {
+ --text-size:var(--text-style-7-size);
+ --text-weight:var(--text-style-7-weight);
+}
+
+/* Visible hover surface for the subscription disclosure controls. */
+#subs_collapse_btn:hover,
+#servers_container .sub-header .btn-toggle-collapse:hover {
+ filter:brightness(var(--interactive-hover-brightness)) !important;
+ background:var(--subscription-hover-overlay) !important; background-image:none !important;
+ box-shadow:none !important; border-radius:8px !important;
+}
+#subs_collapse_btn:active,
+#servers_container .sub-header .btn-toggle-collapse:active {
+ filter:brightness(var(--interactive-hover-brightness)) !important;
+ transform:scale(var(--interactive-press-scale)) !important;
+ background:var(--subscription-press-overlay) !important; background-image:none !important;
+ box-shadow:none !important; border-radius:8px !important;
+}
+
+/* Count clears the name-toggle hover surface by 4px; count to Test remains 10px. */
+#servers_container .sub-title .sub-count {
+ --text-size:var(--text-style-1-size) !important; --text-weight:var(--text-style-1-weight) !important;
+ margin-left:-5px; margin-right:1px; padding:2px 0 !important;
+}
+/* Test link: 20% shorter than the shared action-button height, centered, 14/400. */
+#servers_container .sub-header .btn-test-site {
+ --text-size:var(--text-style-7-size); --text-weight:var(--text-style-7-weight);
+ height:calc(var(--settings-button-height) * .8) !important;
+ min-height:calc(var(--settings-button-height) * .8) !important;
+ max-height:calc(var(--settings-button-height) * .8) !important;
+ padding:0 10px !important; box-sizing:border-box !important;
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+ align-self:center !important; line-height:1 !important;
+}
+
+/* Checkbox controls use compact pill switches; the active track matches Save. */
+body input[type="checkbox"],
+#routing_modal .rt-check input[type="checkbox"],
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"] {
+ -webkit-appearance:none !important; -moz-appearance:none !important; appearance:none !important;
+ position:relative !important; display:inline-block !important; vertical-align:middle !important;
+ width:36px !important; min-width:36px !important; max-width:36px !important;
+ height:20px !important; min-height:20px !important; max-height:20px !important;
+ flex:0 0 36px !important; box-sizing:border-box !important;
+ margin:0 !important; padding:0 !important; border:0 !important; border-radius:999px !important;
+ background:#bfc2c4 !important; accent-color:transparent !important; cursor:pointer;
+ transition:background-color .16s ease, box-shadow .16s ease !important;
+}
+body input[type="checkbox"]::after,
+#routing_modal .rt-check input[type="checkbox"]::after,
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]::after {
+ content:"" !important; position:absolute !important; left:3px !important; top:3px !important;
+ width:14px !important; height:14px !important; border:0 !important; border-radius:50% !important;
+ background:#fff !important; transform:none !important;
+ transition:transform .16s ease !important; box-shadow:0 1px 2px rgba(0,0,0,.18) !important;
+}
+body input[type="checkbox"]:checked,
+#routing_modal .rt-check input[type="checkbox"]:checked,
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]:checked {
+ background:#1971c2 !important; border-color:#1971c2 !important;
+}
+body input[type="checkbox"]:checked::after,
+#routing_modal .rt-check input[type="checkbox"]:checked::after,
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]:checked::after {
+ left:3px !important; top:3px !important; width:14px !important; height:14px !important;
+ border:0 !important; transform:translateX(16px) !important;
+}
+body input[type="checkbox"]:hover:not(:disabled),
+#routing_modal .rt-check input[type="checkbox"]:hover:not(:disabled),
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]:hover:not(:disabled) {
+ filter:brightness(1.08);
+}
+body input[type="checkbox"]:focus-visible,
+#routing_modal .rt-check input[type="checkbox"]:focus-visible,
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]:focus-visible {
+ outline:2px solid color-mix(in srgb,#1971c2 45%,transparent) !important; outline-offset:2px !important;
+}
+body input[type="checkbox"]:disabled,
+#routing_modal .rt-check input[type="checkbox"]:disabled,
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]:disabled { opacity:.55; cursor:not-allowed; }
+/* Rule group names use shared text style 8 (14/600). */
+#routing_modal .rt-group-title,
+:is(#mt_modal,#router_dns_modal) .mt-group-name {
+ /* Override the more specific shared text-entry control typography. */
+ --text-size:var(--text-style-8-size) !important;
+ --text-weight:var(--text-style-8-weight) !important;
+}
+/* Keep 6px of horizontal breathing room on both sides of every checkbox switch. */
+body input[type="checkbox"],
+#routing_modal .rt-check input[type="checkbox"],
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"] {
+ margin-left:6px !important; margin-right:6px !important;
+}
+
+/* Reserve the full switch width, including its 6px margins, inside rule/group wrappers. */
+.rt-check, :is(#mt_modal,#router_dns_modal) .rt-check, #routing_modal .rt-check {
+ width:48px !important; min-width:48px !important; flex:0 0 48px !important;
+}
+
+/* Alternating rule-row backgrounds restart within every group. */
+:root { --rule-stripe-bg:rgba(0,0,0,.03); }
+[data-theme="dark"] { --rule-stripe-bg:rgba(255,255,255,.065); }
+:is(#mt_modal,#router_dns_modal) .mt-rules > .mt-rule,
+#routing_modal .rt-rules > .rt-rule {
+ background:transparent !important; border-radius:6px;
+}
+:is(#mt_modal,#router_dns_modal) .mt-rules > .mt-rule:nth-child(odd),
+#routing_modal .rt-rules > .rt-rule:nth-child(odd) {
+ background:var(--rule-stripe-bg) !important;
+ box-shadow:0 0 0 4px var(--rule-stripe-bg);
+}
+
+/* Rule controls reveal the same alternating surface as the containing row. */
+:is(#mt_modal,#router_dns_modal) .mt-rules > .mt-rule :is(.mt-rule-input,.mt-rule-type,.optiray-select-trigger),
+#routing_modal .rt-rules > .rt-rule :is(.rt-rule-input,select,.optiray-select-trigger),
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-rules > .rt-rule :is(.rt-rule-input,select,.optiray-select-trigger) {
+ background:transparent !important; background-image:none !important;
+}
+/* Dark-theme switch tracks and thumbs. Active tracks retain the Save-button blue. */
+[data-theme="dark"] input[type="checkbox"]:not(:checked),
+[data-theme="dark"] #routing_modal .rt-check input[type="checkbox"]:not(:checked),
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]:not(:checked) {
+ background:#343c46 !important;
+}
+[data-theme="dark"] input[type="checkbox"]:not(:checked)::after,
+[data-theme="dark"] #routing_modal .rt-check input[type="checkbox"]:not(:checked)::after,
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input[type="checkbox"]:not(:checked)::after {
+ background:#aab5c2 !important;
+}
+
+/* Remove the divider artifact beneath rule-group headers. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head,
+#routing_modal .rt-group-head,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head {
+ border-bottom:0 !important;
+}
+
+/* Shared geometry for OptiRout and Xray rule groups. */
+:is(#mt_modal,#router_dns_modal) .mt-group-body,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-body {
+ padding:16px !important; border-top:0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-card:not(.collapsed) > .mt-group-head,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card:not(.collapsed) > .rt-group-head {
+ border-radius:12px 12px 0 0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-rules,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-rules {
+ display:flex; flex-direction:column; gap:4px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-rules > .mt-rule,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-rules > .rt-rule {
+ margin-left:20px !important; min-height:36px; padding:0 !important;
+ box-sizing:border-box; align-items:center;
+}
+
+/* Leave clear space below the expanded rule-row background. */
+:is(#mt_modal,#router_dns_modal) .mt-group-body > .mt-add-rule,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-body > .rt-add-rule {
+ margin:12px 0 0 !important; height:38px !important; min-height:38px !important;
+ box-sizing:border-box !important; padding:0 14px !important;
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
+/* Outline-only group clipboard/copy/delete actions in both routing editors. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head :is(.mt-group-bulk,.mt-group-copy,.rt-group-del),
+#routing_modal .rt-group-head :is(.rt-group-bulk,.rt-group-copy,.rt-group-del),
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head :is(.rt-group-bulk,.rt-group-copy,.rt-group-del) {
+ background:transparent !important; background-image:none !important;
+ border:1px solid currentColor !important; box-shadow:none !important;
+}
+
+/* Shared outline encloses all three group actions, like the ping action block. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+#routing_modal .rt-group-head .rt-group-actions,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions {
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+ gap:2px !important; padding:2px 5px !important; width:112px !important;
+ height:38px !important; flex:0 0 112px !important; box-sizing:border-box !important;
+ border:1px solid var(--mt-action-line,var(--line)) !important; border-radius:10px !important;
+ background:transparent !important; box-shadow:none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+ width:32px !important; min-width:32px !important; max-width:32px !important; flex:0 0 32px !important;
+ height:32px !important; min-height:32px !important; max-height:32px !important; padding:6px !important;
+ border:0 !important; border-radius:6px !important; background:transparent !important;
+ background-image:none !important; box-shadow:none !important;
+}
+@media(min-width:761px) {
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions { grid-column:7 / 9; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions { grid-column:6 / 8; }
+}
+
+/* Group action buttons share the interface hover and press feedback. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn:hover:not(:disabled),
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:hover:not(:disabled),
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:hover:not(:disabled) {
+ background:var(--subscription-hover-overlay) !important;
+ filter:brightness(var(--interactive-hover-brightness)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn:active:not(:disabled),
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:active:not(:disabled),
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:active:not(:disabled) {
+ background:var(--subscription-press-overlay) !important;
+ transform:scale(var(--interactive-press-scale)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-group-del,
+#routing_modal .rt-group-head .rt-group-actions > .rt-group-del,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-group-del {
+ color:#ff3b30 !important; position:relative; left:5px;
+}
+
+/* Match the 54px outer height of a collapsed routing group (52px header plus border). */
+#subs_container .sub-row,
+#servers_container .sub-header {
+ box-sizing:border-box !important; min-height:54px !important;
+ padding-top:5px !important; padding-bottom:5px !important; align-items:center !important;
+}
+@media(min-width:761px) {
+ #subs_container .sub-row, #servers_container .sub-header { height:54px !important; }
+}
+
+/* Card corner markers: 7px inset, 20px heart and ping badge, 9px badge rounding. */
+#servers_container.server-view-cards .fav-btn {
+ top:7px !important; left:7px !important; width:20px !important; height:20px !important;
+ min-height:0 !important; padding:0 !important; border:0 !important;
+}
+#servers_container.server-view-cards .fav-btn svg {
+ width:20px !important; height:20px !important;
+}
+#servers_container.server-view-cards .ping-badge {
+ top:7px !important; right:7px !important; border-radius:9px !important;
+ height:20px !important; min-height:20px !important; max-height:20px !important;
+ box-sizing:border-box !important; padding-top:0 !important; padding-bottom:0 !important;
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
+
+/* Canonical server-card typography and spacing. No offsets or reserved name lines. */
+#servers_container .server-name {
+ --text-size:13px !important; --text-weight:600 !important;
+}
+#servers_container .server-subtitle, #servers_container .server-subtitle * {
+ --text-size:11px !important; --text-weight:400 !important;
+}
+#servers_container.server-view-cards .server-card {
+ flex-direction:column !important; justify-content:flex-start !important;
+ align-self:start; gap:8px !important; padding:12px 12px 10px !important;
+ height:auto !important; min-height:0 !important; border-width:1px !important;
+}
+#servers_container.server-view-cards .server-row-main {
+ display:flex !important; flex-direction:column !important; flex:0 0 auto !important;
+ gap:6px !important; padding:22px 0 0 !important; margin:0 !important;
+}
+#servers_container.server-view-cards .server-identity {
+ display:flex !important; align-items:flex-start !important;
+ height:36px !important; min-height:36px !important; max-height:36px !important;
+ padding:0 !important; margin:0 !important;
+}
+#servers_container.server-view-cards .server-name {
+ line-height:18px !important; max-height:36px !important; overflow:hidden !important;
+ display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+ line-clamp:2; text-overflow:ellipsis;
+}
+#servers_container.server-view-cards .server-subtitle {
+ position:static !important; margin:0 !important; padding:0 !important;
+ width:100%; height:20px !important; min-height:20px !important; line-height:20px !important;
+ display:flex !important; align-items:center !important; justify-content:center !important;
+ text-align:center; white-space:nowrap;
+}
+#servers_container.server-view-cards .server-subtitle > * {
+ box-sizing:border-box; line-height:16px !important;
+}
+#servers_container.server-view-cards .action-slot {
+ position:static !important; margin:0 !important; padding:0 !important; flex:0 0 auto !important;
+ display:flex !important; align-items:center !important; justify-content:center !important;
+}
+#servers_container.server-view-cards .action-slot :is(.btn-connect,.badge-connected) {
+ height:38px !important; min-height:38px !important; max-height:38px !important;
+ box-sizing:border-box !important; margin:0 !important;
+}
+
+/* Routing enable caption uses shared 14/400 typography. */
+#routing_modal label:has(input[name="routing_enabled"]),
+#routing_modal label:has(input[name="routing_enabled"]) > div {
+ --text-size:var(--text-style-7-size) !important;
+ --text-weight:var(--text-style-7-weight) !important;
+}
+
+/* Rule-engine tabs and group filters share 14/400 typography. */
+:is(#mt_modal,#router_dns_modal) .unified-rule-switch button,
+:is(#mt_modal,#router_dns_modal) #mt_group_filter,
+:is(#mt_modal,#router_dns_modal) #mt_group_filter + .optiray-select-trigger,
+:is(#mt_modal,#router_dns_modal) #xr_group_filter,
+:is(#mt_modal,#router_dns_modal) #xr_group_filter + .optiray-select-trigger {
+ --text-size:var(--text-style-7-size) !important;
+ --text-weight:var(--text-style-7-weight) !important;
+}
+
+/* Category group/rule counters use shared 12/400 typography. */
+#routing_modal .rt-cat-count {
+ --text-size:var(--text-style-1-size) !important;
+ --text-weight:var(--text-style-1-weight) !important;
+}
+
+/* Consistent menu-item hover surfaces in all shared popup menus. */
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd) button:not(:disabled):is(:hover,:focus-visible) {
+ background:color-mix(in srgb,var(--text) 10%,var(--surface-2)) !important;
+ background-image:none !important; filter:none !important;
+}
+[data-theme="dark"] :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd) button:not(:disabled):is(:hover,:focus-visible) {
+ background:color-mix(in srgb,white 20%,var(--surface-2)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger {
+ width:124px !important; min-width:124px !important; flex:0 0 124px !important;
+ height:32px !important; padding:0 8px !important; border-radius:9px !important;
+ --text-size:var(--text-style-7-size); --text-weight:400;
+}
+
+/* Uniform, larger six-dot drag grips throughout the interface. */
+:is(.drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag) {
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+ width:24px !important; min-width:24px !important; height:26px !important; flex:0 0 24px !important;
+ padding:0 !important; color:var(--text-2) !important; opacity:.75 !important;
+}
+:is(.drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag) svg {
+ width:22px !important; height:24px !important;
+}
+:is(.drag-handle,.mt-group-drag,.mt-rule-drag,.rt-group-drag,.rt-rule-drag) svg circle {
+ fill:currentColor !important; stroke:none !important; r:1.6px;
+}
+
+/* Core version picker uses the shared popup, sized like the original select. */
+#settings_modal :is(#xray_version_select,#hysteria_version_select,#subscription_client_profile) + .optiray-select-trigger {
+ flex:1 !important; min-width:0 !important; height:40px !important;
+ --text-size:var(--text-style-7-size); --text-weight:var(--text-style-7-weight);
+}
+@media(max-width:760px) {
+ #settings_modal :is(#xray_version_select,#hysteria_version_select,#subscription_client_profile) + .optiray-select-trigger { flex:1 1 100% !important; width:100%; }
+}
+
+/* Backup and restore card headings use shared 14/600 typography. */
+#settings_modal .settings-backup-card h4,
+#settings_modal .settings-reset-card h4 {
+ --text-size:var(--text-style-8-size) !important;
+ --text-weight:var(--text-style-8-weight) !important;
+}
+
+/* Bold backup/restore SVG icons, 24px (20% above the standard 20px), without a tile. */
+#settings_modal .settings-backup-icon {
+ background:transparent !important; border:0 !important; box-shadow:none !important;
+}
+#settings_modal .settings-backup-icon svg { width:24px; height:24px; display:block; }
+
+/* Header wordmark and larger routing-orbit icon. */
+.header-title .header-brand {
+ --text-size:var(--text-style-6-size) !important; --text-weight:var(--text-style-6-weight) !important;
+}
+.header-title .header-manager {
+ --text-size:var(--text-style-3-size) !important; --text-weight:var(--text-style-3-weight) !important;
+}
+.header-title { display:grid; grid-template-columns:36px auto; column-gap:10px; row-gap:4px; }
+.header-title .header-identity { display:block; min-width:0; }
+.header-title .header-heading { display:grid; grid-template-columns:max-content max-content; align-items:baseline; gap:0 6px; }
+.header-title .header-heading .header-name { display:contents; }
+.header-title .header-heading .header-brand { grid-column:1; grid-row:2; }
+.header-title .header-heading .header-manager { grid-column:2; grid-row:2; }
+.header-title .header-heading .header-version { grid-column:2; grid-row:1; justify-self:end; margin-bottom:-2px; }
+.header-title .header-proxy-name {
+ grid-column:1 / -1; justify-self:center;
+ --text-size:12px !important; --text-weight:400 !important;
+ display:block; max-width:min(320px,60vw); box-sizing:border-box;
+ padding:3px 8px; border:1px solid var(--line); border-radius:8px;
+ background:var(--surface-2); color:var(--text-2); line-height:1.3;
+ overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+.header-title::before { content:none !important; }
+.header-title .header-brand-icon {
+ display:block; width:36px; height:36px; flex:0 0 36px; border-radius:50%; object-fit:cover; overflow:hidden;
+}
+
+/* Active connection server and core badge typography. */
+.active-status-card #active-srv-name,
+.active-status-card #active-sub-name { --text-weight:600 !important; }
+.active-status-card #active-core-badge {
+ --text-size:11px !important; --text-weight:400 !important;
+}
+
+/* Shared popup menus, including item labels, use 13/400. */
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd),
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd) * {
+ --text-size:var(--text-style-9-size) !important;
+ --text-weight:var(--text-style-9-weight) !important;
+}
+
+/* Rule-type selects and their shared popup triggers use 13/400. */
+:is(#mt_modal,#router_dns_modal) .mt-rule-type,
+:is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger {
+ --text-size:var(--text-style-9-size) !important;
+ --text-weight:var(--text-style-9-weight) !important;
+}
+
+/* Group colors form a 12px strip with 50% transparency instead of a circular swatch. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head, :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head { position:relative; isolation:isolate; }
+:is(#mt_modal,#router_dns_modal) .mt-group-head::before, :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head::before {
+ content:""; position:absolute; left:0; top:0; bottom:0; width:12px; pointer-events:none; z-index:-1;
+ border-radius:11px 0 0 11px;
+ background:color-mix(in srgb,var(--rule-group-color,#888888) 50%,transparent);
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-color, :is(#mt_modal,#router_dns_modal) #routing_modal .xr-category-dot {
+ visibility:hidden !important; width:0 !important; min-width:0 !important; padding:0 !important; border:0 !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card[data-cat="block"] { --rule-group-color:#ed4046; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card[data-cat="direct"] { --rule-group-color:#278c45; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card[data-cat="proxy"] { --rule-group-color:#1971c2; }
+
+/* Transparent native color controls make the 12px strip directly clickable. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-color,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .xr-group-color {
+ position:absolute !important; left:0; top:0; bottom:0; width:12px !important;
+ min-width:12px !important; height:100% !important; opacity:0 !important;
+ visibility:visible !important; cursor:pointer; z-index:2; margin:0 !important; padding:0 !important;
+}
+
+/* Routing maintenance typography. */
+:is(#mt_modal,#router_dns_modal) .mt-maintenance > summary {
+ --text-size:var(--text-style-8-size) !important; --text-weight:var(--text-style-8-weight) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-maintenance > label,
+:is(#mt_modal,#router_dns_modal) .mt-maintenance .mt-reset-btn {
+ --text-size:var(--text-style-7-size) !important; --text-weight:var(--text-style-7-weight) !important;
+}
+
+@keyframes routing-maintenance-reveal {
+ from { opacity:0; transform:translateY(-8px); }
+ to { opacity:1; transform:translateY(0); }
+}
+:is(#mt_modal,#router_dns_modal) .mt-maintenance[open] > :not(summary) {
+ animation:routing-maintenance-reveal .2s ease-out;
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(#mt_modal,#router_dns_modal) .mt-maintenance[open] > :not(summary) { animation:none; }
+}
+
+/* Default-routing mode heading, choices, and explanations use 14/400. */
+#routing_modal .setting-field:has(input[name="routing_mode"]),
+#routing_modal .setting-field:has(input[name="routing_mode"]) * {
+ --text-size:var(--text-style-7-size) !important;
+ --text-weight:var(--text-style-7-weight) !important;
+}
+
+/* Per-outbound disclosure controls persist independently of routing order. */
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound.xr-collapsed > .xr-outbound-body { display:none !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound-toggle {
+ display:inline-flex !important; align-items:center; justify-content:center;
+ width:24px !important; min-width:24px !important; height:24px !important; min-height:24px !important;
+ padding:3px !important; margin:0 !important; flex:0 0 24px; order:-1;
+ background:transparent !important; border:0 !important; box-shadow:none !important; color:var(--text-2) !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound-toggle svg {
+ width:18px; height:18px; transform:rotate(90deg); transition:transform .15s;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-collapsed .xr-outbound-toggle svg { transform:rotate(0); }
+
+/* Floating actions share the interface's rounded outlined icon buttons. */
+:is(.btn-scroll-top,.btn-test-float) {
+ width:40px !important; height:40px !important; padding:0 !important;
+ display:grid !important; place-items:center; box-sizing:border-box;
+ border-radius:10px !important; border:1px solid var(--btn-info-border) !important;
+ background:var(--btn-info-bg); color:var(--btn-info-text);
+ box-shadow:none !important; line-height:0;
+ transition:background .15s ease,opacity .2s ease,transform .15s ease;
+}
+.btn-test-float { right:74px; }
+:is(.btn-scroll-top,.btn-test-float).visible { opacity:1; }
+:is(.btn-scroll-top,.btn-test-float) svg { display:block; width:20px !important; height:20px !important; margin:0; }
+:is(.btn-scroll-top,.btn-test-float):hover { background-image:linear-gradient(var(--btnclc-hover),var(--btnclc-hover)); }
+:is(.btn-scroll-top,.btn-test-float):active { transform:scale(.97); }
+:is(.btn-scroll-top,.btn-test-float):focus-visible { outline:2px solid var(--brand); outline-offset:3px; }
+@media (max-width:640px) { .btn-test-float { right:64px; } }
+
+/* Ping progress occupies the first three actions, preserving the Stop button. */
+#servers_container .sub-header .ping-block-buttons:has(.ping-progress.active)
+:is(.btn-sub-fav-ping,.btn-sub-tcppool,.btn-sub-ping) { display:none !important; }
+#servers_container .sub-header .ping-block-buttons .ping-progress {
+ --text-size:12px !important; --text-weight:400 !important;
+ width:102px; min-width:102px; height:100%; box-sizing:border-box;
+ margin:0 !important; padding:0; line-height:1; letter-spacing:0;
+ align-items:center; justify-content:center; font-variant-numeric:tabular-nums;
+}
+#servers_container .sub-header .ping-block-buttons .ping-progress.active { display:inline-flex; }
+
+#optiray_select_dd .optiray-select-separator { height:1px; background:var(--line); margin:6px 4px; }
+#settings_modal .core-versions-notice { --text-size:12px !important; --text-weight:400 !important; color:var(--text-2); margin-top:8px; }
+
+/* Shared OptiRay version typography in modal footers. */
+:is(#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal,.modal-overlay) :is(.modal-app-version,.settings-sidebar-version) {
+ --text-size:var(--text-style-7-size) !important;
+ --text-weight:var(--text-style-7-weight) !important;
+ font-size:var(--text-style-7-size) !important;
+ font-weight:var(--text-style-7-weight) !important;
+}
+
+/* Consistent 14px copy in connection/update operation dialogs. */
+:is(#wait_modal,#update_overlay),
+:is(#wait_modal,#update_overlay) * {
+ --text-size:var(--text-style-7-size) !important;
+ --text-weight:var(--text-style-7-weight) !important;
+}
+:is(#wait_modal,#update_overlay) :is(.wait-modal-title,.wait-modal-subtext,.update-text,.update-subtext,button) {
+ font-size:var(--text-style-7-size) !important;
+}
+
+:is(#mt_modal,#router_dns_modal) :is(.mt-add-rule,.rt-add-rule) {
+ --text-size:14px; --text-weight:400;
+ font-size:14px !important; font-weight:400 !important;
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-maintenance { text-align:left; }
+:is(#mt_modal,#router_dns_modal) .mt-maintenance > summary { color:var(--text); }
+:is(#mt_modal,#router_dns_modal) .mt-maintenance > label { flex-wrap:wrap; }
+:is(#mt_modal,#router_dns_modal) .mt-maintenance > p { margin:8px 0 14px; line-height:1.5; }
+:is(#mt_modal,#router_dns_modal) .mt-maintenance > .mt-reset-btn { margin:0; }
+#settings_modal .settings-backup-card { display:flex; flex-direction:column; align-items:flex-start; }
+#settings_modal .settings-nav-item { white-space:normal; text-align:left; }
+
+/* Interface menus need a painted surface: brightness on transparent items
+   gives no visible hover, and shared interaction rules remove old gradients. */
+@layer optiray-interactions {
+ :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd)
+ :is(.mt-global-iface-dd-item,.mt-group-iface-dd-item).is-current {
+  background-color:color-mix(in srgb,var(--btn-info-text) 12%,var(--ui-control-surface)) !important;
+  color:var(--btn-info-text) !important;
+ }
+ :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd)
+ :is(.mt-global-iface-dd-item,.mt-group-iface-dd-item):hover {
+  background-color:color-mix(in srgb,var(--text) 8%,var(--bg)) !important;
+  filter:none !important;
+ }
+ :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd)
+ :is(.mt-global-iface-dd-item,.mt-group-iface-dd-item).is-current:hover {
+  background-color:color-mix(in srgb,var(--btn-info-text) 18%,var(--bg)) !important;
+ }
+ :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd)
+ :is(.mt-global-iface-dd-item,.mt-group-iface-dd-item):active {
+  background-color:color-mix(in srgb,var(--text) 14%,var(--bg)) !important;
+ }
+ :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd)
+ :is(.mt-global-iface-dd-item,.mt-group-iface-dd-item).is-current:active {
+  background-color:color-mix(in srgb,var(--btn-info-text) 24%,var(--bg)) !important;
+ }
+}
+
+/* 5% color: tint only the expanded body, never its controls. */
+:is(#mt_modal,#router_dns_modal) .mt-group-card:not(.collapsed) > .mt-group-body,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card:not(.collapsed) > .rt-group-body {
+ background:color-mix(in srgb,var(--rule-group-color,#888888) 3%,transparent) !important;
+}
+
+/* Recessed track and raised selected segment use the shared control palette. */
+@layer optiray-interactions {
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch {
+  gap:2px; padding:4px; border-radius:12px;
+  background:var(--surface-2);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.08);
+ }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button[data-rule-mode="optirout"] { --segment-color:#1971c2; }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button[data-rule-mode="xray"] { --segment-color:#278c45; }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button {
+  position:relative; border-radius:8px;
+  background:transparent !important; color:var(--text-2) !important;
+  box-shadow:none !important; filter:none !important;
+  transition:background-color .18s ease,box-shadow .18s ease,color .18s ease,transform .12s ease !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button[aria-pressed="true"] {
+  background:color-mix(in srgb,var(--segment-color) 8%,var(--bg)) !important;
+  color:var(--segment-color) !important;
+  box-shadow:0 2px 5px rgba(0,0,0,.12),inset 0 0 0 1px color-mix(in srgb,var(--segment-color) 22%,transparent) !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button[aria-pressed="false"]:hover:not(:disabled) {
+  background:color-mix(in srgb,var(--segment-color) 6%,var(--surface-2)) !important;
+  color:var(--segment-color) !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button[aria-pressed="true"]:hover:not(:disabled) {
+  background:color-mix(in srgb,var(--segment-color) 12%,var(--bg)) !important;
+  box-shadow:0 3px 7px rgba(0,0,0,.14),inset 0 0 0 1px color-mix(in srgb,var(--segment-color) 28%,transparent) !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button:active:not(:disabled) {
+  transform:scale(.98) !important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.12) !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button:focus-visible {
+  outline:2px solid color-mix(in srgb,var(--segment-color) 55%,transparent); outline-offset:2px;
+ }
+}
+@media (prefers-reduced-motion:reduce) {
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button { transition:none !important; }
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions {
+ width:146px !important; flex-basis:146px !important;
+}
+@media(min-width:761px) {
+ :is(#mt_modal,#router_dns_modal) .mt-group-head {
+  grid-template-columns:24px 48px 0px minmax(80px,1fr) 68px 142px 112px 36px 36px;
+ }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head {
+  grid-template-columns:24px 48px 0px minmax(80px,1fr) 68px 112px 34px 40px;
+ }
+}
+
+#subs_container .sub-row .del-btn {
+ background:var(--bg) !important;
+ border:1px solid var(--btn-danger-border) !important;
+ border-radius:10px !important;
+ color:var(--btn-danger-text) !important;
+ transition:background-color .16s ease,transform .12s ease !important;
+}
+#subs_container .sub-row .del-btn svg { width:18px; height:18px; display:block; color:inherit; }
+@layer optiray-interactions {
+ #subs_container .sub-row .del-btn:hover:not(:disabled) {
+  background:color-mix(in srgb,var(--btn-danger-text) 10%,var(--bg)) !important;
+  filter:none !important;
+ }
+ #subs_container .sub-row .del-btn:active:not(:disabled) {
+  background:color-mix(in srgb,var(--btn-danger-text) 16%,var(--bg)) !important;
+  transform:scale(.96) !important;
+ }
+}
+
+[data-theme="dark"] .sub-row .dice-btn {
+ color:color-mix(in srgb,var(--subscription-color,#1971c2) 65%,white) !important;
+ border-color:color-mix(in srgb,var(--subscription-color,#1971c2) 45%,var(--line)) !important;
+}
+[data-theme="dark"] .sub-row .dice-btn svg { color:inherit !important; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) .routing-group-auto-color {
+ color:var(--btn-info-text) !important;
+}
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) .routing-group-auto-color svg { color:inherit !important; }
+
+#settings_modal #settings_panel_backups .settings-description { margin-bottom:16px; }
+#settings_modal #settings_panel_backups .settings-backup-grid { gap:12px; }
+#settings_modal #settings_panel_backups .settings-backup-card,
+#settings_modal #settings_panel_backups .settings-reset-card { padding:16px; }
+#settings_modal #settings_panel_backups .settings-backup-icon {
+ width:28px; height:28px; margin-bottom:8px;
+}
+#settings_modal #settings_panel_backups h4 { margin-bottom:6px; }
+#settings_modal #settings_panel_backups .settings-backup-card p {
+ margin-bottom:12px; line-height:1.4 !important;
+}
+#settings_modal #settings_panel_backups .setting-label {
+ margin:0 0 10px !important; line-height:1.4 !important;
+}
+#settings_modal #settings_panel_backups .settings-reset-card p { line-height:1.4 !important; }
+
+#settings_modal #settings_panel_testing {
+ --text-size:14px; --text-weight:400; font-size:14px; font-weight:400;
+}
+#settings_modal #settings_panel_testing :is(label,p,input,.xray-manager-box > div) {
+ --text-size:14px; --text-weight:400;
+ font-size:14px !important; font-weight:400 !important; line-height:1.4 !important;
+}
+#settings_modal #settings_panel_testing :is(h3,.modal-section-title) {
+ --text-size:14px; --text-weight:600;
+ font-size:14px !important; font-weight:600 !important;
+}
+#settings_modal #settings_panel_testing .settings-description { margin-bottom:14px; }
+#settings_modal #settings_panel_testing .modal-section-title { margin:16px 0 10px !important; }
+#settings_modal #settings_panel_testing .xray-manager-box { margin-bottom:14px !important; }
+#settings_modal #settings_panel_testing .setting-field { margin-bottom:8px; gap:12px; }
+#settings_modal #settings_panel_testing .xray-manager-box > label {
+ margin:0 0 8px !important; min-height:24px;
+}
+
+/* Radio inputs must not inherit the 40px minimum height of text fields. */
+#settings_modal #settings_panel_testing input[type="radio"] {
+ width:14px !important; height:14px !important;
+ min-width:14px !important; min-height:14px !important;
+ max-height:14px !important; padding:0 !important; margin:0 4px 0 0 !important;
+ flex:0 0 14px; box-sizing:border-box;
+}
+#settings_modal #settings_panel_testing .xray-manager-box > label {
+ height:auto !important; min-height:24px !important; padding:0 !important;
+}
+#settings_modal #settings_panel_testing input[type="number"] {
+ height:36px !important; min-height:36px !important; padding:6px 8px !important;
+ box-sizing:border-box;
+}
+#settings_modal #settings_panel_testing .setting-field { margin-bottom:6px; }
+#settings_modal #settings_panel_testing .xray-manager-box:last-child { margin-bottom:0 !important; }
+#settings_modal .settings-scroll:has(#settings_panel_testing:not([hidden])) {
+ padding-top:20px; padding-bottom:20px;
+}
+
+:is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) {
+ --text-size:14px; --text-weight:400;
+}
+:is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) :is(.setting-field,.setting-field > div,textarea,label,button) {
+ --text-size:14px; --text-weight:400; font-size:14px !important; font-weight:400 !important; line-height:1.4;
+}
+:is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .modal-title {
+ --text-size:14px; --text-weight:600; font-size:14px !important; font-weight:600 !important;
+}
+:is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-replace-choice {
+ display:flex; align-items:center; gap:8px; margin:8px 0 !important; cursor:pointer; color:var(--text);
+}
+
+.paste-replace-choice .paste-mode-replace { display:none; }
+.paste-replace-choice:has(input:checked) .paste-mode-add { display:none; }
+.paste-replace-choice:has(input:checked) .paste-mode-replace { display:inline; }
+
+:is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle {
+ display:inline-flex; align-self:flex-start; gap:3px; padding:3px; margin:8px 0;
+ border:1px solid var(--line); border-radius:10px; background:var(--surface-2);
+ box-shadow:inset 0 1px 3px rgba(0,0,0,.06);
+}
+.paste-mode-toggle > input[hidden] { display:none !important; }
+@layer optiray-interactions {
+ :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle button {
+  min-height:32px !important; padding:0 14px !important; border:0 !important;
+  border-radius:7px !important; background:transparent !important;
+  color:var(--text-2) !important; box-shadow:none !important; filter:none !important;
+ }
+ :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle button[aria-pressed="true"] {
+  background:var(--bg) !important; color:var(--btn-info-text) !important;
+  box-shadow:0 1px 4px rgba(0,0,0,.12) !important;
+ }
+ :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle button:hover {
+  background:color-mix(in srgb,var(--btn-info-text) 8%,var(--bg)) !important;
+ }
+}
+
+/* Shared segmented control for routing, paste mode and server presentation. */
+@layer optiray-interactions {
+ :is(:is(#mt_modal,#router_dns_modal) .unified-rule-switch,.paste-mode-toggle,.server-view-switch) {
+  display:inline-flex; align-items:stretch; gap:3px; padding:3px !important;
+  border:1px solid var(--line) !important; border-radius:10px !important;
+  background:var(--surface-2) !important;
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.07) !important;
+ }
+ :is(:is(#mt_modal,#router_dns_modal) .unified-rule-switch,.paste-mode-toggle,.server-view-switch) > button {
+  --segment-color:var(--btn-info-text) !important;
+  border:0 !important; border-radius:7px !important; padding:0 12px !important;
+  background:transparent !important; color:var(--text-2) !important;
+  box-shadow:none !important; filter:none !important;
+  font-size:14px !important; font-weight:400 !important;
+  transition:background-color .16s ease,box-shadow .16s ease,transform .12s ease !important;
+ }
+ :is(:is(#mt_modal,#router_dns_modal) .unified-rule-switch,.paste-mode-toggle,.server-view-switch) > button[aria-pressed="true"] {
+  background:var(--btn-info-bg) !important; color:var(--btn-info-text) !important;
+  box-shadow:inset 0 0 0 1px var(--btn-info-border),0 1px 3px rgba(0,0,0,.08) !important;
+ }
+ :is(:is(#mt_modal,#router_dns_modal) .unified-rule-switch,.paste-mode-toggle,.server-view-switch) > button:hover:not(:disabled) {
+  background:color-mix(in srgb,var(--btn-info-text) 8%,var(--bg)) !important;
+  color:var(--btn-info-text) !important;
+ }
+ :is(:is(#mt_modal,#router_dns_modal) .unified-rule-switch,.paste-mode-toggle,.server-view-switch) > button[aria-pressed="true"]:hover:not(:disabled) {
+  background:var(--btn-info-bg) !important;
+  box-shadow:inset 0 0 0 1px var(--btn-info-border),0 2px 5px rgba(0,0,0,.1) !important;
+ }
+ :is(:is(#mt_modal,#router_dns_modal) .unified-rule-switch,.paste-mode-toggle,.server-view-switch) > button:active:not(:disabled) {
+  transform:scale(.98) !important;
+ }
+}
+
+@media (max-width:760px) {
+ html,body { max-width:100%; overflow-x:hidden; }
+ body { padding:8px 8px calc(72px + env(safe-area-inset-bottom,0px)) !important; }
+ .container { width:100% !important; max-width:100% !important; padding-left:0 !important; padding-right:0 !important; }
+ .header-top { gap:8px !important; margin-bottom:10px !important; }
+ .header-title { gap:7px !important; flex-wrap:wrap; }
+ .header-right { gap:6px !important; }
+ .active-status-card { min-width:0 !important; padding:7px 9px !important; }
+ .subs-header-row { gap:6px !important; }
+ .subs-header-actions { gap:5px !important; }
+ .subs-header-actions .btn-settings-icon,
+ .subs-header-actions .btn-settings-icon.btn-refresh-icon { width:36px !important; min-width:36px !important; height:36px !important; min-height:36px !important; }
+ .subs-header-actions .btn-settings-icon svg { width:18px !important; height:18px !important; }
+ .subs-name-chip { min-height:28px; padding:4px 8px !important; }
+ #subs_container .sub-row { padding:7px !important; gap:6px !important; border-radius:10px !important; }
+ #subs_container .sub-row-inputs { gap:5px !important; }
+ #subs_container .sub-title-badge { min-height:30px; }
+ #subs_container .sub-row .sub-url-input { height:34px !important; min-height:34px !important; padding:5px 8px !important; font-size:13px !important; }
+ #subs_container .sub-row-controls { gap:5px !important; margin-top:0 !important; }
+ #subs_container .sub-row-controls :is(.dice-btn,.del-btn) { width:34px !important; min-width:34px !important; height:34px !important; min-height:34px !important; flex-basis:34px !important; }
+ #subs_container .sub-row-controls .hwid-label { min-height:34px !important; padding:4px 8px !important; }
+ #servers_container .sub-section { padding:8px !important; margin-bottom:9px !important; border-radius:12px !important; }
+ #servers_container .sub-header { padding:0 !important; margin-bottom:8px !important; gap:6px !important; }
+ #servers_container .sub-title { gap:5px !important; line-height:1.3; }
+ #servers_container .sub-actions { gap:5px !important; }
+ #servers_container .btn-auto-select { min-height:32px !important; padding:5px 10px !important; }
+ #servers_container .ping-block { width:auto !important; max-width:100%; }
+ #servers_container .ping-block-buttons { width:auto !important; gap:3px !important; }
+ #servers_container .ping-block-buttons > button { min-height:30px !important; padding:5px 7px !important; font-size:12px !important; }
+ #servers_container .server-grid { grid-template-columns:repeat(auto-fit,minmax(136px,1fr)) !important; gap:7px !important; padding:0 !important; }
+ #servers_container.server-view-cards .server-grid { grid-template-columns:repeat(auto-fit,minmax(136px,1fr)) !important; }
+ #servers_container .server-card { min-width:0 !important; padding:8px !important; gap:6px !important; border-radius:10px !important; }
+ #servers_container .server-name { font-size:13px !important; line-height:1.25 !important; }
+ #servers_container .server-subtitle { margin-top:3px !important; padding-left:22px !important; font-size:10px !important; line-height:1.25 !important; overflow-wrap:anywhere; }
+ #servers_container .fav-btn { width:20px !important; height:20px !important; }
+ #servers_container .ping-badge { padding:2px 6px !important; font-size:11px !important; }
+ #servers_container .btn-connect,
+ #servers_container .badge-connected { min-height:32px !important; padding:5px 8px !important; font-size:12px !important; }
+ .server-browser-toolbar { gap:6px !important; margin:8px 0 10px !important; }
+ .server-browser-toolbar :is(input,select,.optiray-select-trigger,.server-view-switch) { min-height:36px !important; height:36px !important; }
+ .server-view-switch { flex:0 0 auto !important; }
+ .server-view-switch button { padding:4px 9px !important; }
+ #server_search { flex:1 1 100% !important; min-width:0 !important; }
+ #settings_modal .settings-header-description { display:block !important; font-size:12px !important; line-height:1.25; }
+ #settings_modal .modal-header { padding:10px 12px !important; }
+ #settings_modal .settings-sidebar { gap:3px !important; padding:6px 8px !important; }
+ #settings_modal .settings-nav-item { min-height:34px !important; padding:7px 9px !important; font-size:13px !important; white-space:nowrap !important; }
+ #settings_modal .settings-scroll { padding:14px 12px 16px !important; }
+ #settings_modal .settings-description { margin-bottom:14px !important; line-height:1.4 !important; }
+ #settings_modal .settings-panel .modal-section-title { margin:16px 0 8px !important; }
+ #settings_modal .settings-panel .xray-manager-box,
+ #settings_modal .settings-panel .backup-box { margin-bottom:14px !important; }
+ #settings_modal .modal-footer-btns { gap:7px !important; padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)) !important; }
+ #settings_modal .modal-footer-btns button { min-height:36px !important; padding:7px 12px !important; }
+ :is(#mt_modal,#router_dns_modal) .modal-header { padding:10px 12px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-bar { padding:7px 10px !important; gap:7px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar,
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar { gap:5px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar button,
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar :is(input,select,.optiray-select-trigger) { min-height:34px !important; height:34px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-root { padding:9px 10px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-card,
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card { margin-bottom:7px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head,
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head { gap:6px !important; padding:7px !important; }
+ #routing_modal .modal-header { padding:10px !important; }
+ #routing_modal .rt-routing-root { padding:10px !important; }
+ .modal-overlay { padding:0 !important; align-items:stretch !important; }
+ .modal-content { width:100vw !important; max-width:100vw !important; max-height:100dvh !important; border-radius:0 !important; }
+}
+@media (max-width:390px) {
+ body { padding-left:6px !important; padding-right:6px !important; }
+ #servers_container .server-grid,
+ #servers_container.server-view-cards .server-grid { grid-template-columns:repeat(auto-fit,minmax(128px,1fr)) !important; gap:6px !important; }
+ #servers_container .server-card { padding:7px !important; }
+ #servers_container .sub-actions { justify-content:flex-start !important; }
+ #settings_modal .settings-nav-item { padding-left:8px !important; padding-right:8px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-bar { padding-left:7px !important; padding-right:7px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-root { padding-left:7px !important; padding-right:7px !important; }
+}
+
+@media (max-width:760px) {
+ /* Keep the engine selector and its import/export buttons on one aligned row. */
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions {
+  display:grid !important; grid-template-columns:minmax(0,1fr) auto !important;
+  grid-template-areas:"mode io"; align-items:center; gap:6px !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-routing-mode { grid-area:mode; min-width:0; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch { width:100% !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .xray-header-io { grid-area:io; flex-wrap:nowrap !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .xray-header-io .rt-import-export-btn { width:36px !important; height:36px !important; }
+
+ /* OptiRout group: title row above the interface picker and four actions. */
+ :is(#mt_modal,#router_dns_modal) .mt-group-head {
+  display:grid !important;
+  grid-template-columns:22px 36px minmax(0,1fr) 34px !important;
+  grid-template-rows:auto auto; gap:6px !important; align-items:center;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head::after { display:none !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-drag { grid-column:1; grid-row:1; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .rt-check { grid-column:2; grid-row:1; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-name { grid-column:3; grid-row:1; width:100% !important; min-width:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-toggle { grid-column:4; grid-row:1; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-iface-picker { grid-column:1 / 3; grid-row:2; width:100% !important; min-width:0 !important; max-width:none !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-actions {
+  grid-column:3 / 5; grid-row:2; justify-self:end;
+  width:146px !important; flex:0 0 146px !important; gap:2px !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn {
+  width:35px !important; min-width:35px !important; max-width:35px !important;
+  height:34px !important; min-height:34px !important; padding:6px !important;
+ }
+
+ /* Xray group header follows the same two-row arrangement. */
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head {
+  display:grid !important;
+  grid-template-columns:22px 36px 18px minmax(0,1fr) 34px !important;
+  grid-template-rows:auto auto; gap:6px !important; padding:7px !important;
+  align-items:center; min-height:0 !important;
+ }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .rt-group-drag { grid-column:1; grid-row:1; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .rt-check-group { grid-column:2; grid-row:1; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .xr-category-dot { grid-column:3; grid-row:1; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .rt-group-title { grid-column:4; grid-row:1; min-width:0 !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .rt-group-toggle { grid-column:5; grid-row:1; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .rt-group-actions {
+  grid-column:3 / 6; grid-row:2; justify-self:end;
+  width:146px !important; flex:0 0 146px !important; gap:2px !important;
+ }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+  width:35px !important; min-width:35px !important; max-width:35px !important;
+  height:34px !important; min-height:34px !important; max-height:34px !important; padding:6px !important;
+ }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .xr-group-count { display:none !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .rt-group-del { grid-column:unset; grid-row:unset; }
+
+ /* Search, two readable filters, view selector and result count use a stable grid. */
+ .server-browser-toolbar {
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"search search" "filter sort" "view count";
+  gap:6px !important; align-items:center;
+ }
+ .server-browser-toolbar #server_search { grid-area:search; width:100% !important; }
+ .server-browser-toolbar #server_filter { grid-area:filter; width:100% !important; }
+ .server-browser-toolbar #server_sort { grid-area:sort; width:100% !important; }
+ .server-browser-toolbar .server-view-switch { grid-area:view; justify-self:start; }
+ .server-browser-toolbar #server_results_count { grid-area:count; justify-self:end; white-space:nowrap; }
+
+ /* Protocol labels stay inside narrow cards and can wrap over two lines. */
+ #servers_container.server-view-cards .server-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+ #servers_container.server-view-cards .server-card { min-width:0 !important; overflow:hidden; }
+ #servers_container.server-view-cards .server-row-main { width:100% !important; min-width:0 !important; }
+ #servers_container.server-view-cards .server-identity {
+  height:auto !important; min-height:36px !important; max-height:none !important;
+  align-items:flex-start !important; min-width:0 !important;
+ }
+ #servers_container.server-view-cards .server-name {
+  min-width:0 !important; max-width:100% !important; overflow-wrap:anywhere !important;
+ }
+ #servers_container.server-view-cards .server-subtitle {
+  display:block !important; width:100% !important; height:auto !important;
+  min-height:24px !important; max-height:36px !important; line-height:1.25 !important;
+  white-space:normal !important; overflow:hidden !important; overflow-wrap:anywhere !important;
+  word-break:break-word !important; text-align:left !important; font-size:10px !important;
+ }
+ #servers_container.server-view-cards .server-subtitle > * { white-space:normal !important; }
+ #servers_container.server-view-cards .action-slot { width:100% !important; min-width:0 !important; }
+ #servers_container.server-view-cards .btn-connect { min-width:0 !important; }
+}
+@media (max-width:390px) {
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .xray-header-io .rt-import-export-btn { width:32px !important; height:32px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-actions,
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > .rt-group-actions { width:136px !important; flex-basis:136px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn,
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+  width:32px !important; min-width:32px !important; max-width:32px !important;
+ }
+ #servers_container.server-view-cards .server-card { padding:7px !important; }
+}
+
+/* Compact mobile controls while preserving room for interface labels. */
+@media (max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header { padding:8px 10px !important; gap:7px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions {
+  display:flex !important; flex-wrap:nowrap !important; align-items:center !important;
+  gap:5px !important; margin:0 !important; width:100% !important; min-width:0 !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-routing-mode { flex:1 1 0 !important; min-width:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch { width:100% !important; min-width:0; height:36px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch button { flex:1 1 0; min-width:0; padding:0 7px !important; font-size:13px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .rt-io-group { flex:0 0 auto !important; flex-wrap:nowrap !important; gap:4px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-import-export-btn {
+  width:32px !important; min-width:32px !important; height:34px !important; min-height:34px !important; padding:6px !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-bar { padding:5px 8px !important; gap:5px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar { margin:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head { grid-template-columns:22px 36px minmax(0,1fr) 110px 32px !important; gap:5px !important; padding:6px 7px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-name { grid-column:3 / 5 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-toggle { grid-column:5 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-iface-picker { grid-column:1 / 4 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-actions { grid-column:4 / 6 !important; margin:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-iface-display { height:34px !important; min-height:34px !important; padding:3px 22px 3px 8px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-iface-name, :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-iface-desc { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+ #servers_container .sub-header { gap:5px !important; margin-bottom:6px !important; }
+ #servers_container .sub-actions {
+  display:flex !important; flex-direction:row !important; flex-wrap:wrap !important;
+  align-items:center !important; justify-content:space-between !important; width:100% !important;
+ }
+ #servers_container .sub-actions .btn-auto-select { align-self:center !important; flex:0 0 auto; margin:0 !important; }
+ #servers_container .sub-actions .ping-block { flex:0 1 auto !important; width:auto !important; margin:0 !important; }
+ #servers_container .sub-actions .ping-block-buttons { height:34px !important; padding:1px 2px !important; }
+ #servers_container .sub-actions .ping-block-buttons button { width:31px !important; min-width:31px !important; height:30px !important; min-height:30px !important; padding:6px !important; }
+ #servers_container .sub-title { justify-content:flex-start !important; width:100%; gap:4px !important; }
+ #servers_container .sub-title .btn-test-site { margin-left:auto !important; min-height:30px !important; padding:4px 8px !important; }
+ #servers_container .sub-title .btn-toggle-collapse { width:24px !important; min-width:24px !important; padding:3px !important; }
+ .server-browser-toolbar { margin:6px 0 8px !important; gap:5px !important; }
+}
+
+@media(max-width:760px) {
+ /* Constrain grid items as well as the outer dialog: intrinsic text widths must not expand the viewport. */
+ :is(#mt_modal,#router_dns_modal) > .modal-content { width:100% !important; max-width:100% !important; min-width:0 !important; box-sizing:border-box !important; }
+ :is(#mt_modal,#router_dns_modal) > .modal-content > *, :is(#mt_modal,#router_dns_modal) .mt-sticky-top, :is(#mt_modal,#router_dns_modal) .mt-root,
+ :is(#mt_modal,#router_dns_modal) .mt-group-card, :is(#mt_modal,#router_dns_modal) .mt-sticky-bar { min-width:0 !important; max-width:100% !important; box-sizing:border-box !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header {
+  display:grid !important; grid-template-columns:minmax(0,1fr) 32px !important; gap:6px !important;
+  width:100% !important; min-width:0; box-sizing:border-box;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > div:first-child { grid-column:1; grid-row:1; width:100%; min-width:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > .modal-close { grid-column:2; grid-row:1; width:32px !important; min-width:32px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-title-line { flex-wrap:wrap !important; width:100%; min-width:0; gap:4px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-title-line #mt_status_bar { max-width:100%; min-width:0; box-sizing:border-box; white-space:normal !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions {
+  grid-column:1 / -1; grid-row:2; display:flex !important; min-width:0 !important; max-width:100%; box-sizing:border-box;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-routing-mode,
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch { min-width:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch button {
+  min-width:0 !important; max-width:100%; flex:1 1 0 !important; padding:0 4px !important; font-size:12px !important;
+ }
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar { display:grid !important; grid-template-columns:minmax(0,1fr) auto 34px; min-width:0; width:100%; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar input { min-width:0 !important; width:100% !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar #mt_filter_count { display:none !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-search-toolbar .optiray-select-trigger { min-width:0 !important; max-width:88px; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head { width:100%; min-width:0; max-width:100%; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > span[aria-hidden="true"] { display:none !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-color { position:absolute !important; grid-column:auto !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-name { min-width:0 !important; max-width:100%; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-iface-picker { min-width:0 !important; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-actions { min-width:0 !important; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer { min-width:0 !important; width:100%; box-sizing:border-box; padding:8px 10px !important; gap:6px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer button { min-width:0 !important; padding:7px 9px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer #mt_dirty_notice:empty { display:none; }
+ :is(#mt_modal,#router_dns_modal) .mt-footer-version { font-size:12px !important; }
+
+ /* A fixed name/count/test grid prevents long subscription names from squeezing into one character. */
+ #servers_container .sub-header { display:grid !important; grid-template-columns:minmax(0,1fr) !important; width:100%; box-sizing:border-box; min-width:0 !important; }
+ #servers_container .sub-title {
+  display:grid !important; grid-template-columns:24px minmax(0,1fr) auto auto;
+  width:100% !important; min-width:0 !important; max-width:100%; box-sizing:border-box; gap:5px !important;
+ }
+ #servers_container .sub-title > .btn-toggle-collapse { grid-column:1; grid-row:1; }
+ #servers_container .sub-title > span:first-of-type {
+  grid-column:2; grid-row:1; min-width:0 !important; width:auto !important;
+  white-space:normal !important; overflow-wrap:break-word !important; word-break:normal !important; line-height:1.3;
+ }
+ #servers_container .sub-title > .sub-count { grid-column:3; grid-row:1; margin:0 !important; white-space:nowrap; word-break:normal; }
+ #servers_container .sub-title > .btn-test-site { grid-column:4; grid-row:1; margin:0 !important; }
+ #servers_container .sub-actions { min-width:0 !important; box-sizing:border-box; }
+}
+
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-iface-picker { margin-left:22px !important; width:calc(100% - 22px) !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch button { font-size:13px !important; --text-size:13px !important; padding:0 8px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar { display:flex !important; flex-wrap:wrap; width:100%; min-width:0; gap:4px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-add-group { flex:1 1 100px !important; width:auto !important; min-width:0 !important; padding:0 6px !important; font-size:12px !important; --text-size:12px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .rt-io-group { display:flex; gap:4px; flex:0 0 auto; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .rt-import-export-btn,
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-global-iface-btn,
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-paste-group-btn { width:30px !important; min-width:30px !important; height:34px !important; min-height:34px !important; padding:5px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar .mt-io-backup { flex:0 0 30px !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .xray-header-io { order:4; margin-left:auto; display:flex; gap:4px; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .xray-header-io .rt-import-export-btn { width:32px !important; min-width:32px !important; height:34px !important; padding:5px !important; }
+ #servers_container .sub-title { grid-template-columns:minmax(0,1fr) auto auto !important; }
+ #servers_container .sub-title > .btn-toggle-collapse,
+ #servers_container .sub-title > .btn-toggle-collapse:hover,
+ #servers_container .sub-title > .btn-toggle-collapse:active {
+  grid-column:1 !important; grid-row:1; width:100% !important; min-width:0 !important; max-width:100%;
+  margin:0 !important; padding:3px 0 !important; gap:5px !important; justify-content:flex-start; text-align:left;
+ }
+ #servers_container .btn-toggle-collapse .subscription-toggle-name {
+  min-width:0; white-space:normal !important; overflow-wrap:anywhere; word-break:normal !important; flex:1 1 auto;
+ }
+ #servers_container .sub-title > .sub-count { grid-column:2 !important; grid-row:1; width:auto !important; white-space:nowrap !important; }
+ #servers_container .sub-title > .btn-test-site { grid-column:3 !important; grid-row:1; }
+ #servers_container.server-view-cards .server-name {
+  display:block !important; height:auto !important; max-height:none !important; overflow:visible !important;
+  white-space:normal !important; word-break:normal !important; overflow-wrap:anywhere !important;
+  -webkit-line-clamp:unset !important; line-clamp:unset !important;
+ }
+ #servers_container.server-view-cards .server-identity { height:auto !important; max-height:none !important; min-width:0; }
+}
+
+@media(max-width:760px) {
+ .modal-content .modal-header { position:static !important; top:auto !important; }
+ :is(#mt_modal,#router_dns_modal) > .modal-content, #settings_modal > .modal-content { display:flex !important; flex-direction:column !important; overflow:hidden !important; }
+ .mobile-modal-scroll { flex:1 1 0; min-height:0 !important; min-width:0 !important; overflow-y:auto; overflow-x:hidden; overscroll-behavior:contain; width:100%; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) .mobile-modal-scroll .mt-root { overflow:visible !important; min-height:0 !important; }
+ :is(#mt_modal,#router_dns_modal) .mobile-modal-scroll #routing_modal { overflow:visible !important; flex:none !important; }
+ :is(#mt_modal,#router_dns_modal) .mobile-modal-scroll .mt-sticky-top { position:static !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer, #settings_modal .modal-footer-btns { flex:0 0 auto !important; }
+ #settings_modal .mobile-modal-scroll .settings-workspace { height:auto !important; min-height:0 !important; overflow:visible !important; }
+ #settings_modal .mobile-modal-scroll .settings-scroll { overflow:visible !important; height:auto !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar {
+  position:static !important; display:grid !important;
+  grid-template-columns:minmax(0,1fr) 80px 34px !important;
+  gap:6px !important; padding:7px 10px !important; min-width:0; width:100%; box-sizing:border-box;
+ }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .xr-enable { grid-column:1 / -1; grid-row:1; min-width:0; padding-right:80px !important; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable .setting-label { white-space:normal !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar #xr_group_search { grid-column:1; grid-row:2; width:100% !important; min-width:0 !important; height:34px !important; padding:0 8px !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .optiray-select-trigger { grid-column:2; grid-row:2; width:80px !important; min-width:0 !important; height:34px !important; padding:0 8px !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar #xr_reload_btn { grid-column:3; grid-row:2; width:34px !important; min-width:34px !important; height:34px !important; margin:0 !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar #xr_filter_count { display:none !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .xray-header-io { grid-column:2 / -1; grid-row:1; justify-self:end; margin:0 !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root { padding:10px !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > div[style*="font-size:11px"] { font-size:12px !important; line-height:1.4 !important; margin-bottom:10px !important; }
+}
+
+@media(max-width:760px) {
+ .modal-content .modal-footer-btns { gap:6.4px !important; margin-top:12.8px !important; }
+ .modal-content .modal-footer-btns > :is(button,.btn) { min-height:32px !important; padding:6.4px 9.6px !important; box-sizing:border-box; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer { padding:6.4px 8px !important; gap:4.8px !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-modal-footer > button {
+  height:33.6px !important; min-height:33.6px !important; max-height:33.6px !important;
+  padding:0 7.2px !important; box-sizing:border-box;
+ }
+ #settings_modal .modal-footer-btns {
+  margin-top:0 !important; padding:6.4px 9.6px calc(6.4px + env(safe-area-inset-bottom,0px)) !important; gap:5.6px !important;
+ }
+ #settings_modal .modal-footer-btns > button {
+  height:30.4px !important; min-height:30.4px !important; max-height:30.4px !important;
+  padding:0 9.6px !important; box-sizing:border-box;
+ }
+}
+
+@media(max-width:760px) {
+ #servers_container .sub-title:has(> .hwid-badge) { grid-template-columns:minmax(0,1fr) auto auto auto !important; gap:4px !important; }
+ #servers_container .sub-title > .hwid-badge {
+  grid-column:3; grid-row:1; justify-self:start; width:auto !important; min-width:0;
+  padding:2px 5px !important; white-space:nowrap !important; font-size:10px !important; --text-size:10px !important;
+ }
+ #servers_container .sub-title:has(> .hwid-badge) > .btn-test-site { grid-column:4 !important; }
+}
+
+@media(max-width:760px) {
+ #subs_container .sub-row {
+  display:grid !important; grid-template-columns:minmax(0,1fr) auto;
+  grid-template-rows:auto auto; align-items:center; gap:6px !important;
+ }
+ #subs_container .sub-row-inputs { display:contents !important; }
+ #subs_container .sub-row-inputs > div {
+  grid-column:1; grid-row:1; min-width:0; gap:5px !important;
+ }
+ #subs_container .sub-row-inputs .drag-handle { flex:0 0 16px; padding:0 !important; }
+ #subs_container .sub-title-badge { min-width:0 !important; min-height:0 !important; white-space:normal; overflow-wrap:anywhere; }
+ #subs_container .sub-row .sub-url-input { grid-column:1 / -1; grid-row:2; width:100% !important; min-width:0 !important; box-sizing:border-box; }
+ #subs_container .sub-row-controls {
+  grid-column:2; grid-row:1; width:auto !important; min-width:0;
+  flex:0 0 auto !important; display:flex !important; flex-wrap:nowrap; gap:4px !important; margin:0 !important;
+ }
+ #subs_container .sub-row-controls :is(.dice-btn,.del-btn) {
+  width:30px !important; min-width:30px !important; height:32px !important; min-height:32px !important; flex:0 0 30px !important; padding:5px !important;
+ }
+ #subs_container .sub-row-controls .hwid-label { min-height:32px !important; height:32px !important; padding:3px 5px !important; gap:4px !important; font-size:11px !important; --text-size:11px !important; box-sizing:border-box; }
+ #subs_container .sub-row-controls .hwid-label input { width:30px !important; min-width:30px !important; height:18px !important; }
+ #subs_container .sub-row-controls .hwid-label input::after { width:14px !important; height:14px !important; }
+ #subs_container .sub-row-controls .hwid-label input:checked::after { transform:translateX(12px) !important; }
+}
+
+@media(max-width:760px) {
+ #settings_modal > .modal-content { width:100% !important; max-width:100% !important; min-width:0; box-sizing:border-box; }
+ #settings_modal > .modal-content > .modal-footer-btns {
+  display:flex !important; align-items:center !important; justify-content:flex-end !important;
+  width:100% !important; min-width:0 !important; box-sizing:border-box !important;
+  height:44px !important; min-height:44px !important; max-height:44px !important; flex:0 0 44px !important;
+  padding:6px 10px !important; margin:0 !important; gap:6px !important;
+  border-top:1px solid var(--line); background:var(--bg);
+ }
+ #settings_modal .modal-footer-btns > button {
+  width:auto !important; flex:0 0 auto; height:30px !important; min-height:30px !important; max-height:30px !important;
+  margin:0 !important; padding:0 10px !important; box-sizing:border-box !important;
+ }
+ #settings_modal .modal-footer-btns .settings-footer-version {
+  flex:1 1 0; min-width:0; margin:0 !important; font-size:12px !important; --text-size:12px !important;
+  white-space:nowrap; line-height:1.2;
+ }
+}
+
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-rule > .mt-rule-type,
+ :is(#mt_modal,#router_dns_modal) .mt-rule > .optiray-select-trigger { order:1 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-rule > .rt-check { order:2 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-rule > .rt-rule-del { order:3 !important; }
+ :is(#mt_modal,#router_dns_modal) .mt-rule > .mt-rule-drag {
+  order:4 !important; margin-left:0 !important; margin-right:0 !important;
+  flex:0 0 22px !important; width:22px; justify-content:center; padding:0 !important;
+ }
+}
+
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-rule > .mt-rule-drag { order:-1 !important; }
+}
+
+@media(min-width:761px) {
+ .subs-header-row { justify-content:flex-start; flex-wrap:nowrap; }
+ .subs-header-row #subs_collapse_btn { flex:0 0 auto; }
+ .subs-header-row #subs_names_container { flex:1 1 auto; min-width:0; margin:0 !important; padding:0 !important; gap:6px; flex-wrap:wrap; }
+ .subs-header-row .subs-header-actions { flex:0 0 auto; margin-left:auto; }
+ #subs_names_container .subs-name-chip { border-radius:10px !important; padding:5px 10px; }
+}
+
+#subs_names_container .subs-name-chip { border-radius:10px !important; }
+hr.subscriptions-divider { height:0; border:0; border-top:2px solid var(--line); }
+.global-ping-wrapper:has(#global_ping_row[style*="display:none"]) { display:none !important; }
+
+#global_ping_row { gap:8px !important; align-items:center; }
+#global_ping_row > .btn {
+ display:inline-flex !important; align-items:center; justify-content:center; gap:7px;
+ height:38px !important; min-height:38px !important; padding:0 12px !important; box-sizing:border-box;
+ border:1px solid var(--btn-info-border) !important; border-radius:10px !important;
+ background:var(--btn-info-bg) !important; color:var(--btn-info-text) !important;
+ --text-size:14px; --text-weight:400; font-size:14px !important; font-weight:400 !important;
+ box-shadow:none; cursor:pointer; transition:background .15s,box-shadow .15s,transform .08s;
+}
+#global_ping_row > .btn svg { width:18px !important; height:18px !important; flex:0 0 18px; color:inherit !important; stroke:currentColor !important; fill:none !important; }
+#global_ping_row > .btn-stop { color:var(--btn-danger-text) !important; background:var(--btn-danger-bg) !important; border-color:var(--btn-danger-border) !important; }
+#global_ping_row > .btn:hover:not(:disabled) { background-image:linear-gradient(var(--btnclc-hover),var(--btnclc-hover)) !important; box-shadow:0 2px 5px rgba(15,35,55,.08); }
+#global_ping_row > .btn:active:not(:disabled) { transform:translateY(1px); box-shadow:inset 0 1px 3px rgba(15,35,55,.12); }
+#global_ping_row > .btn:focus-visible { outline:2px solid var(--btn-info-text); outline-offset:2px; }
+#global_ping_row > .btn:disabled { opacity:.5; cursor:not-allowed; }
+@media(max-width:760px) {
+ #global_ping_row { width:100%; display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px !important; }
+ #global_ping_row[style*="display:none"] { display:none !important; }
+ #global_ping_row > .btn { width:100%; min-width:0; height:34px !important; min-height:34px !important; padding:0 8px !important; }
+}
+
+.global-ping-wrapper { justify-content:flex-end !important; }
+.header-right > .active-status-card,
+[data-theme="dark"] .header-right > .active-status-card {
+ background:color-mix(in srgb,var(--active-subscription-color,#6c757d) 7.2%,var(--bg)) !important;
+ border:1px solid color-mix(in srgb,var(--active-subscription-color,#6c757d) 15%,var(--line)) !important;
+ border-radius:10px; gap:10px; padding:10px 12px;
+}
+.active-status-card .active-server-line { display:flex; align-items:center; gap:6px; min-width:0; }
+.active-status-card #active-server-flag { display:inline-flex; flex:0 0 auto; align-items:center; }
+.active-status-card #active-server-flag:empty { display:none; }
+.active-status-card #active-server-flag .srv-flag { width:20px !important; height:14px !important; border-radius:2px; object-fit:cover; }
+.active-status-card .active-server-line #active-srv-name { min-width:0; margin:0; }
+
+/* Shared group expansion feedback, preserving existing chevron rotation. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+#routing_modal .rt-group-head .rt-group-toggle {
+ transition:background-color .15s ease,color .15s ease,scale .1s ease !important;
+ background-image:none !important;
+ cursor:pointer;
+}
+@media (hover:hover) {
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:hover,
+ #routing_modal .rt-group-head .rt-group-toggle:hover {
+  background:color-mix(in srgb,var(--btn-info-text) 10%,transparent) !important;
+  background-image:none !important;
+  color:var(--btn-info-text) !important;
+ }
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:active,
+#routing_modal .rt-group-head .rt-group-toggle:active {
+ background:color-mix(in srgb,var(--btn-info-text) 20%,transparent) !important;
+ background-image:none !important;
+ color:var(--btn-info-text) !important;
+ scale:.94;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:focus-visible,
+#routing_modal .rt-group-head .rt-group-toggle:focus-visible {
+ outline:2px solid var(--btn-info-text) !important;
+ outline-offset:2px;
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle,
+ #routing_modal .rt-group-head .rt-group-toggle { transition:none !important; }
+}
+
+/* Routing action blocks match the subscription ping controls. */
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions,
+#routing_modal .rt-group-head .rt-group-actions,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions {
+ border:1px solid var(--line) !important;
+ border-radius:10px !important;
+ background:var(--bg) !important;
+ background-image:none !important;
+ box-shadow:none !important;
+ gap:0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn,
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+ color:var(--text-2) !important;
+ border-radius:7px !important;
+ transition:background-color .15s,color .15s,transform .1s !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-icon-btn:hover:not(:disabled),
+#routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:hover:not(:disabled),
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn:hover:not(:disabled) {
+ background:var(--surface-2) !important;
+ color:var(--btn-info-text) !important;
+ background-image:none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-group-del,
+#routing_modal .rt-group-head .rt-group-actions > .rt-group-del,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-group-del {
+ color:#ff3b30 !important;
+ left:0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-group-del:hover:not(:disabled),
+#routing_modal .rt-group-head .rt-group-actions > .rt-group-del:hover:not(:disabled),
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-group-del:hover:not(:disabled),
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-actions > .rt-group-del:active:not(:disabled),
+#routing_modal .rt-group-head .rt-group-actions > .rt-group-del:active:not(:disabled),
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-group-del:active:not(:disabled) {
+ color:#ff3b30 !important;
+ background:color-mix(in srgb,#ff3b30 10%,var(--bg)) !important;
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:hover,
+#routing_modal .rt-group-head .rt-group-toggle:hover {
+ background:var(--subscription-hover-overlay) !important;
+ background-image:none !important;
+ color:var(--text-2) !important;
+ filter:brightness(var(--interactive-hover-brightness)) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-group-head .mt-group-toggle:active,
+#routing_modal .rt-group-head .rt-group-toggle:active {
+ background:var(--subscription-press-overlay) !important;
+ background-image:none !important;
+ color:var(--text-2) !important;
+ transform:scale(var(--interactive-press-scale)) !important;
+ scale:1;
+}
+
+:is(#update_overlay,#wait_modal) .update-spinner.vpn-tunnel {
+ width:144px;height:72px;border:0;border-radius:0;background:transparent;
+ color:var(--operation-accent);overflow:visible;
+}
+:is(#update_overlay,#wait_modal) .vpn-tunnel::after{content:none;display:none;}
+:is(#update_overlay,#wait_modal) .vpn-tunnel svg{width:144px;height:72px;overflow:visible;}
+.vpn-tunnel .vpn-lane{stroke:currentColor;stroke-width:1.5;opacity:.2;stroke-linecap:round;}
+.vpn-tunnel .vpn-orbit{stroke:currentColor;stroke-width:1;transform-origin:72px 36px;animation:vpn-ring 2.4s ease-out infinite;}
+.vpn-tunnel .vpn-shield{stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;fill:color-mix(in srgb,currentColor 8%,transparent);}
+.vpn-tunnel .vpn-check{stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;animation:vpn-check 2.4s ease-in-out infinite;}
+.vpn-tunnel .vpn-packet{fill:currentColor;animation:vpn-packet 1.6s linear infinite;}
+.vpn-tunnel .vpn-packet-b{animation-delay:-.8s;}
+.vpn-tunnel .vpn-packet-c{animation-delay:-.4s;}
+.vpn-tunnel .vpn-packet-d{animation-delay:-1.2s;}
+@keyframes vpn-packet{0%{transform:translateX(0);opacity:0;}20%{opacity:.9;}80%{opacity:.9;}100%{transform:translateX(30px);opacity:0;}}
+@keyframes vpn-ring{0%{transform:scale(.85);opacity:.4;}100%{transform:scale(1.18);opacity:0;}}
+@keyframes vpn-check{0%,100%{opacity:.65;}50%{opacity:1;}}
+@media(prefers-reduced-motion:reduce){.vpn-tunnel :is(.vpn-packet,.vpn-orbit,.vpn-check){animation:none !important;}.vpn-tunnel .vpn-orbit{opacity:.2;}}
+
+.vpn-sync :is(.sync-arrow,.sync-server,.sync-lines){stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.vpn-sync .sync-server{fill:color-mix(in srgb,currentColor 7%,transparent);}
+.vpn-sync .sync-arrow{stroke-dasharray:5 4;animation:vpn-sync-flow 1.4s linear infinite;opacity:.7;}
+.vpn-sync .sync-led{fill:currentColor;animation:vpn-sync-led 1.2s ease-in-out infinite;}
+.vpn-sync .sync-led-b{animation-delay:-.6s;}
+.vpn-sync .vpn-packet{animation-duration:1.2s;}
+.vpn-connect .vpn-packet-c,.vpn-connect .vpn-packet-d{animation-name:vpn-return;}
+.vpn-connect .vpn-check{stroke-dasharray:24;animation:vpn-handshake-check 2.8s ease-in-out infinite;}
+.vpn-connect .vpn-shield{animation:vpn-shield-ready 2.8s ease-in-out infinite;}
+.vpn-connect .vpn-orbit{animation-duration:2.8s;}
+@keyframes vpn-sync-flow{to{stroke-dashoffset:-18;}}
+@keyframes vpn-sync-led{0%,100%{opacity:.25;}50%{opacity:1;}}
+@keyframes vpn-return{0%{transform:translateX(30px);opacity:0;}20%,80%{opacity:.9;}100%{transform:translateX(0);opacity:0;}}
+@keyframes vpn-handshake-check{0%,20%{stroke-dashoffset:24;opacity:.3;}55%,85%{stroke-dashoffset:0;opacity:1;}100%{stroke-dashoffset:0;opacity:.3;}}
+@keyframes vpn-shield-ready{0%,20%,100%{fill:color-mix(in srgb,currentColor 5%,transparent);}55%,85%{fill:color-mix(in srgb,currentColor 16%,transparent);}}
+@media(prefers-reduced-motion:reduce){
+ .vpn-sync :is(.sync-arrow,.sync-led),.vpn-connect :is(.vpn-check,.vpn-shield,.vpn-packet){animation:none !important;}
+ .vpn-connect .vpn-check{stroke-dashoffset:0;}
+}
+
+.optiray-power-toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;white-space:nowrap;}
+#optiray_power_status{font-size:12px;color:var(--text-secondary,#777);max-width:180px;}
+
+.optiray-power-toggle,.optirout-power-toggle{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:400;white-space:nowrap;cursor:pointer;}
+:is(#mt_modal,#router_dns_modal) .mt-add-group{width:40px;min-width:40px;height:40px;padding:0;display:inline-flex;align-items:center;justify-content:center;}
+#mt_groups_container.optirout-disabled{filter:grayscale(1);opacity:.58;transition:filter .2s,opacity .2s;}
+
+.main-power-button{--power-bg:var(--btn-seting);--power-accent:var(--btn-info-text);--power-border:var(--btn-seting-border);--power-radius:var(--r-md);}
+.modal-power-button{--power-bg:var(--btn-primary-bg);--power-accent:var(--btn-primary-text);--power-border:var(--btn-primary-border);--power-radius:var(--r-sm);}
+/* Power controls follow the existing theme; state remains clear without color. */
+.subs-header-actions .main-power-button,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button.power-status-button.modal-power-button,
+:is(#mt_modal,#router_dns_modal) #routing_modal button.power-status-button.modal-power-button{
+ width:auto!important;min-width:0!important;max-width:none!important;flex:0 0 auto!important;
+ height:var(--control-height,40px)!important;min-height:var(--control-height,40px)!important;
+ padding:0 12px!important;display:inline-flex!important;align-items:center;justify-content:center;gap:9px;
+ font-family:var(--text-font-family);font-size:14px!important;font-weight:400!important;
+ border-radius:var(--power-radius);border:1px solid var(--power-border);
+ background:var(--power-bg);color:var(--text-2);cursor:pointer;
+ transition:background .18s,color .18s,transform .12s;
+}
+.subs-header-actions .main-power-button[aria-pressed="true"],
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button.power-status-button.modal-power-button[aria-pressed="true"],
+:is(#mt_modal,#router_dns_modal) #routing_modal button.power-status-button.modal-power-button[aria-pressed="true"]{
+ color:var(--power-accent);background:color-mix(in srgb,var(--power-accent) 8%,var(--power-bg));
+}
+.subs-header-actions .main-power-button:hover,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button.power-status-button.modal-power-button:hover,
+:is(#mt_modal,#router_dns_modal) #routing_modal button.power-status-button.modal-power-button:hover{
+ background:color-mix(in srgb,var(--power-accent) 12%,var(--power-bg));
+}
+.power-status-button:active{transform:scale(.97);}
+.power-status-button:disabled{opacity:.6;cursor:wait;}
+.power-status-button svg{width:18px;height:18px;flex:0 0 18px;}
+.power-status-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 6px;}
+@media(prefers-reduced-motion:reduce){.power-status-button{transition:none!important;}}
+
+.power-status-button{white-space:nowrap!important;box-sizing:border-box!important;overflow:visible;}
+.power-status-button > span:first-of-type{white-space:nowrap!important;flex:0 0 auto!important;}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button.power-status-button.modal-power-button,
+:is(#mt_modal,#router_dns_modal) #routing_modal button.power-status-button.modal-power-button{width:max-content!important;min-width:max-content!important;max-width:none!important;flex:0 0 auto!important;}
+
+/* Match modal action buttons and keep inactive state fully neutral. */
+:is(#mt_modal,#router_dns_modal) #routing_modal button[data-power-target="xray_routing_enabled"]{
+ --power-accent:var(--btn-info-text);--power-border:var(--btn-info-border);--power-bg:var(--btn-info-bg);
+ border-radius:var(--r-md,12px)!important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button.power-status-button.modal-power-button[aria-pressed="false"],
+:is(#mt_modal,#router_dns_modal) #routing_modal button.power-status-button.modal-power-button[aria-pressed="false"]{
+ color:var(--text-2)!important;
+ background:var(--bg)!important;
+ border-color:color-mix(in srgb,var(--text-2) 35%,var(--bg))!important;
+ filter:grayscale(1);
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button.power-status-button.modal-power-button[aria-pressed="false"]:hover,
+:is(#mt_modal,#router_dns_modal) #routing_modal button.power-status-button.modal-power-button[aria-pressed="false"]:hover{
+ background:color-mix(in srgb,var(--text-2) 8%,var(--bg))!important;
+}
+
+/* Router UI header action sizing: 38px controls and 24px secondary icons. */
+.subs-header-actions .main-power-button {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 12px !important;
+    gap: 9px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button) {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: rgba(0, 0, 0, .08) !important;
+    color: var(--ui-action-text) !important;
+    box-sizing: border-box !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button):hover:not(:disabled) {
+    background: rgba(0, 0, 0, .14) !important;
+    color: var(--ui-action-text) !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button):active:not(:disabled) {
+    background: rgba(0, 0, 0, .18) !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button) svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+/* Segmented OptiRay header control group. */
+.subs-header-actions {
+    gap: 4px !important;
+    padding: 4px !important;
+    border-radius: 24px !important;
+    background: var(--surface) !important;
+    box-shadow: 0 1px 6px rgba(20, 30, 45, .10) !important;
+}
+.subs-header-actions .main-power-button {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 12px !important;
+    gap: 9px !important;
+    border: 0 !important;
+    border-radius: 20px 0 0 20px !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+.subs-header-actions .main-power-button[aria-pressed="true"] {
+    color: var(--ui-on-text) !important;
+    background: var(--ui-on-bg) !important;
+}
+.subs-header-actions .main-power-button[aria-pressed="false"] {
+    color: var(--text-2) !important;
+    background: var(--surface-2) !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button) {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--ui-control-bg) !important;
+    color: var(--ui-action-text) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+.subs-header-actions > .btn-settings-icon:nth-child(2) {
+    border-radius: 0 !important;
+}
+.subs-header-actions > .btn-settings-icon:nth-child(3) {
+    border-radius: 0 !important;
+}
+.subs-header-actions > .btn-settings-icon:last-child {
+    border-radius: 0 20px 20px 0 !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button):hover:not(:disabled) {
+    background: var(--ui-action-hover) !important;
+    color: var(--ui-action-text) !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button) svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+
+/* Keep the segments themselves as the toolbar silhouette; no extra floating capsule. */
+.subs-header-actions {
+    padding: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Keep all white separators between toolbar segments equal. */
+@layer optiray-interactions {
+    .subs-header-actions { gap:4px !important; }
+    .subs-header-actions > * { margin:0 !important; }
+    .subs-header-actions > #optiray_power_status:empty { display:none !important; }
+}
+.subs-header-actions > * {
+    margin: 0 !important;
+}
+.subs-header-actions {
+    gap: 4px !important;
+}
+
+/* The outside segments form the rounded ends; dividers stay square. */
+.subs-header-actions > button.main-power-button.btn-settings-icon {
+    border-radius: 8px 0 0 8px !important;
+}
+.subs-header-actions > button.btn-settings-icon[title="Настройки"] {
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* Routing dialog header uses the same flat four-segment silhouette. */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header {
+    column-gap: 4px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .rt-io-group,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch {
+    gap: 4px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch {
+    height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch button {
+    height: 38px !important;
+    padding: 0 12px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--ui-control-bg) !important;
+    color: var(--ui-action-text) !important;
+    box-shadow: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch button:first-child {
+    border-radius: 8px 0 0 8px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch button[aria-pressed="true"] {
+    background: var(--ui-on-bg) !important;
+    color: var(--ui-on-text) !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions > .rt-import-export-btn {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: var(--ui-control-bg) !important;
+    color: var(--ui-action-text) !important;
+    box-shadow: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-import-export-btn svg {
+    width: 24px !important;
+    height: 24px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 8px 8px 0 !important;
+    background: var(--ui-control-bg) !important;
+    color: var(--ui-action-text) !important;
+}
+/* Earlier interaction styles use a CSS layer with important declarations. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .unified-rule-switch {
+        gap: 4px !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .unified-rule-switch > button,
+    :is(#mt_modal,#router_dns_modal) .unified-rule-switch > button:hover:not(:disabled) {
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: var(--ui-control-bg) !important;
+        color: var(--ui-control-text) !important;
+        box-shadow: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .unified-rule-switch > button:first-child {
+        border-radius: 8px 0 0 8px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .unified-rule-switch > button[aria-pressed="true"],
+    :is(#mt_modal,#router_dns_modal) .unified-rule-switch > button[aria-pressed="true"]:hover:not(:disabled) {
+        background: var(--ui-on-bg) !important;
+        color: var(--ui-control-text) !important;
+        box-shadow: none !important;
+    }
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    color: var(--ui-control-text) !important;
+}
+
+/* Routing mode is one gray tray with an inset selected tab. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch {
+        gap: 0 !important;
+        padding: 5px !important;
+        border: 0 !important;
+        border-radius: 8px 0 0 8px !important;
+        background: var(--ui-control-bg) !important;
+        box-shadow: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button,
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:first-child,
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:hover:not(:disabled) {
+        height: 28px !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: transparent !important;
+        color: var(--text-2) !important;
+        font-weight: 400 !important;
+        box-shadow: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"],
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"]:hover:not(:disabled) {
+        border-radius: 6px !important;
+        background: var(--ui-control-surface) !important;
+        color: var(--ui-on-text) !important;
+        font-weight: 600 !important;
+        box-shadow: none !important;
+    }
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-import-export-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Stable hover and pressed states for the inset routing switch. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:hover:not(:disabled),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:active:not(:disabled) {
+        background: var(--ui-control-hover) !important;
+        color: var(--text-2) !important;
+        font-weight: 400 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"],
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"]:hover:not(:disabled),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"]:active:not(:disabled) {
+        background: var(--ui-on-bg) !important;
+        color: var(--ui-on-text) !important;
+        font-weight: 600 !important;
+        border-radius: 6px !important;
+        box-shadow: none !important;
+        transform: none !important;
+    }
+}
+
+.subs-header-actions .main-power-button[aria-pressed="true"],
+.subs-header-actions .main-power-button[aria-pressed="true"]:hover,
+.subs-header-actions .main-power-button[aria-pressed="true"]:active {
+    background: var(--ui-on-bg) !important;
+    color: var(--ui-on-text) !important;
+}
+.subs-header-actions .btn-settings-icon:not(.main-power-button) svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+/* Neutralize the older blue import/export palette in this header only. */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-io-group .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions > .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    border: 0 !important;
+    background: var(--ui-control-bg) !important;
+    background-image: none !important;
+    color: var(--ui-control-text) !important;
+    box-shadow: none !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-io-group .rt-import-export-btn:hover:not(:disabled),
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-io-group .rt-import-export-btn:active:not(:disabled),
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions > .rt-import-export-btn:hover:not(:disabled),
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close:hover,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close:active {
+    background: var(--ui-control-hover) !important;
+    background-image: none !important;
+    color: var(--ui-control-text) !important;
+    filter: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+}
+
+/* Keep the trailing close segment exactly the same size in both routing modes. */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    box-sizing: border-box !important;
+    filter: none !important;
+}
+
+/* Shared OptiRout/Xray switch: forest tray with a white selected tab. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch {
+        background: var(--ui-on-bg) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:hover:not(:disabled),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:active:not(:disabled) {
+        background: var(--ui-on-hover) !important;
+        transform: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"],
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"]:hover:not(:disabled),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"]:active:not(:disabled) {
+        background: var(--ui-control-surface) !important;
+        color: var(--btn-info-text) !important;
+        font-weight: 600 !important;
+        transform: none !important;
+    }
+}
+
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: none !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+}
+
+/* Toolbar typography: regular by default, semibold when selected or on. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button,
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:hover:not(:disabled),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button:active:not(:disabled) {
+        font-size: 14px !important;
+        font-weight: 400 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"],
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"]:hover:not(:disabled),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch > button[aria-pressed="true"]:active:not(:disabled) {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+    }
+}
+.subs-header-actions .main-power-button {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+}
+.subs-header-actions .main-power-button[aria-pressed="true"] {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+}
+.subs-header-actions .main-power-button > span:first-of-type {
+    font-size: 14px !important;
+    font-weight: 400 !important;
+    line-height: 1 !important;
+}
+.subs-header-actions .main-power-button[aria-pressed="true"] > span:first-of-type {
+    font-weight: 600 !important;
+}
+
+/* Match the routing switch tray to its neighboring action buttons. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .unified-rule-switch {
+        background: var(--ui-control-bg) !important;
+    }
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close svg {
+    display: block !important;
+    flex: 0 0 18px !important;
+    width: 18px !important;
+    min-width: 18px !important;
+    max-width: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    max-height: 18px !important;
+}
+
+/* One header-button treatment for both OptiRout and Xray modes. */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-io-group .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions > .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    flex: 0 0 38px !important;
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    height: 38px !important;
+    min-height: 38px !important;
+    max-height: 38px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: var(--ui-control-bg) !important;
+    background-image: none !important;
+    color: var(--ui-control-text) !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .rt-io-group .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions > .rt-import-export-btn {
+    border-radius: 0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close {
+    border-radius: 0 8px 8px 0 !important;
+}
+
+/* Interface and actions share one white control group. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls {
+        display:flex !important;
+        align-items:center !important;
+        gap:4px !important;
+        height:38px !important;
+        min-width:0 !important;
+        box-sizing:border-box !important;
+        background:var(--ui-control-surface) !important;
+        border:1px solid var(--line) !important;
+        border-radius:8px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls > .mt-iface-picker {
+        flex:1 1 142px !important;
+        width:auto !important;
+        min-width:0 !important;
+        max-width:none !important;
+        height:36px !important;
+        margin:0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-iface-display {
+        height:36px !important;
+        min-height:36px !important;
+        border:0 !important;
+        border-radius:7px 0 0 7px !important;
+        background:var(--ui-control-surface) !important;
+        background-image:none !important;
+        box-shadow:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls > .mt-group-actions {
+        flex:0 0 144px !important;
+        width:144px !important;
+        height:36px !important;
+        padding:0 !important;
+        margin:0 !important;
+        gap:0 !important;
+        border:0 !important;
+        border-left:1px solid var(--line) !important;
+        border-radius:0 7px 7px 0 !important;
+        background:var(--ui-control-surface) !important;
+        box-shadow:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-group-actions > .rt-icon-btn {
+        flex:1 1 0 !important;
+        width:auto !important;
+        min-width:0 !important;
+        max-width:none !important;
+        height:36px !important;
+        min-height:36px !important;
+        max-height:36px !important;
+        margin:0 !important;
+        border-radius:0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-group-actions > .rt-icon-btn:not(.rt-group-del) {
+        color:var(--ui-control-text) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-group-actions > .rt-icon-btn:last-child {
+        border-radius:0 7px 7px 0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-iface-display:hover:not(:disabled) {
+        background:var(--surface-2) !important;
+        filter:brightness(var(--interactive-hover-brightness)) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-iface-display:active:not(:disabled) {
+        transform:scale(var(--interactive-press-scale)) !important;
+        background:var(--surface-2) !important;
+    }
+    @media(min-width:761px) {
+        :is(#mt_modal,#router_dns_modal) .mt-group-head {
+            grid-template-columns:24px 48px 0px minmax(80px,1fr) 68px 288px 36px !important;
+        }
+        :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-controls {
+            grid-column:6 !important;
+            grid-row:1 !important;
+        }
+        :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-toggle {
+            grid-column:7 !important;
+            grid-row:1 !important;
+        }
+    }
+    @media(max-width:760px) {
+        :is(#mt_modal,#router_dns_modal) .mt-group-head > .mt-group-controls {
+            grid-column:1 / -1 !important;
+            grid-row:2 !important;
+            width:100% !important;
+        }
+    }
+}
+
+/* Shared OptiRout and Xray toolbars: dimensions, surfaces and interactions. */
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar {
+    --control-height: 38px;
+    column-gap: 4px !important;
+    row-gap: 8px !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar :is(.mt-groups-toolbar,.mt-search-toolbar) {
+    gap: 4px !important;
+    align-items: center !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar {
+    display: flex !important;
+}
+
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button,
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar :is(input[type="search"],select,span:where(#mt_filter_count,#xr_filter_count)) {
+        height: 38px !important;
+        min-height: 38px !important;
+        max-height: 38px !important;
+        box-sizing: border-box !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        background: var(--ui-control-bg) !important;
+        color: var(--ui-control-text) !important;
+        box-shadow: none !important;
+        font-family: var(--text-font-family) !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background-image: none !important;
+        filter: none !important;
+        transform: none !important;
+        transform-origin: center !important;
+        transition: filter .15s ease, transform .1s ease !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button > span:first-of-type {
+        font-size: 14px !important;
+        font-weight: inherit !important;
+        line-height: 1 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar :is(.mt-add-group,.mt-global-iface-btn,.mt-paste-group-btn,.mt-reload-btn) {
+        flex: 0 0 38px !important;
+        width: 38px !important;
+        min-width: 38px !important;
+        max-width: 38px !important;
+        padding: 0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button svg {
+        display: block !important;
+        flex: 0 0 18px !important;
+        width: 18px !important;
+        height: 18px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .modal-power-button {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding: 0 12px !important;
+        gap: 9px !important;
+        border-radius: 8px 0 0 8px !important;
+        color: var(--text-2) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .modal-power-button[aria-pressed="true"] {
+        background: var(--ui-on-bg) !important;
+        color: var(--ui-on-text) !important;
+        font-weight: 600 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button.mt-reload-btn {
+        border-radius: 0 8px 8px 0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar input[type="search"] {
+        flex: 1 1 auto !important;
+        min-width: 40px !important;
+        width: 100% !important;
+        padding: 0 12px !important;
+        background-image:linear-gradient(var(--ui-field-line),var(--ui-field-line)),linear-gradient(var(--ui-field-line),var(--ui-field-line)),linear-gradient(var(--ui-field-line),var(--ui-field-line)) !important;
+        background-size:calc(100% - 24px) 1px,1px 4px,1px 4px !important;
+        background-position:12px 30px,12px 27px,calc(100% - 12px) 27px !important;
+        background-repeat: no-repeat !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar input[type="search"]::placeholder {
+        color: var(--text-2) !important;
+        opacity: 1 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar input[type="search"]:focus {
+        outline: none !important;
+        background-image:linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)) !important;
+        background-size:calc(100% - 24px) 2px,2px 5px,2px 5px !important;
+        background-position:center bottom 6px,left 12px bottom 6px,right 12px bottom 6px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar :is(select,.optiray-select-trigger) {
+        flex: 0 0 auto !important;
+        width: auto !important;
+        min-width: 76px !important;
+        max-width: none !important;
+        padding: 0 10px !important;
+        gap: 8px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar select[hidden] {
+        display: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar span:is(#mt_filter_count,#xr_filter_count) {
+        flex: 0 0 auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0 8px !important;
+        white-space: nowrap !important;
+        color: var(--text-2) !important;
+        cursor: default !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button:hover:not(:disabled):not([aria-disabled="true"]),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar select:hover:not(:disabled) {
+        filter: brightness(var(--interactive-hover-brightness)) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button:active:not(:disabled):not([aria-disabled="true"]),
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar select:active:not(:disabled) {
+        filter: brightness(var(--interactive-hover-brightness)) !important;
+        transform: scale(var(--interactive-press-scale)) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button:focus-visible,
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar select:focus-visible {
+        outline: 2px solid var(--ui-on-text) !important;
+        outline-offset: -2px !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+        :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button {
+            transition: none !important;
+        }
+    }
+}
+
+/* Group-filter menus join their trigger instead of floating below the toolbar. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button.optiray-select-trigger.is-menu-attached {
+        filter: none !important;
+        transform: none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar button.optiray-select-trigger.is-menu-attached svg {
+        transform: rotate(180deg);
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .optiray-select-trigger {
+        justify-content: space-between !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-sticky-bar .optiray-select-trigger span:is(#mt_filter_count,#xr_filter_count) {
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+        font-size: 12px !important;
+        font-weight: 400 !important;
+        cursor: inherit !important;
+    }
+    /* The attached menu width is measured from the trigger and option labels. */
+    #optiray_select_dd.is-attached { max-width:calc(100vw - 24px) !important; }
+    :is(#optiray_select_dd,#mt_global_iface_dd,#mt_group_iface_dd).is-attached {
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        margin: 0 !important;
+        padding: 4px !important;
+        border: 1px solid var(--ui-control-outline) !important;
+        border-radius: 0 0 8px 8px !important;
+        background: var(--ui-control-bg) !important;
+        box-shadow: 0 6px 12px rgba(0,0,0,.14) !important;
+    }
+    :is(#optiray_select_dd,#mt_global_iface_dd,#mt_group_iface_dd).is-attached[data-side="above"] {
+        border-radius: 8px 8px 0 0 !important;
+    }
+    :is(#optiray_select_dd,#mt_global_iface_dd,#mt_group_iface_dd).is-attached :is(.mt-group-iface-dd-item,.mt-global-iface-dd-item) {
+        --attached-item-bg: var(--ui-control-bg);
+        min-height: 38px !important;
+        padding: 0 30px 0 10px !important;
+        border-radius: 4px !important;
+        color: var(--ui-control-text) !important;
+        font-size: 14px !important;
+        font-weight: 400 !important;
+        background: var(--attached-item-bg) !important;
+        transition: filter .15s ease, transform .1s ease !important;
+    }
+    :is(#optiray_select_dd,#mt_global_iface_dd,#mt_group_iface_dd).is-attached :is(.mt-group-iface-dd-item,.mt-global-iface-dd-item).is-current {
+        --attached-item-bg: color-mix(in srgb,var(--btn-info-text) 12%,var(--ui-control-surface));
+        color: var(--btn-info-text) !important;
+        font-weight: 600 !important;
+    }
+    :is(#optiray_select_dd,#mt_global_iface_dd,#mt_group_iface_dd).is-attached .mt-global-iface-dd-name {
+        font-size: 14px !important;
+        font-weight: inherit !important;
+        color: inherit !important;
+        text-overflow: clip !important;
+    }
+    :is(#optiray_select_dd,#mt_global_iface_dd,#mt_group_iface_dd).is-attached :is(.mt-group-iface-dd-item,.mt-global-iface-dd-item):is(:hover,:focus-visible,:active):not(:disabled) {
+        background: var(--attached-item-bg) !important;
+        background-image: none !important;
+        filter: brightness(var(--interactive-hover-brightness)) !important;
+        box-shadow: none !important;
+    }
+    :is(#optiray_select_dd,#mt_global_iface_dd,#mt_group_iface_dd).is-attached :is(.mt-group-iface-dd-item,.mt-global-iface-dd-item):active:not(:disabled) {
+        transform: scale(var(--interactive-press-scale)) !important;
+    }
+}
+
+/* Interface options include a secondary caption. */
+@layer optiray-interactions {
+    #mt_global_iface_dd.is-attached {
+        min-width: min(220px,calc(100vw - 24px)) !important;
+    }
+    #mt_global_iface_dd.is-attached .mt-global-iface-dd-item {
+        padding: 8px 30px 8px 10px !important;
+    }
+    #mt_global_iface_dd.is-attached .mt-global-iface-dd-desc {
+        font-size: 12px !important;
+        font-weight: 400 !important;
+        color: var(--text-2) !important;
+    }
+}
+/* Xray uses the same two control groups as OptiRout. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) #routing_modal:not([hidden]) {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal > .modal-content {
+        display: flex !important;
+        flex-direction: column !important;
+        flex: 1 1 0 !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: hidden !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+    }
+    :is(#mt_modal,#router_dns_modal) .mobile-modal-scroll {
+        display: flex !important;
+        flex-direction: column !important;
+        overflow: hidden !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mobile-modal-scroll .mt-sticky-top {
+        flex: 0 0 auto !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mobile-modal-scroll > .mt-root {
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar.mt-sticky-bar {
+        display: flex !important;
+        flex-direction: row !important;
+        flex: 0 0 auto !important;
+        height: auto !important;
+        min-height: 0 !important;
+        max-height: none !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        flex-wrap: wrap !important;
+        gap: 4px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .mt-search-toolbar {
+        flex: 1 1 240px !important;
+        width: auto !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .xr-enable {
+        flex: 0 0 auto !important;
+        padding: 0 !important;
+    }
+}
+
+/* Subscription editor rows match routing group cards. */
+@layer optiray-interactions {
+    #subs_container .sub-row {
+        position:relative !important;
+        border:1px solid var(--line) !important;
+        border-radius:4px !important;
+        background:var(--surface-2) !important;
+        padding-left:24px !important;
+    }
+    #subs_container .sub-row::before {
+        content:"";
+        position:absolute;
+        left:4px;
+        top:4px;
+        bottom:4px;
+        width:12px;
+        border-radius:6px;
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 50%,transparent);
+        pointer-events:none;
+    }
+    #subs_container .sub-row .color-btn {
+        left:4px !important;
+        top:4px !important;
+        bottom:4px !important;
+        width:12px !important;
+        min-width:12px !important;
+        height:calc(100% - 8px) !important;
+        border-radius:6px !important;
+    }
+    #subs_container .sub-url-input {
+        height:38px !important;
+        min-height:38px !important;
+        max-height:38px !important;
+        padding:0 8px !important;
+        box-sizing:border-box !important;
+        border:0 !important;
+        border-radius:0 !important;
+        outline:none !important;
+        box-shadow:none !important;
+        background:transparent !important;
+        color:var(--text) !important;
+    }
+    #subs_container .sub-url-input:focus {
+        background:var(--ui-control-bg) !important;
+        background-image:linear-gradient(var(--btn-info-text),var(--btn-info-text)) !important;
+        background-position:8px 30px !important;
+        background-size:calc(100% - 16px) 2px !important;
+        background-repeat:no-repeat !important;
+    }
+    #subs_container .sub-row-controls {
+        height:38px !important;
+        box-sizing:border-box !important;
+        gap:4px !important;
+        border:0 !important;
+        border-radius:8px !important;
+        background:var(--ui-control-surface) !important;
+        padding:0 !important;
+    }
+    #subs_container .sub-row-controls :is(.dice-btn,.hwid-label,.del-btn) {
+        height:36px !important;
+        min-height:36px !important;
+        max-height:36px !important;
+        border:0 !important;
+        border-radius:0 !important;
+        background:transparent !important;
+        background-image:none !important;
+        box-shadow:none !important;
+    }
+    #subs_container .sub-row-controls .dice-btn {
+        width:36px !important;
+        min-width:36px !important;
+        max-width:36px !important;
+        flex:0 0 36px !important;
+        padding:8px !important;
+        border-radius:7px 0 0 7px !important;
+        color:var(--ui-control-text) !important;
+    }
+    #subs_container .sub-row-controls .hwid-label {
+        border-left:1px solid var(--line) !important;
+        padding:0 10px !important;
+        color:var(--text-2) !important;
+    }
+    #subs_container .sub-row-controls .del-btn {
+        width:36px !important;
+        min-width:36px !important;
+        max-width:36px !important;
+        flex:0 0 36px !important;
+        border-left:1px solid var(--line) !important;
+        border-radius:0 7px 7px 0 !important;
+        color:var(--btn-danger-text) !important;
+    }
+    #subs_container .sub-row-controls .del-btn:hover:not(:disabled) {
+        background:color-mix(in srgb,var(--btn-danger-text) 10%,var(--ui-control-surface)) !important;
+    }
+    #subs_container .sub-row-controls :is(.dice-btn,.hwid-label):hover {
+        background:var(--surface-2) !important;
+    }
+    #subs_container .sub-row-controls .dice-btn svg {
+        width:18px !important;
+        height:18px !important;
+        color:inherit !important;
+    }
+}
+
+/* Subscription labels share one continuous toolbar surface. */
+@layer optiray-interactions {
+    .subs-header-group {
+        display:flex !important;
+        align-items:center !important;
+        gap:4px !important;
+        min-width:0 !important;
+        flex:1 1 auto !important;
+        background:transparent !important;
+        border-radius:8px !important;
+    }
+    .subs-header-group[hidden] { display:none !important; }
+    .subs-header-group > .btn-toggle-subs {
+        height:38px !important;
+        min-height:38px !important;
+        box-sizing:border-box !important;
+        flex:0 0 auto !important;
+        margin:0 !important;
+        padding:0 12px !important;
+        border:0 !important;
+        border-radius:8px 0 0 8px !important;
+        background:var(--ui-control-bg) !important;
+        color:var(--ui-control-text) !important;
+        box-shadow:none !important;
+        font-size:14px !important;
+        font-weight:400 !important;
+    }
+    .subs-header-group #subs_count_badge {
+        background:transparent !important;
+        padding:0 !important;
+        border-radius:0 !important;
+        font-size:12px !important;
+        font-weight:400 !important;
+        color:var(--text-2) !important;
+    }
+    .subs-header-group #subs_names_container {
+        flex:0 1 auto !important;
+        width:var(--subs-content-width,max-content) !important;
+        gap:0 !important;
+        padding:0 !important;
+        margin:0 !important;
+        align-items:center !important;
+        background:var(--ui-control-bg) !important;
+        border-radius:0 8px 8px 0 !important;
+    }
+    .subs-header-group .subs-name-chip {
+        height:38px !important;
+        min-height:38px !important;
+        box-sizing:border-box !important;
+        padding:0 12px 10px !important;
+        border:0 !important;
+        border-radius:0 !important;
+        background:var(--ui-control-bg) !important;
+        color:var(--ui-control-text) !important;
+        box-shadow:none !important;
+        white-space:nowrap !important;
+        font-size:14px !important;
+        font-weight:400 !important;
+    }
+    .subs-header-group .subs-name-chip:last-child {
+        border-radius:0 8px 8px 0 !important;
+    }
+    .subs-name-chip {
+        position:relative !important;
+        padding-bottom:14px !important;
+    }
+    .subs-name-chip .subs-name-dot {
+        position:absolute !important;
+        left:4px !important;
+        right:4px !important;
+        top:auto !important;
+        bottom:4px !important;
+        width:auto !important;
+        height:8px !important;
+        border-radius:4px !important;
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 50%,transparent) !important;
+    }
+    .subs-header-group:has(#subs_names_container[style*="none"]) > .btn-toggle-subs,
+    .subs-header-group:has(#subs_names_container:empty) > .btn-toggle-subs {
+        border-radius:8px !important;
+    }
+}
+
+/* Subscription labels stay on one row and scroll when space runs out. */
+@layer optiray-interactions {
+    #subs_names_container.subs-ticker:not([style*="none"]) {
+        overflow:hidden !important;
+        scrollbar-width:none !important;
+    }
+    #subs_names_container.subs-ticker::-webkit-scrollbar { display:none !important; }
+    #subs_names_container .subs-ticker-track {
+        display:flex;
+        flex:0 0 auto;
+        width:max-content;
+        align-items:center;
+        gap:0;
+    }
+    #subs_names_container .subs-ticker-copy[hidden] { display:none !important; }
+    @media(prefers-reduced-motion:reduce) {
+        #subs_names_container.subs-ticker:not([style*="none"]) { overflow-x:auto !important; }
+    }
+    #subs_names_container:not([style*="none"]) {
+        display:flex !important;
+        flex-wrap:nowrap !important;
+        gap:4px !important;
+        min-width:0 !important;
+        max-width:100% !important;
+        overflow-x:auto !important;
+        overflow-y:hidden !important;
+        scrollbar-width:thin;
+    }
+    #subs_names_container .subs-name-chip {
+        flex:0 0 auto !important;
+        width:auto !important;
+        min-width:0 !important;
+        height:38px !important;
+        min-height:38px !important;
+        padding:0 12px 10px !important;
+        font-size:14px !important;
+        white-space:nowrap !important;
+    }
+    @media(min-width:761px) {
+        .subs-header-row { column-gap:30px !important; }
+        .subs-header-row .subs-header-actions { margin-left:0 !important; }
+    }
+}
+
+/* Paste and bulk-rule dialogs follow the shared routing appearance. */
+@layer optiray-interactions {
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .modal-close {
+        display:inline-flex !important;
+        align-items:center !important;
+        justify-content:center !important;
+        width:38px !important;
+        min-width:38px !important;
+        height:38px !important;
+        min-height:38px !important;
+        padding:0 !important;
+        border:1px solid var(--ui-control-outline) !important;
+        border-radius:50% !important;
+        background:var(--ui-control-bg) !important;
+        color:var(--ui-control-text) !important;
+        box-shadow:none !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .modal-close svg {
+        width:18px !important;
+        height:18px !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle {
+        display:inline-flex !important;
+        align-self:flex-start !important;
+        width:max-content !important;
+        height:38px !important;
+        box-sizing:border-box !important;
+        gap:0 !important;
+        padding:4px !important;
+        border:0 !important;
+        border-radius:8px !important;
+        background:var(--ui-control-bg) !important;
+        box-shadow:none !important;
+        outline:1px solid var(--ui-control-outline) !important;
+        outline-offset:-1px !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle > button {
+        height:30px !important;
+        min-height:30px !important;
+        padding:0 12px !important;
+        border:0 !important;
+        border-radius:6px !important;
+        background:transparent !important;
+        color:var(--text-2) !important;
+        box-shadow:none !important;
+        font-size:14px !important;
+        font-weight:400 !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle > button[aria-pressed="true"],
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle > button[aria-pressed="true"]:is(:hover,:active):not(:disabled) {
+        background:var(--ui-control-surface) !important;
+        background-image:none !important;
+        border:0 !important;
+        box-shadow:none !important;
+        filter:none !important;
+        transform:none !important;
+        color:var(--btn-info-text) !important;
+        font-weight:600 !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .paste-mode-toggle > button:focus:not(:focus-visible) {
+        outline:none !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) :is(textarea.setting-input,#paste_group_name) {
+        padding:12px !important;
+        box-sizing:border-box !important;
+        border:1px solid var(--ui-control-outline) !important;
+        border-radius:10px !important;
+        background:var(--ui-control-surface) !important;
+        color:var(--text) !important;
+        box-shadow:none !important;
+        outline:none !important;
+        font-family:var(--text-font-family) !important;
+        font-size:14px !important;
+        font-weight:400 !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) :is(textarea.setting-input,#paste_group_name)::placeholder {
+        color:var(--text-2) !important;
+        font-style:normal !important;
+        opacity:1 !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) :is(textarea.setting-input,#paste_group_name):focus {
+        background-image:linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)) !important;
+        background-size:calc(100% - 24px) 2px,2px 5px,2px 5px !important;
+        background-position:center bottom 6px,left 12px bottom 6px,right 12px bottom 6px !important;
+        background-repeat:no-repeat !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .setting-field > div:first-child,
+    :is(#paste_group_hint,#bulk_rules_hint,#mt_bulk_rules_hint) {
+        color:var(--text-2) !important;
+        font-size:13px !important;
+        font-weight:400 !important;
+    }
+    :is(#paste_group_modal,#bulk_rules_modal,#mt_bulk_rules_modal) .modal-footer-btns > .core-btn-install {
+        background:var(--ui-primary-button-bg) !important;
+        border:1px solid var(--ui-primary-button-bg) !important;
+        color:#fff !important;
+        background-image:none !important;
+        box-shadow:none !important;
+    }
+}
+
+/* Routing status is secondary text with a simple underline. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) #mt_status_bar {
+        --text-size:13px !important;
+        --text-weight:400 !important;
+        font-size:13px !important;
+        font-weight:400 !important;
+        color:var(--text-2) !important;
+        background:transparent !important;
+        border:0 !important;
+        border-bottom:1px solid var(--line) !important;
+        border-radius:0 !important;
+        box-shadow:none !important;
+        padding:4px 0 !important;
+    }
+}
+
+/* All modal footer actions share fixed geometry. */
+@layer optiray-interactions {
+    body :is(.modal-footer-btns,.mt-modal-footer) > :is(button,.btn),
+    body .modal-footer-btn {
+        display:inline-flex !important;
+        align-items:center !important;
+        justify-content:center !important;
+        box-sizing:border-box !important;
+        height:38px !important;
+        min-height:38px !important;
+        max-height:38px !important;
+        width:110px !important;
+        min-width:110px !important;
+        max-width:110px !important;
+        flex:0 0 110px !important;
+        padding:0 16px !important;
+        border-radius:10px !important;
+        white-space:nowrap !important;
+    }
+}
+
+/* Rule type and delete actions form a single trailing control group. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-rule-controls {
+        display:inline-flex !important;
+        align-items:center !important;
+        flex:0 0 162px !important;
+        width:162px !important;
+        height:38px !important;
+        box-sizing:border-box !important;
+        gap:0 !important;
+        padding:0 !important;
+        border:1px solid var(--line) !important;
+        border-radius:8px !important;
+        background:var(--ui-control-surface) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-controls .mt-rule-type + .optiray-select-trigger {
+        flex:1 1 0 !important;
+        width:auto !important;
+        min-width:0 !important;
+        max-width:none !important;
+        height:36px !important;
+        min-height:36px !important;
+        border-radius:7px 0 0 7px !important;
+        color:var(--text) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-controls > .rt-rule-del {
+        display:inline-flex !important;
+        align-items:center !important;
+        justify-content:center !important;
+        flex:0 0 36px !important;
+        width:36px !important;
+        min-width:36px !important;
+        max-width:36px !important;
+        height:36px !important;
+        min-height:36px !important;
+        max-height:36px !important;
+        box-sizing:border-box !important;
+        padding:8px !important;
+        margin:0 !important;
+        border:0 !important;
+        border-left:1px solid var(--line) !important;
+        border-radius:0 7px 7px 0 !important;
+        background:transparent !important;
+        box-shadow:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-controls > .rt-rule-del:is(:hover,:focus-visible):not(:disabled) {
+        background:color-mix(in srgb,var(--btn-danger-text) 10%,var(--ui-control-surface)) !important;
+        background-image:none !important;
+        color:var(--btn-danger-text) !important;
+        filter:brightness(var(--interactive-hover-brightness)) !important;
+        box-shadow:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-controls > .rt-rule-del:active:not(:disabled) {
+        background:color-mix(in srgb,var(--btn-danger-text) 16%,var(--ui-control-surface)) !important;
+        background-image:none !important;
+        color:var(--btn-danger-text) !important;
+        filter:brightness(var(--interactive-hover-brightness)) !important;
+        transform:scale(var(--interactive-press-scale)) !important;
+        box-shadow:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-controls:has(.is-menu-attached[data-menu-side="below"]) {
+        border-radius:8px 8px 0 0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-controls:has(.is-menu-attached[data-menu-side="above"]) {
+        border-radius:0 0 8px 8px !important;
+    }
+    @media(max-width:760px) {
+        :is(#mt_modal,#router_dns_modal) .mt-rule::after { display:none !important; }
+        :is(#mt_modal,#router_dns_modal) .mt-rule > .mt-rule-drag { order:1 !important; }
+        :is(#mt_modal,#router_dns_modal) .mt-rule > .rt-check { order:2 !important; }
+        :is(#mt_modal,#router_dns_modal) .mt-rule > .mt-rule-input {
+            order:3 !important;
+            flex:1 1 100px !important;
+            width:auto !important;
+        }
+        :is(#mt_modal,#router_dns_modal) .mt-rule > .mt-rule-controls {
+            order:4 !important;
+            margin-left:auto !important;
+        }
+    }
+}
+
+/* Xray uses the same cards, action surfaces and editing states. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound {
+        border:1px solid var(--line) !important;
+        border-radius:4px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound > .setting-label {
+        position:relative !important;
+        padding:7px 14px 7px 24px !important;
+        min-height:52px !important;
+        background:var(--surface-2) !important;
+        border-radius:4px 4px 0 0 !important;
+        border-bottom:1px solid var(--line) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound.xr-collapsed > .setting-label {
+        border-radius:4px !important;
+        border-bottom:0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound > .setting-label::before {
+        content:"" !important;
+        position:absolute !important;
+        left:4px !important;
+        top:4px !important;
+        bottom:4px !important;
+        width:12px !important;
+        height:auto !important;
+        border-radius:6px !important;
+        background:color-mix(in srgb,var(--xr-outbound-accent) 50%,transparent) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-cat-count {
+        background:transparent !important;
+        border-radius:0 !important;
+        color:var(--text-2) !important;
+        font-size:12px !important;
+        font-weight:400 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions {
+        background:var(--ui-control-surface) !important;
+        border:1px solid var(--line) !important;
+        border-radius:8px !important;
+        height:38px !important;
+        padding:0 !important;
+        gap:0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions > .rt-icon-btn {
+        height:36px !important;
+        min-height:36px !important;
+        max-height:36px !important;
+        flex:1 1 0 !important;
+        width:auto !important;
+        min-width:0 !important;
+        max-width:none !important;
+        border-radius:0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions > .rt-icon-btn:first-child {
+        border-radius:7px 0 0 7px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions > .rt-icon-btn:last-child {
+        border-radius:0 7px 7px 0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions > .rt-icon-btn:not(.rt-group-del) {
+        color:var(--ui-control-text) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-rule-controls {
+        flex:0 0 38px !important;
+        width:38px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .xr-rule-controls > .rt-rule-del {
+        border:0 !important;
+        border-radius:7px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group-row {
+        display:inline-flex !important;
+        align-self:flex-start !important;
+        width:max-content !important;
+        max-width:100% !important;
+        height:38px !important;
+        box-sizing:border-box !important;
+        gap:0 !important;
+        padding:0 !important;
+        border:1px solid var(--line) !important;
+        border-radius:8px !important;
+        background:var(--ui-control-surface) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group-row > :is(.rt-add-group,.rt-add-group-paste) {
+        height:36px !important;
+        min-height:36px !important;
+        max-height:36px !important;
+        border:0 !important;
+        background:var(--ui-control-surface) !important;
+        background-image:none !important;
+        color:var(--ui-control-text) !important;
+        border-radius:7px 0 0 7px !important;
+        box-shadow:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group-row > .rt-add-group-paste {
+        border-left:1px solid var(--line) !important;
+        border-radius:0 7px 7px 0 !important;
+        width:36px !important;
+        flex:0 0 36px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal textarea.setting-input {
+        border:1px solid color-mix(in srgb,var(--xr-outbound-accent,var(--btn-info-text)) 25%,var(--ui-control-surface)) !important;
+        border-radius:10px !important;
+        background:var(--ui-control-surface) !important;
+        box-shadow:none !important;
+        outline:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) #routing_modal textarea.setting-input:focus {
+        background:var(--ui-control-surface) !important;
+        background-image:linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)) !important;
+        background-size:calc(100% - 24px) 2px,2px 5px,2px 5px !important;
+        background-position:center bottom 6px,left 12px bottom 6px,right 12px bottom 6px !important;
+        background-repeat:no-repeat !important;
+        box-shadow:none !important;
+    }
+    @media(max-width:760px) {
+        :is(#mt_modal,#router_dns_modal) #routing_modal .rt-rule::after { display:none !important; }
+        :is(#mt_modal,#router_dns_modal) #routing_modal .rt-rule > .rt-rule-drag { order:1 !important; }
+        :is(#mt_modal,#router_dns_modal) #routing_modal .rt-rule > .rt-check { order:2 !important; }
+        :is(#mt_modal,#router_dns_modal) #routing_modal .rt-rule > .rt-rule-input {
+            order:3 !important;
+            flex:1 1 100px !important;
+            width:auto !important;
+        }
+        :is(#mt_modal,#router_dns_modal) #routing_modal .rt-rule > .xr-rule-controls {
+            order:4 !important;
+            margin-left:auto !important;
+        }
+    }
+}
+
+/* Rule type pickers and their menus form one rounded control. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger {
+        border:0 !important;
+        background:var(--ui-control-surface) !important;
+        background-image:none !important;
+        border-radius:10px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger.is-menu-attached {
+        transform:none !important;
+        filter:none !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger.is-menu-attached[data-menu-side="below"] {
+        border-radius:10px 10px 0 0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger.is-menu-attached[data-menu-side="above"] {
+        border-radius:0 0 10px 10px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger.is-menu-attached svg {
+        transform:rotate(180deg) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-type + .optiray-select-trigger:focus:not(:focus-visible) {
+        outline:none !important;
+        box-shadow:none !important;
+    }
+    #optiray_select_dd.is-attached.is-rule-type {
+        background:var(--ui-control-surface) !important;
+        border:1px solid var(--ui-control-outline) !important;
+        border-radius:0 0 10px 10px !important;
+    }
+    #optiray_select_dd.is-attached.is-rule-type[data-side="above"] {
+        border-radius:10px 10px 0 0 !important;
+    }
+    #optiray_select_dd.is-attached.is-rule-type .mt-group-iface-dd-item {
+        --attached-item-bg:var(--ui-control-surface);
+    }
+    #optiray_select_dd.is-attached.is-rule-type .mt-group-iface-dd-item.is-current {
+        --attached-item-bg:color-mix(in srgb,var(--btn-info-text) 12%,var(--ui-control-surface));
+    }
+}
+
+/* Alternating rule backgrounds span the full group body. */
+@layer optiray-interactions {
+    :is(#mt_modal,#router_dns_modal) :is(.mt-group-body,.rt-group-body) {
+        padding:12px 0 16px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) :is(.mt-rules,.rt-rules) {
+        gap:0 !important;
+    }
+    :is(#mt_modal,#router_dns_modal) :is(.mt-rules,.rt-rules) > :is(.mt-rule,.rt-rule) {
+        margin:0 !important;
+        padding:4px 16px 4px 36px !important;
+        min-height:46px !important;
+        border-radius:0 !important;
+        box-shadow:none !important;
+        background:transparent !important;
+    }
+    :is(#mt_modal,#router_dns_modal) :is(.mt-rules,.rt-rules) > :is(.mt-rule,.rt-rule):nth-child(odd) {
+        background:var(--rule-stripe-bg) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) :is(.mt-group-body,.rt-group-body) > :is(.mt-add-rule,.rt-add-rule) {
+        margin:12px 16px 0 !important;
+        height:38px !important;
+        min-height:38px !important;
+        max-height:38px !important;
+        box-sizing:border-box !important;
+        padding:0 14px !important;
+        background:var(--ui-primary-button-bg) !important;
+        background-image:none !important;
+        color:#fff !important;
+        border:1px solid var(--ui-primary-button-bg) !important;
+        border-radius:10px !important;
+        box-shadow:none !important;
+        transition:filter .15s ease,transform .1s ease !important;
+    }
+    :is(#mt_modal,#router_dns_modal) :is(.mt-group-body,.rt-group-body) > :is(.mt-add-rule,.rt-add-rule):hover:not(:disabled) {
+        filter:brightness(var(--interactive-hover-brightness)) !important;
+    }
+    :is(#mt_modal,#router_dns_modal) :is(.mt-group-body,.rt-group-body) > :is(.mt-add-rule,.rt-add-rule):active:not(:disabled) {
+        transform:scale(var(--interactive-press-scale)) !important;
+    }
+    @media(max-width:760px) {
+        :is(#mt_modal,#router_dns_modal) :is(.mt-rules,.rt-rules) > :is(.mt-rule,.rt-rule) {
+            padding-left:20px !important;
+            padding-right:8px !important;
+        }
+    }
+}
+
+/* Server browsing uses the same flat segments as routing controls. */
+@layer optiray-interactions {
+    .server-browser-toolbar {
+        display:flex !important; align-items:center !important;
+        flex-wrap:wrap !important; gap:4px !important;
+        padding:0 !important; border:0 !important; background:transparent !important;
+        box-shadow:none !important;
+    }
+    .server-browser-toolbar #server_search {
+        flex:1 1 240px !important; min-width:0 !important;
+        height:38px !important; min-height:38px !important; box-sizing:border-box !important;
+        background:var(--ui-control-bg) !important; color:var(--ui-control-text) !important;
+        border:0 !important; border-radius:8px 0 0 8px !important;
+        padding:0 12px !important; box-shadow:none !important;
+        background-image:linear-gradient(var(--ui-field-line),var(--ui-field-line)),linear-gradient(var(--ui-field-line),var(--ui-field-line)),linear-gradient(var(--ui-field-line),var(--ui-field-line)) !important;
+        background-size:calc(100% - 24px) 1px,1px 4px,1px 4px !important;
+        background-position:center calc(100% - 6px),left 12px bottom 6px,right 12px bottom 6px !important; background-repeat:no-repeat !important;
+        font-size:14px !important; font-weight:400 !important;
+    }
+    .server-browser-toolbar #server_search:focus {
+        background-image:linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)) !important;
+        background-size:calc(100% - 24px) 2px,2px 5px,2px 5px !important;
+        background-position:center bottom 6px,left 12px bottom 6px,right 12px bottom 6px !important;
+        outline:none !important;
+    }
+    .server-browser-toolbar .optiray-select-trigger {
+        flex:0 0 auto !important; width:auto !important;
+        height:38px !important; min-height:38px !important; box-sizing:border-box !important;
+        padding:0 12px !important; gap:8px !important;
+        border:0 !important; border-radius:0 !important;
+        background:var(--ui-control-bg) !important; color:var(--ui-control-text) !important;
+        box-shadow:none !important; font-size:14px !important; font-weight:400 !important;
+    }
+    .server-browser-toolbar #server_results_count {
+        font-size:12px !important; font-weight:400 !important;
+        color:var(--text-2) !important; white-space:nowrap !important;
+        padding:0 !important; background:transparent !important;
+    }
+    #server_browser_toolbar .server-view-switch {
+        display:flex !important; align-items:center !important; flex:0 0 auto !important;
+        height:38px !important; box-sizing:border-box !important;
+        padding:4px !important; gap:4px !important; border:0 !important;
+        border-radius:0 8px 8px 0 !important;
+        background:var(--ui-control-bg) !important; box-shadow:none !important;
+    }
+    #server_browser_toolbar .server-view-switch button {
+        height:30px !important; min-height:30px !important;
+        padding:0 12px !important; border:0 !important; border-radius:6px !important;
+        background:transparent !important; color:var(--text-2) !important;
+        box-shadow:none !important; font-size:14px !important; font-weight:400 !important;
+    }
+    #server_browser_toolbar .server-view-switch button[aria-pressed="true"] {
+        background:var(--ui-control-surface) !important; color:var(--btn-info-text) !important;
+        box-shadow:none !important;
+    }
+    #server_browser_toolbar .server-view-switch button:hover:not(:disabled),
+    #server_browser_toolbar .server-view-switch button[aria-pressed="true"]:hover:not(:disabled) {
+        background:var(--ui-control-hover) !important; box-shadow:none !important;
+    }
+    #server_browser_toolbar .server-view-switch button:active:not(:disabled) {
+        transform:scale(var(--interactive-press-scale)) !important; box-shadow:none !important;
+    }
+    #server_browser_toolbar .optiray-select-trigger.is-menu-attached {
+        transform:none !important; filter:none !important;
+    }
+    #server_browser_toolbar .optiray-select-trigger.is-menu-attached svg { transform:rotate(180deg); }
+    #server_browser_toolbar :is(.optiray-select-trigger,.server-view-switch button):focus:not(:focus-visible) {
+        outline:none !important; box-shadow:none !important;
+    }
+    @media(max-width:760px) {
+        .server-browser-toolbar #server_search { flex-basis:100% !important; border-radius:8px !important; }
+    }
+}
+
+/* Server groups share the routing appearance and subscription color accents. */
+@layer optiray-interactions {
+    #servers_container .sub-section {
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 7%,var(--bg)) !important;
+        border:1px solid var(--ui-control-outline) !important;
+        border-radius:4px !important;
+        box-shadow:none !important;
+    }
+    #servers_container .sub-header {
+        position:relative;
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 12%,var(--bg)) !important;
+        padding:8px 12px 8px 24px !important;
+        border-bottom:1px solid var(--line) !important;
+    }
+    #servers_container .sub-header::before {
+        content:''; position:absolute; left:4px; top:4px; bottom:4px;
+        width:12px; border-radius:6px;
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 50%,transparent);
+    }
+    #servers_container .sub-title::before { display:none !important; }
+    #servers_container .sub-header .sub-actions {
+        display:flex !important; flex-direction:row !important; flex-wrap:wrap !important;
+        align-items:center !important; gap:4px !important; width:fit-content !important;
+        max-width:100%; background:transparent !important;
+        border:0 !important; border-radius:10px !important; padding:0 !important;
+    }
+    #servers_container .sub-header .sub-actions :is(.btn-auto-select,.btn-test-site) {
+        height:34px !important; min-height:34px !important; max-height:34px !important;
+        background:var(--ui-control-surface) !important; border:0 !important;
+        border-radius:0 !important;
+        margin:0 !important; width:auto !important;
+    }
+    #servers_container .sub-header .sub-actions > :first-child {
+        border-radius:10px 0 0 10px !important;
+    }
+    #servers_container .sub-header .sub-actions .ping-block {
+        margin:0 !important; padding:0 !important; width:auto !important;
+    }
+    #servers_container .sub-header .sub-actions .ping-block-buttons {
+        background:transparent !important; border:0 !important;
+        padding:0 !important; height:34px !important; gap:4px !important;
+        overflow:visible !important;
+    }
+    #servers_container .sub-header .sub-actions .ping-block-buttons button {
+        background:var(--ui-control-surface) !important; border:0 !important;
+        border-radius:0 !important; width:38px !important; min-width:38px !important;
+        height:34px !important; min-height:34px !important; max-height:34px !important;
+    }
+    #servers_container .sub-header .sub-actions .ping-block-buttons button:last-child {
+        border-radius:0 10px 10px 0 !important;
+    }
+    #servers_container .sub-header .sub-actions :is(button,.btn-test-site) {
+        background-image:none !important; box-shadow:none !important;
+        filter:none !important;
+        transition:background-color .15s ease,transform .1s ease !important;
+    }
+    #servers_container .sub-header .sub-actions :is(button,.btn-test-site):hover:not(:disabled) {
+        background:color-mix(in srgb,var(--ui-control-text) 10%,var(--ui-control-surface)) !important;
+        background-image:none !important; filter:none !important;
+        transform:none !important;
+    }
+    #servers_container .sub-header .sub-actions :is(button,.btn-test-site):active:not(:disabled) {
+        background:color-mix(in srgb,var(--ui-control-text) 16%,var(--ui-control-surface)) !important;
+        background-image:none !important; filter:none !important;
+        transform:scale(var(--interactive-press-scale)) !important;
+    }
+    #servers_container .server-card {
+        background:var(--ui-control-surface) !important;
+        border:1px solid var(--line) !important;
+        border-radius:10px !important;
+        box-shadow:none !important;
+    }
+    #servers_container .server-card.active-card {
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 12%,var(--ui-control-surface)) !important;
+        border-color:color-mix(in srgb,var(--subscription-color,#1971c2) 40%,var(--line)) !important;
+    }
+    #servers_container .server-card .btn-connect {
+        height:38px !important; min-height:38px !important; max-height:38px !important;
+        background:var(--ui-primary-button-bg) !important; background-image:none !important;
+        border:1px solid var(--ui-primary-button-bg) !important; color:#fff !important;
+        border-radius:10px !important; box-shadow:none !important;
+    }
+    #servers_container .server-card .badge-connected {
+        height:38px !important; min-height:38px !important; max-height:38px !important;
+        background:var(--ui-on-bg) !important; color:var(--ui-on-text) !important;
+        border:1px solid color-mix(in srgb,var(--ui-on-text) 25%,var(--line)) !important;
+        border-radius:10px !important; box-shadow:none !important;
+    }
+    #servers_container .sub-header :is(.btn-auto-select,.btn-test-site) {
+        height:38px !important; min-height:38px !important; max-height:38px !important;
+        background:var(--ui-control-bg) !important; background-image:none !important;
+        color:var(--ui-control-text) !important; border:0 !important;
+        border-radius:10px !important; box-shadow:none !important;
+        padding:0 12px !important; box-sizing:border-box !important;
+    }
+    #servers_container .sub-header .ping-block-buttons {
+        background:var(--ui-control-surface) !important;
+        border:1px solid var(--line) !important; border-radius:10px !important;
+        overflow:hidden; gap:0 !important;
+    }
+    #servers_container .sub-header .ping-block-buttons button {
+        width:36px !important; height:36px !important; min-height:36px !important;
+        background:transparent !important; color:var(--ui-control-text) !important;
+        border-radius:10px !important;
+    }
+    #servers_container .server-name { --text-size:14px !important; }
+    #servers_container .server-subtitle { --text-size:12px !important; color:var(--text-2) !important; }
+    #servers_container.server-view-cards .server-card {
+        --server-card-height:156.4px;
+        --server-card-bottom:8px;
+        --server-card-action-gap:6px;
+        --server-card-title-gap:6px;
+        display:grid !important;
+        grid-template-rows:22.4px 66px 38px !important;
+        grid-template-columns:minmax(0,1fr) !important;
+        min-height:var(--server-card-height) !important; max-height:var(--server-card-height) !important;
+        height:var(--server-card-height) !important;
+        box-sizing:border-box !important;
+        padding:8px 12px var(--server-card-bottom) !important;
+        gap:var(--server-card-action-gap) !important;
+    }
+    #servers_container.server-view-cards .server-card > .action-slot {
+        grid-row:3 !important;
+        margin:0 !important; padding:0 !important; min-height:0 !important;
+        align-self:stretch !important;
+        justify-self:stretch !important; width:100% !important; min-width:0 !important;
+        display:flex !important; align-items:center !important; justify-content:center !important;
+    }
+    #servers_container.server-view-cards .server-row-main {
+        grid-row:2 !important;
+        display:grid !important; grid-template-rows:40px 20px !important;
+        align-content:start !important;
+        padding:0 !important; gap:var(--server-card-title-gap) !important;
+        margin:0 !important; min-height:0 !important; box-sizing:border-box !important;
+    }
+    #servers_container.server-view-cards .server-identity {
+        height:40px !important; min-height:40px !important; max-height:40px !important;
+        flex:0 0 40px !important;
+        padding-right:0 !important; align-items:flex-start !important;
+    }
+    #servers_container.server-view-cards .fav-btn {
+        position:absolute !important; top:8px !important; left:8px !important;
+        width:22.4px !important; height:22.4px !important; padding:4px !important;
+        background:var(--ui-control-bg) !important; border:0 !important;
+        border-radius:50% !important; box-shadow:none !important;
+    }
+    #servers_container.server-view-cards .fav-btn svg {
+        width:14.4px !important; height:14.4px !important;
+    }
+    #servers_container.server-view-cards .ping-badge {
+        top:8px !important; right:8px !important;
+    }
+    #servers_container.server-view-cards :is(.fav-btn,.ping-badge) {
+        background:var(--ui-control-bg) !important;
+        background-image:none !important; border:0 !important; box-shadow:none !important;
+    }
+    #servers_container .server-card .server-name {
+        display:block !important; overflow:visible !important;
+        max-height:none !important; height:auto !important;
+        white-space:normal !important; text-overflow:clip !important;
+        -webkit-line-clamp:unset !important; line-clamp:unset !important;
+        overflow-wrap:anywhere !important; min-width:0 !important;
+    }
+    #servers_container.server-view-cards .server-identity .server-name {
+        display:-webkit-box !important; -webkit-box-orient:vertical !important;
+        -webkit-line-clamp:2 !important; line-clamp:2 !important;
+        line-height:20px !important; max-height:40px !important; overflow:hidden !important;
+    }
+    #servers_container.server-view-cards .server-row-main .server-subtitle {
+        justify-content:flex-start !important; text-align:left !important;
+        align-items:flex-start !important; line-height:16px !important;
+        height:20px !important; min-height:20px !important; max-height:20px !important;
+        padding:0 !important; margin:0 !important;
+    }
+    #servers_container.server-view-cards .action-slot :is(.btn-connect,.badge-connected) {
+        width:auto !important; min-width:0 !important;
+    }
+    #servers_container .server-card .action-slot .btn-connect {
+        width:auto !important; min-width:0 !important;
+        padding:0 14px !important; flex:0 0 auto !important;
+    }
+}
+
+/* Visibility takes precedence over the card and list layout rules. */
+@layer optiray-interactions {
+    #servers_container .sub-section.browse-hidden,
+    #servers_container .server-card.browse-hidden,
+    #servers_container:not(.server-browse-active) .sub-section.collapsed .server-card[data-fav="0"]:not([data-active="1"]) {
+        display:none !important;
+    }
+}
+

@@ -1,0 +1,99 @@
+/* OptyRay keeps subscription colors and uses blue for interaction. */
+:root[data-appearance="optiray"] {
+    --app-group-background:#eef2f6;
+    --app-sidebar-background:#f3f6f9;
+    --surface-2:#f6f8fb;
+    --surface-3:#eaf0f6;
+    --text:#192535;
+    --text-2:#59697b;
+    --line:#d7e0ea;
+    --ui-control-bg:#edf2f7;
+    --ui-control-hover:#dfe9f3;
+    --ui-control-text:var(--text);
+    --ui-action-text:var(--text);
+    --ui-action-hover:var(--ui-control-hover);
+    --ui-caption:var(--text-2);
+    --ui-primary-button-bg:#226eb5;
+    --popup-surface:var(--surface);
+    --popup-ink:var(--text);
+    --popup-hover:var(--ui-control-hover);
+    --skin-accent:#287ec9;
+    --opt-selected:#e5f1fc;
+    --opt-selected-text:#165e9f;
+    --opt-connected:#377d5b;
+    --opt-dns:#eef6fd;
+    --opt-dns-line:#c2dbef;
+}
+:root[data-appearance="optiray"][data-theme="dark"] {
+    --app-background:#141414;
+    --app-group-background:#101010;
+    --app-sidebar-background:#202020;
+    --surface:#242628;
+    --surface-2:#1f1f1f;
+    --surface-3:#303030;
+    --text:#ebf0f7;
+    --text-2:#b1bfce;
+    --line:#383a3c;
+    --ui-control-bg:#2b2d30;
+    --ui-control-hover:#373a3e;
+    --ui-primary-button-bg:#246eb0;
+    --ui-control-surface:var(--surface);
+    --skin-accent:#73b8fa;
+    --opt-selected:#303336;
+    --opt-selected-text:#a2d2ff;
+    --opt-connected:#307653;
+    --opt-dns:#242628;
+    --opt-dns-line:#42474c;
+}
+@layer optiray-appearance {
+    :root[data-appearance="optiray"][data-theme="dark"] { color-scheme:dark; }
+    [data-appearance="optiray"] :is(.modal-footer-cancel,.mt-cancel-btn,.geo-picker-cancel) {
+        background:var(--app-background) !important;
+        border:1px solid var(--line) !important;
+        color:var(--text) !important;
+    }
+    [data-appearance="optiray"] :is(.modal-footer-cancel,.mt-cancel-btn,.geo-picker-cancel,.btn-connect,.theme-toggle-btn,.btn-settings-icon,.rt-import-export-btn,.settings-hwid-generate,.core-refresh-button,.optiray-select-trigger):hover:not(:disabled,[aria-invalid="true"]) {
+        background-color:var(--ui-control-hover) !important;
+        color:var(--opt-selected-text) !important;
+    }
+    [data-appearance="optiray"] :is(.settings-panel,.dns-editor) input::placeholder { color:var(--text-2) !important; }
+    [data-appearance="optiray"] body { color:var(--text) !important; background:var(--app-background) !important; }
+    [data-appearance="optiray"] :is(.settings-sidebar,.sub-section) { border-color:var(--line) !important; }
+    [data-appearance="optiray"] .settings-sidebar { background:var(--app-sidebar-background) !important; }
+    [data-appearance="optiray"] :is(.settings-nav-item[aria-current="page"],.mt-group-iface-dd-item.is-current,.mt-global-iface-dd-item.is-current) {
+        background:var(--opt-selected) !important;
+        color:var(--opt-selected-text) !important;
+    }
+    [data-appearance="optiray"] :is(.modal-content,.modal-header,.mt-sticky-top,.mt-sticky-bar,.mt-modal-footer,.modal-footer-btns,.geo-picker-card,.settings-scroll,.wait-modal-card,.update-card,.config-deletion-card) {
+        background-color:var(--app-background) !important;
+        border-color:var(--line) !important;
+    }
+    [data-appearance="optiray"] :is(.settings-section-card,.settings-backup-card,.settings-reset-card,.dns-editor,.dns-template-row:not(:hover,.active,.is-editing),.server-card:not(.active-card,:hover)) {
+        background-color:var(--surface) !important;
+        border-color:var(--line) !important;
+    }
+    [data-appearance="optiray"] :is(.router-metrics-card,#subs_container .sub-row:not(:hover,.dragging)) {
+        background-color:var(--surface-2) !important;
+        border-color:var(--line) !important;
+    }
+    [data-appearance="optiray"] :is(.server-view-switch,.unified-rule-switch,.geo-picker-tabs,.paste-mode-toggle,.mt-group-controls,.sub-row-controls,.btn-settings-icon,.theme-toggle-btn,.rt-import-export-btn,.modal-close,.settings-hwid-generate,.core-refresh-button,.optiray-select-trigger,.btn-connect):not(:hover,:active,:disabled,[aria-expanded="true"],[aria-invalid="true"]) {
+        background-color:var(--ui-control-bg) !important;
+        color:var(--text) !important;
+    }
+    [data-appearance="optiray"] :is(.server-view-switch,.unified-rule-switch,.geo-picker-tabs,.paste-mode-toggle) > button[aria-pressed="true"] {
+        background:var(--surface) !important;
+        color:var(--opt-selected-text) !important;
+    }
+    [data-appearance="optiray"] :is(.modal-title,.modal-section-title,.server-name,.mt-group-name) { color:var(--text) !important; }
+    [data-appearance="optiray"] :is(.settings-description,.modal-subtitle,.server-subtitle,.dns-template-empty) { color:var(--text-2) !important; }
+    [data-appearance="optiray"] .dns-card:not(.dns-card-pending,:hover) {
+        background:var(--opt-dns) !important;
+        border-color:var(--opt-dns-line) !important;
+    }
+    [data-appearance="optiray"] .badge-connected:not(:hover,:focus-visible) { background:var(--opt-connected) !important; color:white !important; }
+    [data-appearance="optiray"][data-theme="dark"] :is(.mt-add-menu,.router-actions-popup,#server_actions_menu) {
+        background-color:var(--popup-surface) !important;
+        border-color:var(--line) !important;
+    }
+}
+

@@ -1,0 +1,775 @@
+/* Подписки и серверы: спокойные поверхности и общий стиль действий. */
+.server-browser-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin:16px 0 18px; }
+.server-browser-toolbar input, .server-browser-toolbar select { height:40px; border:1px solid var(--line); border-radius:10px; background:var(--bg); color:var(--text); padding:8px 12px; font:inherit; font-size:var(--text-size); }
+#server_search { flex:1; min-width:220px; }
+.server-view-switch { display:flex; padding:3px; gap:3px; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); }
+.server-view-switch button { border:0; background:transparent; color:var(--text-2); padding:7px 10px; border-radius:7px; cursor:pointer; font:inherit; font-size:var(--text-size); }
+.server-view-switch button[aria-pressed="true"] { background:var(--bg); color:#1971c2; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+#server_results_count { color:var(--text-2); font-size:var(--text-size); }
+#server_results_empty { text-align:center; padding:32px; color:var(--text-2); }
+#server_results_empty[hidden] { display:none; }
+#servers_container .sub-section { background:var(--bg) !important; border:1px solid var(--line) !important; border-radius:14px; box-shadow:none !important; padding:0 !important; margin-bottom:18px; overflow:hidden; }
+#servers_container .sub-header { padding:14px 16px; margin:0 !important; background:var(--surface-2); gap:14px; border-bottom:1px solid var(--line); }
+#servers_container .sub-title { gap:9px; font-size:var(--text-size); }
+#servers_container .sub-title::before { content:''; height:9px; width:9px; flex-shrink:0; border-radius:50%; background:var(--subscription-color,#1971c2); }
+#servers_container .sub-count { background:transparent; color:var(--text-2); font-size:var(--text-size); }
+#servers_container .sub-actions { gap:8px; }
+#servers_container .ping-block { padding:0 !important; border:0 !important; background:transparent !important; box-shadow:none !important; }
+#servers_container .ping-block-title { font-size:var(--text-size); height:auto; }
+#servers_container .ping-progress { font-size:var(--text-size); }
+#servers_container .ping-block-buttons { gap:6px; }
+#servers_container .sub-header button, #servers_container .sub-header .btn-test-site, #servers_container .btn-connect {
+ min-height:36px; border-radius:9px !important; padding:8px 12px !important;
+ border:1px solid #c5d8f5 !important; background:#edf4ff !important; color:#205dab !important;
+ font-family:var(--text-font-family); font-size:var(--text-size) !important; font-weight:var(--text-weight); display:inline-flex; align-items:center; justify-content:center; gap:6px;
+}
+#servers_container button:hover { filter:brightness(.96); }
+#servers_container button:active { transform:translateY(1px); }
+#servers_container button:focus-visible, .server-browser-toolbar :focus-visible { outline:2px solid #1971c2; outline-offset:2px; }
+#servers_container button:disabled { opacity:.55; cursor:wait; transform:none; }
+#servers_container .sub-header button svg { width:18px !important; height:18px !important; }
+#servers_container .btn-sub-stop { background:var(--surface) !important; border-color:var(--line) !important; color:var(--text-2) !important; }
+#servers_container .server-grid { padding:12px; gap:10px; }
+#servers_container .server-card { box-shadow:none !important; background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:12px; gap:12px; }
+#servers_container .server-card.active-card { border-color:#93c8a7; background:color-mix(in srgb,#2b8a3e 5%,var(--bg)); }
+#servers_container .server-name { font-size:var(--text-size); font-weight:var(--text-weight); }
+#servers_container .server-subtitle { padding:0; margin:0; font-size:var(--text-size); letter-spacing:0; line-height:1.5; }
+#servers_container .ping-badge { flex-shrink:0; margin:0; cursor:pointer; min-width:64px; text-align:center; font-size:var(--text-size); }
+#servers_container .fav-btn { flex-shrink:0; width:26px; height:26px; }
+#servers_container .server-identity { display:flex; gap:8px; align-items:center; min-width:0; }
+#servers_container .server-row-main { flex:1; min-width:0; display:flex; flex-direction:column; gap:7px; }
+#servers_container .badge-connected { background:transparent; color:#287247; font-size:var(--text-size); padding:8px 10px; }
+#servers_container .action-slot { flex-shrink:0; min-width:120px; }
+#servers_container .btn-connect { width:100%; }
+#servers_container.server-view-list .server-grid { display:flex !important; flex-direction:column; gap:6px; }
+#servers_container.server-view-list .server-card { flex-direction:row; align-items:center; min-height:54px; padding:8px 12px; }
+#servers_container.server-view-list .server-row-main { display:grid; grid-template-columns:minmax(140px,1fr) minmax(120px,.6fr); align-items:center; gap:16px; }
+#servers_container.server-view-cards .server-grid { display:grid !important; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+#servers_container.server-view-cards .server-card { flex-direction:column; align-items:stretch; }
+#servers_container.server-view-cards .server-row-main { flex:1; }
+#servers_container.server-view-cards .ping-badge { align-self:flex-end; }
+#servers_container.server-browse-active .sub-section.collapsed .server-card { display:flex !important; }
+#servers_container .server-card.browse-hidden, #servers_container .sub-section.browse-hidden { display:none !important; }
+#servers_container.server-browse-active .sub-section.collapsed .server-card.browse-hidden { display:none !important; }
+#servers_container.server-browse-active .no-favs-msg { display:none !important; }
+.sub-row { background:var(--surface-2) !important; border:1px solid var(--line) !important; border-radius:12px; box-shadow:none !important; }
+.subs-name-chip { box-shadow:none !important; background:var(--bg) !important; border-color:var(--line) !important; }
+[data-theme="dark"] #servers_container .sub-header button, [data-theme="dark"] #servers_container .sub-header .btn-test-site, [data-theme="dark"] #servers_container .btn-connect { background:#192e48 !important; border-color:#33577e !important; color:#a4ccff !important; }
+@media(max-width:760px) {
+ .server-browser-toolbar { gap:8px; }
+ #server_search { flex:1 1 100%; }
+ .server-browser-toolbar select { flex:1; min-width:0; width:40%; }
+ #servers_container .sub-header { flex-direction:column; align-items:stretch; padding:12px; }
+ #servers_container .sub-actions { justify-content:flex-start; flex-wrap:wrap; }
+ #servers_container.server-view-list .server-row-main { display:flex; gap:4px; }
+ #servers_container.server-view-list .server-card { flex-wrap:wrap; gap:8px; }
+ #servers_container.server-view-list .server-row-main { flex:1 1 calc(100% - 90px); }
+ #servers_container.server-view-list .action-slot { margin-left:auto; }
+ #servers_container .server-grid { padding:8px; }
+}
+
+#servers_container .sub-section { background:color-mix(in srgb,var(--subscription-color,#1971c2) 7%,var(--bg)) !important; border-color:color-mix(in srgb,var(--subscription-color,#1971c2) 30%,var(--line)) !important; border-left:4px solid color-mix(in srgb,var(--subscription-color,#1971c2) 65%,var(--bg)) !important; }
+#servers_container .sub-header { background:color-mix(in srgb,var(--subscription-color,#1971c2) 6%,var(--bg)) !important; }
+#servers_container .sub-title::before { display:none; }
+#servers_container .sub-header .btn-toggle-collapse {
+ background:transparent !important; border:0 !important; box-shadow:none !important;
+ width:30px; min-height:30px; padding:5px !important; color:var(--text-2) !important;
+}
+.server-chevron { width:18px; height:18px; display:block; }
+.server-chevron.is-open { transform:rotate(90deg); }
+#subs_arrow { display:inline-flex; width:18px; height:18px; align-items:center; }
+#servers_container .ping-block-buttons {
+ display:inline-flex; align-items:center; gap:0 !important; padding:3px;
+ border:1px solid var(--line); border-radius:10px; background:var(--bg);
+}
+#servers_container .sub-header .ping-block-buttons button {
+ width:34px; height:32px; min-height:32px; padding:7px !important; border:0 !important;
+ background:transparent !important; color:var(--text-2) !important; border-radius:7px !important;
+}
+#servers_container .sub-header .ping-block-buttons button:hover { background:var(--surface-2) !important; color:#1971c2 !important; }
+#servers_container .sub-header .ping-block-buttons button svg { width:18px !important; height:18px !important; }
+#servers_container.server-view-cards .server-card { position:relative; }
+#servers_container.server-view-cards .server-identity { padding-right:72px; min-height:26px; }
+#servers_container.server-view-cards .ping-badge { position:absolute; right:10px; top:12px; min-width:60px; }
+#servers_container.server-view-list .server-row-main { order:1; }
+#servers_container.server-view-list .action-slot { order:2; }
+#servers_container.server-view-list .ping-badge { order:3; margin-left:4px; }
+
+/* Цвет подписки синхронизируется в редакторе, чипах и списке серверов. */
+#servers_container .sub-section { background:color-mix(in srgb,var(--subscription-color,#1971c2) 7.2%,var(--bg)) !important; }
+#servers_container .sub-header { background:color-mix(in srgb,var(--subscription-color,#1971c2) 8%,var(--bg)) !important; }
+.sub-row { background:color-mix(in srgb,var(--subscription-color,#1971c2) 6%,var(--bg)) !important; border-color:color-mix(in srgb,var(--subscription-color,#1971c2) 25%,var(--line)) !important; border-left:4px solid var(--subscription-color,#1971c2) !important; }
+.subs-name-chip { background:color-mix(in srgb,var(--subscription-color,#1971c2) 7%,var(--bg)) !important; border-color:color-mix(in srgb,var(--subscription-color,#1971c2) 28%,var(--line)) !important; }
+
+#servers_container .sub-section { background:color-mix(in srgb,var(--subscription-color,#1971c2) 7.92%,var(--bg)) !important; }
+#servers_container .server-card.active-card {
+ background:color-mix(in srgb,var(--subscription-color,#1971c2) 12%,var(--bg)) !important;
+ border-color:color-mix(in srgb,var(--subscription-color,#1971c2) 65%,var(--line)) !important;
+}
+#servers_container .active-card .badge-connected {
+ background:color-mix(in srgb,var(--subscription-color,#1971c2) 23%,var(--bg)) !important;
+ color:var(--text) !important; border-radius:9px;
+}
+#servers_container .fav-btn { color:var(--text-2); }
+#servers_container .fav-btn svg { width:18px !important; height:18px !important; fill:none !important; stroke:currentColor !important; stroke-width:1.8; stroke-linejoin:round; }
+#servers_container .fav-btn.active { color:var(--subscription-color,#1971c2) !important; }
+#servers_container .fav-btn.active svg { fill:currentColor !important; }
+#servers_container .sub-header .btn-toggle-collapse { border-radius:50% !important; transition:background-color .15s,transform .08s; }
+#servers_container .sub-header .btn-toggle-collapse:hover {
+ background:color-mix(in srgb,var(--subscription-color,#1971c2) 15%,var(--bg)) !important; filter:none;
+}
+#servers_container .sub-header .btn-toggle-collapse:active { transform:scale(.9); background:color-mix(in srgb,var(--subscription-color,#1971c2) 24%,var(--bg)) !important; }
+#subs_arrow { width:18px !important; height:18px !important; justify-content:center; flex-shrink:0; background:transparent !important; }
+.sub-row .dice-btn {
+ display:inline-flex; align-items:center; justify-content:center;
+ width:36px; height:36px; padding:7px !important; border-radius:10px !important;
+ background:var(--bg) !important; background-image:none !important; box-shadow:none !important;
+ border:1px solid color-mix(in srgb,var(--subscription-color,#1971c2) 35%,var(--line)) !important;
+ color:var(--subscription-color,#1971c2) !important;
+ transition:background-color .15s,transform .08s;
+}
+.sub-row .dice-btn svg { width:18px; height:18px; }
+.sub-row .dice-btn:hover { background:color-mix(in srgb,var(--subscription-color,#1971c2) 10%,var(--bg)) !important; }
+.sub-row .dice-btn:active { transform:scale(.94); }
+.sub-row .dice-btn:focus-visible { outline:2px solid var(--subscription-color,#1971c2); outline-offset:2px; }
+
+/* Единая насыщенность подписок и заметное активное подключение. */
+.sub-row { background:color-mix(in srgb,var(--subscription-color,#1971c2) 7.2%,var(--bg)) !important; }
+#servers_container .sub-header { background:color-mix(in srgb,var(--subscription-color,#1971c2) 7.2%,var(--bg)) !important; }
+#servers_container .sub-section { background:color-mix(in srgb,var(--subscription-color,#1971c2) 6.336%,var(--bg)) !important; }
+#servers_container .fav-btn.active { color:#d95763 !important; }
+#servers_container.server-view-cards .ping-badge { top:4px !important; right:4px !important; }
+#servers_container.server-view-cards .server-identity { padding-right:70px; }
+#servers_container .server-card.active-card {
+ border:2px solid var(--subscription-color,#1971c2) !important;
+ background:color-mix(in srgb,var(--subscription-color,#1971c2) 9%,var(--bg)) !important;
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--subscription-color,#1971c2) 16%,transparent) !important;
+}
+#servers_container .active-card .server-name { font-weight:var(--text-weight); }
+#servers_container .active-card .badge-connected {
+ display:flex; align-items:center; justify-content:center; gap:6px;
+ background:var(--subscription-color,#1971c2) !important;
+ color:#fff !important; font-weight:var(--text-weight); min-height:36px;
+ text-shadow:0 1px 1px rgba(0,0,0,.2);
+}
+[data-theme="dark"] #servers_container .fav-btn.active { color:#f17c87 !important; }
+
+/* Фон серверов — половина насыщенности шапки подписки. */
+#servers_container .sub-section { --subscription-header-tint:7.2%; --subscription-body-tint:3.6%; background:color-mix(in srgb,var(--subscription-color,#1971c2) var(--subscription-body-tint),var(--bg)) !important; }
+#servers_container .sub-header { background:color-mix(in srgb,var(--subscription-color,#1971c2) var(--subscription-header-tint),var(--bg)) !important; display:flex; align-items:center !important; }
+#servers_container .sub-title, #servers_container .sub-actions { display:flex; align-items:center !important; }
+#servers_container .sub-header .btn-test-site, #servers_container .sub-header .btn-auto-select {
+ box-sizing:border-box; height:38px !important; min-height:38px !important; margin-top:0 !important; margin-bottom:0 !important;
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
+#servers_container .sub-header .ping-block { display:flex !important; flex-direction:row; align-items:center !important; margin:0 !important; }
+#servers_container .sub-header .ping-block-buttons { box-sizing:border-box; height:38px !important; align-items:center !important; margin:0 !important; }
+#servers_container .sub-header .ping-block-title { display:flex; align-items:center; padding:0 !important; margin:0 !important; line-height:1; }
+#servers_container .sub-header .ping-block-title:has(.ping-progress:empty) { display:none; }
+
+/* Типографика OptiRay: размеры задаются в SIZES, общие роли — здесь. */
+body { font-size:var(--text-size); line-height:1.45; }
+input, select, textarea, button { font-family:var(--text-font-family); }
+.header-title { font-size:var(--text-size) !important; font-weight:var(--text-weight); line-height:1.3; }
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header .modal-title {
+ font-size:var(--text-size) !important; font-weight:var(--text-weight); line-height:1.3;
+}
+#settings_modal .settings-panel h3 { font-size:var(--text-size) !important; font-weight:var(--text-weight) !important; line-height:1.3; }
+.modal-section-title, #settings_modal .settings-panel .modal-section-title, .mt-global-title {
+ font-size:var(--text-size) !important; font-weight:var(--text-weight); line-height:1.35;
+}
+#settings_modal .setting-label, .mt-row label { font-size:var(--text-size) !important; line-height:1.45; }
+#settings_modal .settings-description, #settings_modal .settings-backup-card p, #settings_modal .settings-reset-card p { font-size:var(--text-size) !important; line-height:1.6; }
+#subs_container .sub-url-input,
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) input:not([type="checkbox"]):not([type="color"]),
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) select,
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) textarea,
+#settings_modal .settings-panel .btn, #settings_modal .modal-footer-btns .btn,
+:is(#mt_modal,#router_dns_modal) .mt-modal-footer .btn, :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar button,
+#servers_container .sub-header button, #servers_container .btn-connect {
+ font-size:var(--text-size) !important;
+}
+#servers_container .server-name, :is(#mt_modal,#router_dns_modal) .mt-group-name, .rt-group-name { font-size:var(--text-size) !important; }
+#servers_container .server-subtitle { font-size:var(--text-size) !important; line-height:1.5; }
+#servers_container .ping-badge, #servers_container .sub-count, .subs-count-badge, .badge-ver,
+:is(#mt_modal,#router_dns_modal) .mt-group-rule-count, :is(#mt_modal,#router_dns_modal) .mt-iface-desc, .tr-badge { font-size:var(--text-size) !important; }
+#servers_container .sub-title, .sub-title-badge, .subs-name-chip { font-size:var(--text-size) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-title-line #mt_status_bar, :is(#mt_modal,#router_dns_modal) .mt-header-description,
+#settings_modal .settings-header-description, .settings-footer-version, .mt-footer-version,
+#mt_dirty_notice, #server_results_count, #mt_filter_count { font-size:var(--text-size) !important; }
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd) .mt-global-iface-dd-name { font-size:var(--text-size) !important; }
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd) .mt-global-iface-dd-desc { font-size:var(--text-size) !important; }
+:is(#mt_modal,#router_dns_modal) .mt-iface-name { font-size:var(--text-size) !important; }
+@media(max-width:760px) {
+ :is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header .modal-title { font-size:var(--text-size) !important; }
+}
+
+/* Единый размер названий подписок, групп и параметров настроек. */
+:root { --font-item-name:16px; }
+#servers_container .sub-title, .sub-title-badge, .subs-name-chip,
+:is(#mt_modal,#router_dns_modal) .mt-root .mt-group-head input.mt-group-name,
+#routing_modal .rt-group-name,
+#settings_modal .settings-nav-item,
+#settings_modal .settings-panel label,
+#settings_modal .settings-panel .modal-section-title {
+ font-size:var(--text-size) !important; font-weight:var(--text-weight) !important;
+}
+/* Название в кнопке раскрытия получает тот же шрифт, что и в списке подписок. */
+#subs_container .sub-row .sub-title-badge,
+#servers_container .sub-header .btn-toggle-collapse .subscription-toggle-name {
+ font-family:var(--text-font-family);
+ font-size:var(--text-size) !important; font-weight:var(--text-weight) !important;
+ line-height:1.45 !important; letter-spacing:normal !important;
+}
+#servers_container .sub-header .btn-toggle-collapse,
+#servers_container .sub-header .btn-toggle-collapse:hover,
+#servers_container .sub-header .btn-toggle-collapse:active {
+ background:transparent !important; background-image:none !important;
+ border:0 !important; box-shadow:none !important; filter:none !important;
+ transform:none !important; width:auto; min-height:30px;
+ padding:6px 8px !important; margin-left:-8px; box-sizing:border-box;
+ display:inline-flex !important; align-items:center; gap:9px;
+ border-radius:8px !important; color:var(--text) !important;
+ font-size:var(--text-size) !important; font-weight:var(--text-weight);
+}
+#servers_container .sub-header .btn-toggle-collapse .server-chevron { flex-shrink:0; color:var(--text-2); }
+#servers_container .sub-header .btn-toggle-collapse:focus-visible { outline:2px solid var(--brand); outline-offset:4px; }
+/* Единая реакция всей кнопки: стрелка и название остаются одним действием. */
+#servers_container .sub-header .btn-toggle-collapse {
+ transition:background-color .15s;
+}
+#servers_container .sub-header .btn-toggle-collapse:hover {
+ background:transparent !important;
+}
+#servers_container .sub-header .btn-toggle-collapse:active {
+ background:transparent !important;
+ transform:none !important;
+}
+#subs_collapse_btn { transition:background-color .15s,transform .08s; }
+#subs_collapse_btn:hover { background:var(--surface-2) !important; background-image:none !important; }
+#subs_collapse_btn:active { background:var(--surface) !important; background-image:none !important; transform:translateY(1px) !important; }
+#subs_collapse_btn #subs_arrow { background:none !important; background-image:none !important; transform:none !important; box-shadow:none !important; }
+/* Угловые метки не отнимают ширину у названия сервера. */
+#servers_container.server-view-cards .server-card { padding:12px !important; }
+#servers_container.server-view-cards .fav-btn {
+ position:absolute; top:4px; left:4px; width:24px; height:24px;
+ margin:0 !important; padding:3px !important;
+ display:inline-flex; align-items:center; justify-content:center;
+}
+#servers_container.server-view-cards .server-row-main {
+ padding-top:22px; width:100%; min-width:0;
+}
+#servers_container.server-view-cards .server-identity {
+ padding:0 !important; width:100%; box-sizing:border-box;
+ align-items:flex-start; gap:8px;
+}
+#servers_container.server-view-cards .server-name {
+ flex:1 1 auto; width:auto; min-width:0; max-width:none !important;
+ word-break:normal !important; overflow-wrap:anywhere; line-height:1.35;
+}
+#servers_container.server-view-cards .server-identity > img,
+#servers_container.server-view-cards .server-identity > .country-flag,
+#servers_container.server-view-cards .server-identity > .srv-flag { flex-shrink:0; }
+
+/* Общие состояния пунктов меню подписок и OptiRout. */
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd) :is(.mt-global-iface-dd-item,.mt-group-iface-dd-item):focus-visible {
+ outline:2px solid var(--brand,#1971c2); outline-offset:-2px;
+}
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd) :is(.mt-global-iface-dd-item,.mt-group-iface-dd-item):active {
+ background-image:linear-gradient(var(--btnclc-hover),var(--btnclc-hover));
+}
+.optiray-select-trigger {
+ display:inline-flex; align-items:center; justify-content:space-between; gap:12px;
+ height:40px; min-width:0; border:1px solid var(--line); border-radius:10px;
+ background:var(--bg); color:var(--text); padding:8px 12px;
+ font-family:var(--text-font-family); font-size:var(--text-size); cursor:pointer; text-align:left;
+}
+.optiray-select-trigger svg { width:16px; height:16px; flex-shrink:0; }
+.optiray-select-trigger > span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.optiray-select-trigger:hover { background:var(--surface-2); }
+.optiray-select-trigger:active { background:var(--surface); }
+.optiray-select-trigger:focus-visible { outline:2px solid var(--brand,#1971c2); outline-offset:2px; }
+@media(max-width:760px) { .server-browser-toolbar .optiray-select-trigger { flex:1; } }
+
+/* Одна высота полей и кнопок в панелях подписок и OptiRout. */
+:root { --control-height:40px; }
+#subs_container .sub-row .sub-url-input,
+#subs_container .sub-row .sub-row-controls :is(.dice-btn,.hwid-label,.del-btn),
+.subs-header-actions .btn-settings-icon,
+:is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-search-toolbar :is(input,select,.optiray-select-trigger),
+.server-browser-toolbar :is(input,select,.optiray-select-trigger),
+.server-browser-toolbar .server-view-switch {
+ height:var(--control-height) !important;
+ min-height:var(--control-height) !important;
+ max-height:var(--control-height) !important;
+ box-sizing:border-box !important;
+}
+#subs_container .sub-row .sub-row-controls :is(.dice-btn,.del-btn),
+.subs-header-actions .btn-settings-icon,
+:is(#mt_modal,#router_dns_modal) .modal-header .routing-header-actions .rt-import-export-btn,
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar button:not(.mt-add-group) {
+ width:var(--control-height) !important;
+ min-width:var(--control-height) !important;
+ max-width:var(--control-height) !important;
+ flex:0 0 var(--control-height) !important;
+ padding:0 !important;
+ display:inline-flex !important; align-items:center; justify-content:center;
+}
+:is(#mt_modal,#router_dns_modal) .mt-sticky-bar .mt-groups-toolbar .mt-add-group {
+ padding-top:0 !important; padding-bottom:0 !important;
+}
+.server-browser-toolbar .server-view-switch { align-items:stretch; padding:3px; }
+.server-browser-toolbar .server-view-switch button {
+ height:100%; min-height:0; box-sizing:border-box; padding:0 10px;
+ display:inline-flex; align-items:center; justify-content:center;
+}
+
+/* Единый размер и штрихи иконок основных действий и импорта/экспорта. */
+.subs-header-actions .btn-settings-icon > svg,
+:is(#mt_modal,#router_dns_modal) .modal-header .rt-import-export-btn > svg {
+ width:18px !important; height:18px !important;
+ fill:none; stroke:currentColor; stroke-width:1.8;
+ stroke-linecap:round; stroke-linejoin:round; display:block;
+}
+
+/* Кнопки настроек и действия проверки серверов используют одну высоту. */
+:root { --settings-button-height:calc(var(--control-height) * .95); }
+#settings_modal .settings-panel .btn,
+#settings_modal .modal-footer-btns .btn,
+#settings_modal .settings-panel .settings-hwid-generate,
+#servers_container .sub-header .btn-test-site,
+#servers_container .sub-header .btn-auto-select,
+#servers_container .sub-header .ping-block-buttons {
+ height:var(--settings-button-height) !important;
+ min-height:var(--settings-button-height) !important;
+ max-height:var(--settings-button-height) !important;
+ box-sizing:border-box !important;
+ display:inline-flex !important; align-items:center !important; justify-content:center !important;
+}
+#settings_modal .settings-panel .btn,
+#settings_modal .modal-footer-btns .btn,
+#settings_modal .settings-panel .settings-hwid-generate,
+#servers_container .sub-header .btn-test-site,
+#servers_container .sub-header .btn-auto-select {
+ padding-top:0 !important; padding-bottom:0 !important;
+}
+#servers_container .sub-header .ping-block-buttons button {
+ height:100%; min-height:0; box-sizing:border-box;
+ display:inline-flex; align-items:center; justify-content:center;
+}
+
+/* Общий стиль заголовков разделов и модалок. */
+:root { --font-section-title:16px; --font-section-weight:400; }
+#subs_collapse_btn,
+.interface-section-title,
+#settings_modal .settings-panel h3,
+:is(.modal-overlay,#settings_modal,:is(#mt_modal,#router_dns_modal),#routing_modal) .modal-header .modal-title {
+ font-size:var(--text-size) !important;
+ font-weight:var(--text-weight) !important;
+ line-height:1.3;
+}
+
+/* Плашка подключения закрепляется после выхода из исходного места в шапке. */
+.header-right > .active-status-card {
+ gap:12px; padding:10px 14px; border-radius:12px;
+ background:color-mix(in srgb,var(--bg) 96%,transparent);
+ border:1px solid var(--line); box-sizing:border-box;
+ box-shadow:0 3px 12px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+ backdrop-filter:blur(12px);
+}
+.header-right > .active-status-card.is-pinned {
+ position:fixed; top:12px; z-index:100; margin:0;
+ max-width:calc(100vw - 24px); flex:none;
+}
+.active-status-card .status-column { gap:7px; }
+.active-status-card .status-dot { width:12px; height:12px; }
+.active-status-card .core-badge { font-size:var(--text-size); font-weight:var(--text-weight); border-radius:5px; padding:2px 5px; letter-spacing:.2px; }
+.active-status-card .active-status-text { gap:3px; }
+.active-status-card .active-status-caption { font-size:var(--text-size); font-weight:var(--text-weight); line-height:1.3; }
+.active-status-card #active-sub-name { font-weight:var(--text-weight); }
+.active-status-card .active-status-server { font-size:var(--text-size); font-weight:var(--text-weight); line-height:1.3; }
+[data-theme="dark"] .header-right > .active-status-card {
+ background:color-mix(in srgb,var(--bg) 96%,transparent);
+ box-shadow:0 3px 12px rgba(0,0,0,.25);
+}
+
+/* Подключение и автовыбор — один стиль и размеры кнопок действий. */
+#servers_container .server-card .btn-connect,
+#servers_container .sub-header .btn-auto-select {
+ --server-action-bg:#edf4ff; --server-action-border:#c5d8f5; --server-action-text:#205dab;
+ height:var(--settings-button-height) !important;
+ min-height:var(--settings-button-height) !important;
+ max-height:var(--settings-button-height) !important;
+ width:auto !important; min-width:96px; padding:0 12px !important;
+ box-sizing:border-box; border-radius:9px !important;
+ background:var(--server-action-bg) !important; border:1px solid var(--server-action-border) !important;
+ color:var(--server-action-text) !important; font-family:var(--text-font-family);
+ font-size:var(--text-size) !important; font-weight:var(--text-weight) !important;
+ display:inline-flex; align-items:center; justify-content:center; white-space:nowrap;
+ box-shadow:none; transition:filter .15s ease,transform .1s ease;
+}
+[data-theme="dark"] #servers_container .server-card .btn-connect,
+[data-theme="dark"] #servers_container .sub-header .btn-auto-select {
+ --server-action-bg:#192e48; --server-action-border:#33577e; --server-action-text:#a4ccff;
+}
+#servers_container .server-card .btn-connect:hover:not(:disabled),
+#servers_container .sub-header .btn-auto-select:hover:not(:disabled) { filter:brightness(.96); }
+#servers_container .server-card .btn-connect:active:not(:disabled),
+#servers_container .sub-header .btn-auto-select:active:not(:disabled) { transform:scale(.97); }
+#servers_container .server-card .btn-connect:disabled,
+#servers_container .sub-header .btn-auto-select:disabled { opacity:.55; filter:none; transform:none; cursor:wait; }
+#servers_container.server-view-cards .action-slot { text-align:center; }
+#servers_container .server-card .btn-connect {
+ width:124px !important; min-width:124px; max-width:100%;
+}
+
+/* Общая типографика кнопок действий, включая ссылки и label-кнопки. */
+:root { --font-button:16px; --font-button-weight:400; }
+:is(body,#settings_modal) :is(button,.btn,.btn-test-site,.hwid-label,.badge-connected,input[type="button"],input[type="submit"]):not(.settings-nav-item):not(.btn-toggle-subs):not(.btn-toggle-collapse):not(.mt-iface-display):not(.mt-global-iface-dd-item):not(.mt-group-iface-dd-item) {
+ font-size:var(--text-size) !important;
+ font-weight:var(--text-weight) !important;
+}
+
+/* Единое оформление окон ожидания подключения и обновления. */
+:is(#wait_modal,#update_overlay) {
+ --operation-accent:#1971c2;
+ padding:20px !important; align-items:center !important; justify-content:center !important;
+ background:rgba(17,24,39,.38); backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+}
+[data-theme="dark"] :is(#wait_modal,#update_overlay) { --operation-accent:#a4ccff; background:rgba(0,0,0,.5); }
+:is(#wait_modal,#update_overlay) :is(.wait-modal-card,.update-spinner-card) {
+ width:360px !important; min-width:0 !important; max-width:100% !important;
+ height:auto !important; max-height:calc(100dvh - 40px) !important; overflow-y:auto;
+ padding:28px 24px !important; margin:0 !important; box-sizing:border-box;
+ border:1px solid var(--line) !important; border-radius:16px !important;
+ background:var(--bg); color:var(--text); gap:12px;
+ box-shadow:0 16px 48px rgba(0,0,0,.16),0 4px 12px rgba(0,0,0,.06) !important;
+ animation:operation-dialog-enter .18s ease-out;
+}
+:is(#wait_modal,#update_overlay) .update-spinner {
+ display:grid; place-items:center; width:56px; height:56px; flex-shrink:0;
+ border:1px solid color-mix(in srgb,var(--operation-accent) 18%,var(--line));
+ border-radius:14px; background:color-mix(in srgb,var(--operation-accent) 7%,var(--bg));
+ box-sizing:border-box; animation:none; margin:0 0 4px;
+}
+:is(#wait_modal,#update_overlay) .update-spinner::after {
+ content:""; width:28px; height:28px; box-sizing:border-box;
+ border:2.5px solid color-mix(in srgb,var(--operation-accent) 20%,transparent);
+ border-top-color:var(--operation-accent); border-right-color:var(--operation-accent);
+ border-radius:50%; animation:spinAnim 1.2s linear infinite;
+}
+:is(#wait_modal,#update_overlay) :is(.wait-modal-title,.update-text) {
+ font-size:var(--text-size); font-weight:var(--text-weight); color:var(--text); line-height:1.3; margin:0;
+}
+:is(#wait_modal,#update_overlay) :is(.wait-modal-subtext,.update-subtext) {
+ font-size:var(--text-size); font-weight:var(--text-weight); color:var(--text-2); line-height:1.5;
+ margin:0; min-height:1.5em; overflow-wrap:anywhere;
+}
+#wait_modal #wait_modal_cancel {
+ height:var(--settings-button-height); min-height:var(--settings-button-height);
+ padding:0 18px !important; margin-top:6px; border-radius:9px;
+ border:1px solid var(--line); background:var(--bg); color:var(--text);
+ display:inline-flex; align-items:center; justify-content:center;
+ transition:background-color .15s,transform .1s;
+}
+#wait_modal #wait_modal_cancel:hover { background:var(--surface-2); }
+#wait_modal #wait_modal_cancel:active { transform:scale(.97); }
+#wait_modal #wait_modal_cancel:focus-visible { outline:2px solid var(--operation-accent); outline-offset:3px; }
+@keyframes operation-dialog-enter {
+ from { opacity:0; transform:translateY(6px); }
+ to { opacity:1; transform:translateY(0); }
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(#wait_modal,#update_overlay) :is(.wait-modal-card,.update-spinner-card),
+ :is(#wait_modal,#update_overlay) .update-spinner::after { animation:none; }
+ #wait_modal #wait_modal_cancel { transition:none; }
+ #wait_modal #wait_modal_cancel:active { transform:none; }
+}
+
+/* Компактный статус активного сервера вместо сплошного цветного бара. */
+#servers_container .server-card.active-card {
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--subscription-color,#1971c2) 12%,transparent) !important;
+}
+#servers_container .server-card .badge-connected {
+ display:inline-flex !important; align-items:center; justify-content:center; gap:7px;
+ height:var(--settings-button-height); min-height:var(--settings-button-height);
+ width:auto; max-width:100%; box-sizing:border-box;
+ padding:0 14px !important; border-radius:9px;
+ border:1px solid color-mix(in srgb,var(--subscription-color,#1971c2) 75%,#172033) !important;
+ background:color-mix(in srgb,var(--subscription-color,#1971c2) 75%,#172033) !important;
+ color:#fff !important;
+ text-shadow:none; white-space:nowrap;
+}
+#servers_container .server-card .badge-connected::before {
+ content:""; display:block; width:16px; height:16px; flex-shrink:0;
+ background:currentColor;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 4 4L19 6'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+[data-theme="dark"] #servers_container .server-card .badge-connected {
+ color:#fff !important;
+}
+
+/* Один диалог с двумя редакторами правил. */
+:is(#mt_modal,#router_dns_modal) .unified-routing-mode { display:flex; padding:0; flex-shrink:0; }
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header { align-items:center !important; }
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > div:first-child { min-width:0; flex:1; display:flex; align-items:center; }
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions { display:flex !important; align-items:center; gap:8px; flex-shrink:0; }
+:is(#mt_modal,#router_dns_modal) .unified-rule-switch { display:inline-flex; align-items:stretch; gap:3px; padding:3px; height:var(--control-height); box-sizing:border-box; border:1px solid var(--line); border-radius:10px; background:var(--surface-2); }
+:is(#mt_modal,#router_dns_modal) .unified-rule-switch button { border:0; border-radius:7px; height:100%; min-height:0; box-sizing:border-box; padding:0 12px; white-space:nowrap; background:transparent; color:var(--text-2); cursor:pointer; }
+:is(#mt_modal,#router_dns_modal) .unified-rule-switch button[aria-pressed="true"] { background:var(--bg); color:var(--btn-info-text); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+:is(#mt_modal,#router_dns_modal) .unified-rule-switch button:hover:not(:disabled) { color:var(--text); }
+:is(#mt_modal,#router_dns_modal) .unified-rule-switch button:active:not(:disabled) { transform:scale(.98); }
+:is(#mt_modal,#router_dns_modal)[data-rule-engine="xray"] .mt-sticky-bar,
+:is(#mt_modal,#router_dns_modal)[data-rule-engine="xray"] .mt-root,
+:is(#mt_modal,#router_dns_modal)[data-rule-engine="xray"] .mt-sticky-top > .modal-header .rt-io-group:not(.xray-header-io),
+:is(#mt_modal,#router_dns_modal)[data-rule-engine="xray"] .mt-sticky-top > .modal-header .mt-io-backup { display:none !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal {
+ position:static !important; inset:auto !important; z-index:auto !important;
+ min-height:0 !important; flex:1; overflow-y:auto !important; background:var(--bg) !important;
+ backdrop-filter:none !important; padding:0 !important; margin:0 !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal[hidden] { display:none !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal:not([hidden]) { display:block !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal > .modal-content {
+ display:block !important; position:static !important; width:100% !important; max-width:none !important;
+ height:auto !important; max-height:none !important; min-height:0 !important;
+ border:0 !important; border-radius:0 !important; box-shadow:none !important; overflow:visible !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .modal-header { padding:12px 26px !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root { padding:12px 26px 24px !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-io-group .rt-import-export-btn { width:40px !important; height:40px !important; }
+:is(#mt_modal,#router_dns_modal):not([data-rule-engine="xray"]) .xray-header-io { display:none !important; }
+:is(#mt_modal,#router_dns_modal) .xray-header-io { display:flex; align-items:center; gap:6px; }
+:is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions .xray-header-io .rt-import-export-btn {
+ width:40px !important; height:40px !important; min-height:40px !important;
+ background:var(--mt-action-bg) !important; border-color:var(--mt-action-line) !important; color:var(--mt-action-text) !important;
+}
+/* XrayRout uses the same neutral cards and action controls as OptiRout. */
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root { padding:18px 26px 26px !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) {
+ background:var(--surface-2) !important; border:1px solid var(--line) !important;
+ border-radius:12px !important; padding:14px !important; margin:0 0 10px !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) > .setting-label {
+ display:flex !important; align-items:center; gap:10px; color:var(--text) !important;
+ font-size:var(--text-size) !important; font-weight:var(--text-weight) !important; margin:0 0 12px !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) > .setting-label::before {
+ content:""; width:18px; height:18px; border-radius:50%; flex-shrink:0; background:var(--btn-info-text);
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .setting-field:has(#rt_groups_block) > .setting-label::before { background:#ed4046; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .setting-field:has(#rt_groups_direct) > .setting-label::before { background:#278c45; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-cat-count { margin:0 0 0 auto; background:var(--bg); color:var(--text-2); font-size:var(--text-size); font-weight:var(--text-weight); }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group-row { display:flex; align-items:center; gap:8px; margin:0 0 12px !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group-paste,
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-btn {
+ display:inline-flex !important; align-items:center; justify-content:center;
+ height:40px !important; min-height:40px !important; padding:0 14px !important;
+ border:1px solid var(--mt-action-line) !important; border-radius:10px !important;
+ background:var(--mt-action-bg) !important; color:var(--mt-action-text) !important;
+ font-family:var(--text-font-family); font-size:var(--text-size) !important; font-weight:var(--text-weight) !important; line-height:1.3;
+ cursor:pointer;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group { width:auto !important; flex:0 1 auto !important; margin:0 !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group-paste { width:40px !important; flex:0 0 40px; padding:0 !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-group-paste svg { stroke-width:1.8; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card { border:1px solid var(--line); border-radius:12px; background:var(--bg); overflow:hidden; margin:0 !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head { padding:12px 14px !important; gap:10px !important; background:var(--surface-2); }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-title { font-size:var(--text-size) !important; font-weight:var(--text-weight) !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-body { padding:16px !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions { background:transparent !important; border:0 !important; padding:0 !important; box-shadow:none !important; gap:6px !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-toggle { background:transparent !important; border-color:transparent !important; color:var(--text-2) !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal textarea.setting-input { background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:10px 12px; min-height:80px !important; margin:0 !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-rule-input {
+ height:auto !important; min-height:0 !important; padding:5px 8px !important;
+ font-family:var(--text-font-family); font-size:var(--text-size) !important;
+ border:1px solid var(--line); border-radius:var(--r-sm); background:var(--surface); color:var(--text);
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions { display:flex !important; width:78px !important; flex:0 0 78px !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-actions > .rt-icon-btn {
+ width:28px !important; min-width:28px !important; max-width:28px !important; flex:0 0 28px !important;
+ height:28px !important; min-height:28px !important; max-height:28px !important; padding:4px !important;
+ border:1px solid var(--mt-action-line) !important; border-radius:10px !important;
+ background:var(--mt-action-bg) !important; color:var(--mt-action-text) !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head .rt-group-del {
+ width:34px !important; min-width:34px !important; flex:0 0 34px !important;
+ height:34px !important; min-height:34px !important; max-height:34px !important; padding:0 !important;
+ border:1px solid var(--mt-danger-line) !important; border-radius:50% !important;
+ background:var(--mt-danger-bg) !important; color:var(--mt-danger-text) !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-toggle svg { transform:rotate(90deg) !important; transition:transform .15s; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card.collapsed .rt-group-toggle svg { transform:rotate(0) !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal :is(.rt-group-drag,.rt-rule-drag) { display:inline-flex; align-items:center; color:var(--text-2); opacity:.5; padding:0; }
+:is(#mt_modal,#router_dns_modal) #routing_modal :is(.rt-group-drag,.rt-rule-drag) svg { width:16px; height:20px; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-title { padding:4px 6px !important; background:transparent !important; border:1px solid transparent; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-title:focus { background:var(--surface) !important; border-color:var(--brand); }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-add-rule {
+ height:38px !important; min-height:38px !important; padding:9px 14px !important;
+}
+/* Outbound sections keep OptiRout's compact group controls. */
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar { position:sticky; top:0; z-index:4; display:flex; align-items:center; gap:8px; padding:12px 26px; background:var(--bg); border-bottom:1px solid var(--line); }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar :is(input,select,summary) { height:40px; box-sizing:border-box; border:1px solid var(--line); border-radius:10px; padding:0 12px; color:var(--text); background:var(--bg); font:inherit; font-size:var(--text-size); }
+:is(#mt_modal,#router_dns_modal) #routing_modal #xr_group_search { flex:1; min-width:100px; }
+:is(#mt_modal,#router_dns_modal) #routing_modal #xr_group_filter { width:130px; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .xr-enable { margin:0 !important; padding:0 !important; flex:0 0 auto; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable .setting-label { white-space:nowrap; margin:0 !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable .setting-label > div { font-size:var(--text-size) !important; font-weight:var(--text-weight) !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-enable input { height:16px !important; width:16px; padding:0; accent-color:var(--brand,#1971c2); }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar .optiray-select-trigger { width:auto; min-width:0; height:40px; flex:0 0 auto; font-size:var(--text-size); white-space:nowrap; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-reload-btn {
+ display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; flex:0 0 40px; padding:0;
+ border:1px solid var(--mt-action-line); border-radius:10px; background:var(--mt-action-bg); color:var(--mt-action-text); cursor:pointer;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-reload-btn:disabled { opacity:.5; cursor:wait; }
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar .mt-reload-btn {
+ display:inline-flex; align-items:center; justify-content:center;
+ width:40px !important; min-width:40px; height:40px !important; min-height:40px; flex:0 0 40px; padding:0 !important;
+ border:1px solid var(--mt-action-line); border-radius:10px; background:var(--mt-action-bg); color:var(--mt-action-text); cursor:pointer;
+}
+:is(#mt_modal,#router_dns_modal) .mt-search-toolbar .mt-reload-btn svg { width:18px; height:18px; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-reload-btn { margin-left:auto; order:4; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound { --xr-outbound-accent:#1971c2; --xr-header-tint:7.2%; --xr-body-tint:3.6%; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound:has(#rt_groups_block) { --xr-outbound-accent:#e5484d; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound:has(#rt_groups_direct) { --xr-outbound-accent:#278c45; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound:has(#rt_groups_block) { --xr-outbound-accent:#ff8b90; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound:has(#rt_groups_direct) { --xr-outbound-accent:#71ce8d; }
+[data-theme="dark"] :is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound:has(#rt_groups_proxy) { --xr-outbound-accent:#9ac4ff; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) {
+ display:flex !important; flex-direction:column; gap:0;
+ background:var(--bg) !important; padding:0 !important; overflow:hidden;
+ border:1px solid color-mix(in srgb,var(--xr-outbound-accent) 38%,var(--line)) !important;
+ border-left:4px solid var(--xr-outbound-accent) !important; margin:0 0 14px !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) > .setting-label {
+ color:var(--text) !important; padding:8px 14px !important; margin:0 !important; min-height:38px; box-sizing:border-box;
+ background:color-mix(in srgb,var(--xr-outbound-accent) var(--xr-header-tint),var(--bg)); border-bottom:1px solid var(--line);
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound-body {
+ padding:12px 14px 14px;
+ background:color-mix(in srgb,var(--xr-outbound-accent) var(--xr-body-tint),var(--bg));
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-outbound[hidden] { display:none !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal textarea.setting-input {
+ background:var(--bg) !important; color:var(--text) !important; border-color:var(--line) !important;
+ font-size:var(--text-size) !important; line-height:1.5; box-sizing:border-box;
+ transition:border-color .15s,box-shadow .15s; outline:none !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal textarea.setting-input:focus {
+ background:var(--bg) !important; color:var(--text) !important; border-color:var(--brand,#1971c2) !important;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--btn-info-text) 14%,transparent) !important;
+}
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-groups { gap:10px; margin:0 0 10px; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head { display:grid !important; grid-template-columns:24px 48px 0px minmax(80px,1fr) 68px 78px 34px 40px; gap:10px !important; padding:7px 14px !important; min-height:52px; box-sizing:border-box; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head > * { margin:0 !important; min-width:0 !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head::after { display:none !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-title { width:100%; grid-column:4; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-group-count { grid-column:5; grid-row:1; text-align:right; color:var(--text-2); font-size:var(--text-size); white-space:nowrap; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions { grid-column:6; grid-row:1; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-del { grid-column:7; grid-row:1; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-toggle { grid-column:8; grid-row:1; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-category-dot { width:18px; height:18px; border-radius:50%; background:var(--btn-info-text); }
+:is(#mt_modal,#router_dns_modal) #routing_modal [data-cat="block"] .xr-category-dot { background:#ed4046; }
+:is(#mt_modal,#router_dns_modal) #routing_modal [data-cat="direct"] .xr-category-dot { background:#278c45; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-card[hidden] { display:none !important; }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-filter-count { white-space:nowrap; color:var(--text-2); font-size:var(--text-size); }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-empty { padding:28px; text-align:center; color:var(--text-2); }
+:is(#mt_modal,#router_dns_modal) #routing_modal .xr-empty[hidden] { display:none; }
+@media(max-width:760px) {
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header { flex-wrap:wrap; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > div:first-child { flex:1 1 calc(100% - 48px); order:1; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > .modal-close { order:2; }
+ :is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header .routing-header-actions { order:3; width:100%; flex-wrap:wrap; margin-left:0; }
+ :is(#mt_modal,#router_dns_modal) .unified-routing-mode { flex:1; }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch { display:flex; width:100%; }
+ :is(#mt_modal,#router_dns_modal) .unified-rule-switch button { flex:1; padding:0 8px; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root { padding:16px !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head { flex-wrap:wrap !important; padding:10px !important; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-title { min-width:90px; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) > .setting-label { flex-wrap:wrap; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-toolbar { flex-wrap:wrap; padding:12px 16px; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal #xr_group_search { order:3; flex:1 1 100%; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head { display:grid !important; grid-template-columns:24px 48px 0px minmax(60px,1fr) 34px 40px; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .xr-group-count { display:none; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-actions { grid-column:1 / 5; grid-row:2; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-del { grid-column:5; grid-row:2; }
+ :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-toggle { grid-column:6; grid-row:2; }
+}
+
+/* Text styles: edit these definitions to change typography project-wide. */
+:root {
+ --text-font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+ --text-style-1-size:12px; --text-style-1-weight:400;
+ --text-style-2-size:16px; --text-style-2-weight:400;
+ --text-style-3-size:20px; --text-style-3-weight:400;
+ --text-style-4-size:12px; --text-style-4-weight:600;
+ --text-style-5-size:16px; --text-style-5-weight:600;
+ --text-style-6-size:20px; --text-style-6-weight:600;
+ --text-style-7-size:14px; --text-style-7-weight:400;
+ --text-style-8-size:14px; --text-style-8-weight:600;
+ --text-style-9-size:13px; --text-style-9-weight:400;
+ --text-size:var(--text-style-1-size);
+ --text-weight:var(--text-style-1-weight);
+}
+.text-style-1 { --text-size:var(--text-style-1-size); --text-weight:var(--text-style-1-weight); }
+.text-style-2 { --text-size:var(--text-style-2-size); --text-weight:var(--text-style-2-weight); }
+.text-style-3 { --text-size:var(--text-style-3-size); --text-weight:var(--text-style-3-weight); }
+.text-style-4 { --text-size:var(--text-style-4-size); --text-weight:var(--text-style-4-weight); }
+.text-style-5 { --text-size:var(--text-style-5-size); --text-weight:var(--text-style-5-weight); }
+.text-style-6 { --text-size:var(--text-style-6-size); --text-weight:var(--text-style-6-weight); }
+.text-style-7 { --text-size:var(--text-style-7-size); --text-weight:var(--text-style-7-weight); }
+.text-style-8 { --text-size:var(--text-style-8-size); --text-weight:var(--text-style-8-weight); }
+.text-style-9 { --text-size:var(--text-style-9-size); --text-weight:var(--text-style-9-weight); }
+body, body *, body *::before, body *::after {
+ font-family:var(--text-font-family) !important;
+ font-size:var(--text-size) !important;
+ font-weight:var(--text-weight) !important;
+}
+/* Text-entry controls use shared text style 7 (14/400), including dynamic fields. */
+:is(body,#settings_modal) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=hidden]):not([type=button]):not([type=submit]):not([type=reset]):not([type=image]):not([type=range]):not([type=color]),textarea,select) {
+ --text-size:var(--text-style-7-size);
+ --text-weight:var(--text-style-7-weight);
+}
+/* Subscription names and settings headings use shared text style 8 (14/600). */
+:is(#servers_container .sub-title > span:first-of-type,
+    #subs_container .sub-title-badge,.sub-title-badge,.subs-name-chip,
+    #settings_modal .settings-panel h3,
+    #settings_modal .settings-panel .modal-section-title) {
+ --text-size:var(--text-style-8-size);
+ --text-weight:var(--text-style-8-weight);
+}
+/* Secondary copy and field labels in settings use shared text style 7 (14/400). */
+:is(#settings_modal .settings-description,
+    #settings_modal .settings-header-description,
+    #settings_modal .settings-footer-version,
+    #settings_modal .settings-panel .setting-label,
+    #settings_modal .settings-panel .settings-backup-card p,
+    #settings_modal .settings-panel .settings-reset-card p,
+    #settings_modal .settings-panel .modal-section-description) {
+ --text-size:var(--text-style-7-size);
+ --text-weight:var(--text-style-7-weight);
+}
+/* Subscription header name and server/group toolbar controls use text style 7 (14/400). */
+:is(#servers_container .sub-title > span:first-of-type,
+    #server_filter + .optiray-select-trigger,
+    #server_sort + .optiray-select-trigger,
+    #mt_group_filter + .optiray-select-trigger,
+    .server-browser-toolbar .server-view-switch button) {
+ --text-size:var(--text-style-7-size);
+ --text-weight:var(--text-style-7-weight);
+}
+/* Outbound headings and subscription header name use shared text style 8 (14/600). */
+:is(:is(#mt_modal,#router_dns_modal) #routing_modal .rt-routing-root > .setting-field:has(.rt-groups) > .setting-label,
+    #servers_container .sub-title > span:first-of-type) {
+ --text-size:var(--text-style-8-size);
+ --text-weight:var(--text-style-8-weight);
+}
+/* The subscription name is moved into this toggle by renderSubscriptionToggle(). */
+#servers_container .sub-header .btn-toggle-collapse .subscription-toggle-name {
+ --text-size:var(--text-style-8-size);
+ --text-weight:var(--text-style-8-weight);
+}
+/* Add subscriptions with the shared blue primary action. */

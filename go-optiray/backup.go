@@ -115,6 +115,9 @@ func (s *Store) restore(payload Object) error {
 			return fmt.Errorf("active core restore must use the application runtime transaction")
 		}
 		next := clone(payload)
+		if err := normalizeRestoredDNS(next); err != nil {
+			return err
+		}
 		if _, exists := next["routing"]; !exists {
 			next["routing"] = d["routing"]
 		}

@@ -1,0 +1,2109 @@
+@layer optiray-appearance;
+@layer optiray-mobile;
+
+@layer optiray-danger, optiray-interactions;
+
+/* Shared background palette. Change --app-background to recolor page and dialogs. */
+:root {
+ --app-background:#FFFFFF;
+ --app-group-background:color-mix(in srgb,var(--app-background) 91%,#26364A);
+ --app-sidebar-background:color-mix(in srgb,var(--app-background) 94%,#26364A);
+}
+[data-theme="dark"] {
+ --app-background:#141414;
+ --app-group-background:color-mix(in srgb,var(--app-background) 88%,#000);
+ --app-sidebar-background:color-mix(in srgb,var(--app-background) 92%,#fff);
+}
+
+
+:root {
+    --ui-control-outline:var(--line);
+    --ui-segment-divider:color-mix(in srgb,var(--ui-control-bg) 88%,var(--ui-control-text));
+    --ui-white-divider:color-mix(in srgb,var(--ui-control-surface) 85%,var(--ui-control-text));
+    --ui-primary-button-bg:#287ec9;
+    --ui-danger-button-bg:#e0474e;
+    --ui-danger-button-hover:#cf3941;
+    --ui-danger-button-active:#c13038;
+    --ui-control-bg:#E7E8EA;
+    --ui-control-hover:#D9DADB;
+    --ui-action-hover:#DCDDDF;
+    --ui-control-text:#202020;
+    --ui-action-text:#2A2A2A;
+    --ui-control-surface:#ffffff;
+    --ui-on-bg:#EAF3ED;
+    --ui-on-hover:#DCE9E2;
+    --ui-on-text:#226B45;
+    --ui-field-line:var(--line);
+    --ui-caption:#737373;
+    --bg: #F3F3F5;
+    --surface: #ffffff;
+    --surface-2: #f6f6f6;
+    --surface-3: #f6f6f6;
+    --line: #e1e3e6;
+    --text: #080808;
+    --text-2: #6b6b6b;
+    --brand: color-mix(in srgb, var(--btn-info-text), transparent 30%);
+    --brand-2: var(--btn-info-text);
+    --danger: #e5484d;
+    --active-bg: #f4fdf6;
+    --btn-overlay: rgba(0,0,0,0);
+    --ping-bg: #ffffff;
+    --btn-set-ping: #f6f6f6;
+    --btn-set-ping-border: var(--btn-info-border);
+    --btn-seting: var(--bg);
+    --btn-seting-border: var(--btn-info-border);
+    --btn-ping-click-srv: #e8eaec;
+    --hr-color: var(--line);
+    --test-color: #f00000;
+    --status-install-text: var(--btn-info-text);
+    --status-noninstall-text: var(--btn-danger-text);
+    --flags-bg: color-mix(in srgb, var(--text), transparent 60%);
+    --btnclc-hover: rgba(0,0,0,0.12);
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+    --r-xl: 20px;
+    --font-base: var(--text-style-1-size);
+    --font-sm: var(--text-style-1-size);
+    --font-xs: var(--text-style-1-size);
+    --font-control: var(--text-style-1-size);
+    --font-heading: var(--text-style-1-size);
+    --font-title: var(--text-style-1-size);
+    --container-max: 1080px;
+    --header-icon: 48px;
+    --btn-radius: 12px;
+    --sh-1: 0 1px 2px rgba(19,19,19,.08), 0 1px 3px rgba(19,19,19,.08);
+    --sh-2: 0 6px 20px -8px rgba(19,19,19,.08), 0 2px 6px rgba(19,19,19,.08);
+    --sh-3: 0 30px 60px -20px rgba(19,19,19,.08);
+    --btn-primary-bg: var(--bg);
+    --btn-primary-text: #188038;
+    --btn-primary-border: color-mix(in srgb, var(--btn-primary-text), transparent 70%);
+    --btn-info-bg: var(--bg);
+    --btn-info-text: #1a73e8;
+    --btn-info-border: color-mix(in srgb, var(--btn-info-text), transparent 70%);
+    --btn-warning-bg: var(--bg);
+    --btn-warning-text: var(--btn-primary-text);
+    --btn-warning-border: var(--btn-primary-border);
+    --btn-danger-bg: var(--bg);
+    --btn-danger-text: #ea4335;
+    --btn-danger-border: color-mix(in srgb, var(--btn-danger-text), transparent 70%);
+    --btn-neutral-bg: var(--bg);
+    --btn-neutral-text: var(--text);
+    --btn-neutral-border: color-mix(in srgb, var(--btn-neutral-text), transparent 80%);
+    --ping-green: #0b7a3e;
+    --ping-green-border: #a7d7b8;
+    --ping-orange: #a16207;
+    --ping-orange-border: #f0d68c;
+    --ping-red: #dc2626;
+    --ping-red-border: #f0a8a8;
+}
+
+[data-theme="dark"] {
+    --ui-control-outline:#2e3033;
+    --ui-primary-button-bg:#165fa4;
+    --ui-danger-button-bg:#b92e35;
+    --ui-danger-button-hover:#aa2830;
+    --ui-danger-button-active:#9b2229;
+    --ui-control-bg:#2b2d30;
+    --ui-control-hover:#373a3e;
+    --ui-action-hover:#373a3e;
+    --ui-control-text:#e0e0e0;
+    --ui-action-text:#e0e0e0;
+    --ui-control-surface:#242629;
+    --ui-on-bg:#20382a;
+    --ui-on-hover:#294633;
+    --ui-on-text:#8bd3a7;
+    --ui-field-line:#2e3033;
+    --ui-caption:#a4a7ab;
+    --bg: #141414;
+    --surface: #141414;
+    --surface-2: #1f1f1f;
+    --surface-3: #202020;
+    --line: #2e3033;
+    --text: #e0e0e0;
+    --text-2: #909090;
+    --brand: color-mix(in srgb, var(--btn-info-text), transparent 30%);
+    --brand-2: var(--btn-info-text);
+    --danger: #e5484d;
+    --active-bg: #0a2e17;
+    --btn-overlay: rgba(0,0,0,0.2);
+    --ping-bg: #141414;
+    --btn-set-ping: #262626;
+    --btn-set-ping-border: var(--btn-info-border);
+    --btn-seting: var(--bg);
+    --btn-seting-border: var(--btn-info-border);
+    --btn-ping-click-srv: #292c2d;
+    --hr-color: var(--line);
+    --test-color: #f00000;
+    --status-install-text: var(--btn-info-text);
+    --status-noninstall-text: var(--btn-danger-text);
+    --flags-bg: color-mix(in srgb, var(--bg), transparent 20%);
+    --btnclc-hover: rgba(255,255,255,0.12);
+    --btn-primary-bg: var(--bg);
+    --btn-primary-text: #21b04c;
+    --btn-primary-border: color-mix(in srgb, var(--btn-primary-text), transparent 60%);
+    --btn-info-bg: var(--bg);
+    --btn-info-text: #468ce8;
+    --btn-info-border: color-mix(in srgb, var(--btn-info-text), transparent 60%);
+    --btn-warning-bg: var(--bg);
+    --btn-warning-text: var(--btn-primary-text);
+    --btn-warning-border: var(--btn-primary-border);
+    --btn-danger-bg: var(--bg);
+    --btn-danger-text: #eb6a5e;
+    --btn-danger-border: color-mix(in srgb, var(--btn-danger-text), transparent 60%);
+    --btn-neutral-bg: var(--bg);
+    --btn-neutral-text: var(--text);
+    --btn-neutral-border: color-mix(in srgb, var(--btn-neutral-text), transparent 80%);
+    --ping-green: #6ee7b7;
+    --ping-green-border: #2e5a42;
+    --ping-orange: #fde68a;
+    --ping-orange-border: #6b4e10;
+    --ping-red: #fca5a5;
+    --ping-red-border: #6b2d2d;
+}
+
+/* ============================================================================
+ * БАЗА — общие стили для всего документа
+ * ========================================================================= */
+/* box-sizing: border-box всем элементам — padding/border включены в width/height.
+   Это стандартный reset, чтобы не считать габариты вручную. */
+* { box-sizing: border-box; }
+
+/* Плавный скролл + защита от авто-увеличения текста на iOS.
+   background-color нужен, чтобы при overflow-скролле не было белых полос. */
+html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
+}
+
+/* Основной контейнер страницы.
+   - max-width: ограничение 1080px, чтобы на широких экранах контент не растягивался.
+   - margin: 0 auto — центрирование.
+   - padding снизу 90px — запас под плавающую кнопку «вверх» + отступ. */
+body {
+    overflow-x: hidden;                            /* запрет горизонтального скролла */
+    font-family:var(--text-font-family);
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 22px 16px 90px;
+    color: var(--text);
+    background-color: var(--bg);
+    font-size:var(--text-size);
+    line-height: 1.5;
+    min-height: 100vh;                             /* всегда занимать весь экран */
+}
+
+/* Общие базовые свойства для полей ввода и кнопок — наследуют шрифт от body */
+input, button, select, textarea {
+    font-family:var(--text-font-family);
+    font-size:var(--text-size);
+    border-radius: var(--r-sm);
+    color: var(--text);
+}
+
+/* Поля ввода и селекты: фон surface, тонкая обводка line */
+input, select, textarea {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    outline: none;                                  /* убираем дефолтный outline */
+    transition: border-color .15s, box-shadow .15s;
+    box-sizing: border-box;
+}
+/* Сброс дефолтной рамки браузера у textarea */
+textarea {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    resize: vertical;
+}
+
+/* Фокус: подсветка цветом brand + мягкое свечение вокруг */
+input:focus, select:focus, textarea:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-info-text), transparent 90%);
+}
+[data-theme="dark"] input:focus, select:focus, textarea:focus {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-info-text), transparent 90%);
+}
+
+/* Горизонтальная линия-разделитель.
+   border-top — тонкая линия; всё остальное нейтрализуем. */
+hr {
+    border: none;
+    border-top: 1px solid var(--hr-color);
+    background: transparent;
+    height: 0;
+    margin: 18px 0 14px;
+    color: transparent;
+}
+
+
+/* ============================================================================
+ * ШАПКА — верхняя строка с заголовком слева и инфо-карточкой справа
+ * ========================================================================= */
+/* Flex-строка: заголовок + карточка статуса. flex-wrap позволяет
+   переносить карточку на новую строку на узких экранах. */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* Правый блок шапки — карточка статуса подключения.
+   margin-left: auto прижимает вправо, если flex-wrap перенёс её на свою строку. */
+.header-right {
+    display: flex;
+    align-items: stretch;
+    gap: 10px;
+    margin-left: auto;
+    max-width: 100%;
+}
+.header-right > .active-status-card { margin-left: 0; }   /* отключаем авто-отступ, он уже есть у родителя */
+
+/* Заголовок «OptiRay Manager N.N.N» + иконка слева */
+.header-title {
+    margin: 0;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.header-title .header-name { display:inline-flex; align-items:baseline; gap:6px; white-space:nowrap; }
+.header-title .header-brand { font-size:var(--text-size); font-weight:var(--text-weight); color:var(--text); }
+.header-title .header-manager { font-size:var(--text-size); font-weight:var(--text-weight); color:var(--text-2); }
+.header-title .header-version {
+ display:inline-flex; align-items:center; justify-content:center;
+ padding:0; border:0; border-radius:0;
+ background:transparent; color:var(--text-2);
+ font-size:12px; font-weight:400; line-height:1.2;
+ font-variant-numeric:tabular-nums; white-space:nowrap; flex-shrink:0;
+}
+
+/* Иконка-логотип перед заголовком.
+   Реализована через ::before + data:image/svg+xml — без внешних файлов. */
+.header-title::before {
+    content: "";
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    /* в data-URI символы # и <> закодированы (%23, %3C, %3E), чтобы не рвать url() */
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f0f0f0' stroke='%23141414' stroke-width='3'/%3E%3Cpath d='M17 27h24' fill='none' stroke='%23141414' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M36 20l7 7-7 7' fill='none' stroke='%23141414' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M47 37H23' fill='none' stroke='%23141414' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M28 30l-7 7 7 7' fill='none' stroke='%23141414' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center center / contain;
+    display: block;
+}
+
+/* Карточка «Подключение: Подписка / Сервер» в правом верхнем углу.
+   inline-flex — чтобы ширина подстраивалась под контент.
+   backdrop-filter: blur — лёгкое размытие фона под карточкой. */
+.active-status-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--bg);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 11px 16px;
+    box-shadow: var(--sh-1);
+    width: auto;
+    max-width: min(440px, 100%);                    /* не шире 440px и не шире экрана */
+}
+[data-theme="dark"] .active-status-card {
+    background: var(--bg);
+    border: 1px solid var(--line);
+}
+
+/* Колонка слева от текста: круг-индикатор + бейдж ядра (Xray/Hysteria) */
+.status-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;                                 /* не сжимать при длинном имени сервера */
+}
+
+/* Круглый индикатор «подключено/отключено».
+   box-shadow работает как «кольцо» вокруг круга (без border), чтобы не влиять на размеры. */
+.status-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    transition: background-color .3s ease, box-shadow .3s ease;
+}
+.status-dot.connected    { background: var(--btn-primary-text); box-shadow: 0 0 0 3px var(--btn-primary-border); }
+.status-dot.disconnected { background: #c53030; box-shadow: 0 0 0 3px rgba(197,48,48,.12); }
+/* В тёмной теме — чуть светлее и мягче, чтобы не «резало» на чёрном */
+[data-theme="dark"] .status-dot.connected    { background: var(--btn-primary-text); box-shadow: 0 0 0 3px var(--btn-primary-border); }
+[data-theme="dark"] .status-dot.disconnected { background: #d05050; box-shadow: 0 0 0 3px rgba(208,80,80,.20); }
+
+/* Бейдж ядра «XRAY» / «HYSTERIA» под точкой статуса */
+.core-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    letter-spacing: .5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+/* Xray — сине-фиолетовый */
+.core-badge.core-xray {
+    background: rgba(79,70,229,.15);
+    color: #3730a3;
+    border: 1px solid rgba(79,70,229,.30);
+}
+/* Hysteria — оранжевый */
+.core-badge.core-hysteria {
+    background: rgba(249,115,22,.15);
+    color: #c2410c;
+    border: 1px solid rgba(249,115,22,.30);
+}
+[data-theme="dark"] .core-badge.core-xray {
+    background: rgba(129,140,248,.22);
+    color: #a5b4fc;
+    border-color: rgba(129,140,248,.45);
+}
+[data-theme="dark"] .core-badge.core-hysteria {
+    background: rgba(251,146,60,.22);
+    color: #fdba74;
+    border-color: rgba(251,146,60,.45);
+}
+
+/* Правая часть карточки — тексты «ПОДКЛЮЧЕНИЕ: …» и имя сервера.
+   min-width: 0 нужен, чтобы работал text-overflow: ellipsis у вложенных span. */
+.active-status-text {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    line-height: 1.25;
+    min-width: 0;
+    max-width: 340px;
+}
+
+/* Мелкая серая подпись «Подключение:» над именем подписки */
+.active-status-caption {
+    font-size:var(--text-size);
+    color: var(--text-2);
+    text-transform: uppercase;
+    font-weight:var(--text-weight);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#active-sub-name { color: var(--text); }            /* имя подписки контрастнее серой подписи */
+
+/* Имя сервера — жирное, чёрное, с обрезкой по ellipsis */
+.active-status-server {
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ============================================================================
+ * КНОПКИ — общие свойства для всех кнопок
+ * ========================================================================= */
+
+/* Базовая кнопка. Используется как самостоятельный класс (.btn)
+   либо как основа для наследников (.btn-add, .btn-connect и т. д.). */
+.btn {
+    padding: 10px 16px;
+    border: 1px solid transparent;                  /* место под обводку, цвет задаёт наследник */
+    border-radius: var(--btn-radius);               /* единый радиус — меняется в токенах */
+    font-weight:var(--text-weight);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;                                       /* расстояние между иконкой и текстом */
+    box-shadow: none;
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+button, .btn { transition: filter .15s ease, transform .1s ease; }
+
+/* --- ЕДИНЫЙ ЭФФЕКТ НАВЕДЕНИЯ ---
+ * Через токен --btnclc-hover: в light затемняет, в dark осветляет.
+ * Реализация: linear-gradient с одинаковыми цветами = сплошная заливка.
+ * Накладывается как background-image ПОВЕРХ background-color,
+ * поэтому базовый цвет любой кнопки (primary/danger/…) сохраняется.
+ */
+button:not(:disabled):hover,
+.btn:not(:disabled):hover,
+.btn-settings-icon:hover,        /* иконочные кнопки шапки (обновить/маршрутизация/настройки) */
+.btn-toggle-subs:hover,          /* «▼ Подписки: N» */
+.btn-toggle-collapse:hover,      /* «▼ Свернуть» в шапке подписки */
+.btn-sub-fav-ping:hover,         /* ping-кнопки в блоке подписки */
+.btn-sub-tcppool:hover,
+.btn-sub-ping:hover,
+.btn-sub-stop:hover,
+.btn-scroll-top:hover,           /* круглая кнопка «вверх» */
+.btn-test-float:hover,           /* круглая кнопка «Тест» */
+.modal-close:hover,              /* ✕ закрыть модалку */
+.theme-toggle-btn:hover,         /* ◐ переключить тему */
+.fav-btn:hover,                  /* ♥ в карточке сервера */
+.dice-btn:hover,                 /* 🎲 случайный цвет подписки */
+.del-btn:hover,                  /* ✕ удалить подписку */
+.ping-badge:hover {              /* ping-бейдж в карточке сервера */
+    background-image: linear-gradient(var(--btnclc-hover), var(--btnclc-hover));
+}
+
+/* Клик — кнопка слегка сжимается */
+button:not(:disabled):active,
+.btn:not(:disabled):active { transform: scale(.97); }
+
+/* Заблокированная кнопка — полупрозрачная, курсор «нельзя» */
+button:disabled { filter: opacity(.6); cursor: not-allowed; }
+
+
+/* --- Ролевые кнопки (используют var(--btn-<role>-*)) --- */
+
+/* «+ Добавить подписку» использует голубое оформление кнопок установки. */
+.btn-add {
+    background: var(--btn-info-bg);
+    color:      var(--btn-info-text);
+    border:     1px solid var(--btn-info-border);
+}
+
+.modal-footer-save {
+    background: var(--btn-info-bg);
+    color:      var(--btn-info-text);
+    border:     1px solid var(--btn-info-border);
+}
+
+/* «  КНОПКА  ● Подключено» — бейдж вместо кнопки у активного сервера.
+   Наследует primary-цвета, чтобы «подключено» и «подключить» были семантически парными. */
+.badge-connected {
+    background: color-mix(in srgb, var(--btn-primary-text), transparent 70%)  !important;
+    color:      color-mix(in srgb, var(--text), transparent 0%)  !important;
+    border:     0px solid color-mix(in srgb, var(--btn-primary-text), transparent 75%)  !important;
+    font-weight:var(--text-weight);
+    text-align: center;
+    padding: 10px;
+    border-radius: var(--r-md);
+}
+[data-theme="dark"] .badge-connected {
+    background: color-mix(in srgb, var(--btn-primary-text), transparent 70%)  !important;
+    color: color-mix(in srgb, var(--text), transparent 0%)  !important;
+    border-color: 0px solid color-mix(in srgb, var(--btn-primary-text), transparent 75%)  !important;
+}
+
+/* Info: «Подключить» — бирюзовая, на всю ширину карточки */
+.btn-connect {
+    background: var(--btn-info-bg);
+    color:      var(--btn-info-text);
+    border:     1px solid var(--btn-info-border);
+    border-radius: var(--r-md);
+    padding: 11px;
+    width: 100%;
+    cursor: pointer;
+    font-weight:var(--text-weight);
+    transition: filter .15s ease, transform .1s ease;
+}
+
+/* Warning: «Автовыбор» в шапке подписки */
+.btn-auto-select {
+    background: var(--btn-warning-bg);
+    color:      var(--btn-warning-text);
+    border:     1px solid var(--btn-warning-border);
+    padding: 7px 14px;
+    font-weight:var(--text-weight);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    margin: 0;
+    box-shadow: none;
+    transition: filter .15s ease, transform .1s ease;
+    white-space: nowrap;
+    flex-shrink: 0;                                 /* не сжимать при длинном имени подписки */
+}
+.btn-auto-select:active:not(:disabled) { transform: scale(.97); }
+/* Автовыбор в процессе работы: серый «ожидающий», белый текст */
+.btn-auto-select:disabled {
+    color: var(--btn-warning-text) !important;
+    filter: opacity(.75);
+    cursor: wait;
+}
+
+/* Danger: «Удалить ядро», «Сброс по умолчанию» — красные */
+.core-btn-remove,
+.backup-btn-reset {
+    background: var(--btn-danger-bg);
+    box-shadow: none;
+    color:      var(--btn-danger-text);
+    border:     1px solid var(--btn-danger-border)  !important;
+}
+
+/* Кнопки «Установить» (Xray/Hysteria) и «Записать» HWID — бирюзовые как info */
+.core-btn-install,
+.hwid-btn-save {
+    background: var(--btn-info-bg);
+    box-shadow: none;
+    color:      var(--btn-info-text);
+    border:     1px solid var(--btn-info-border)  !important;
+}
+[data-theme="dark"] .core-btn-install,
+[data-theme="dark"] .hwid-btn-save {
+    background: var(--btn-info-bg);
+    box-shadow: none;
+    color:      var(--btn-info-text);
+    border-color: var(--btn-info-border)  !important;
+}
+
+/* «Сгенерировать» HWID — та же бирюзовая семья */
+.hwid-btn-gen {
+    background: var(--btn-primary-bg);
+    box-shadow: none;
+    color: var(--btn-primary-text);
+    border: 1px solid var(--btn-primary-border);
+}
+[data-theme="dark"] .hwid-btn-gen {
+    background: var(--btn-primary-bg);
+    box-shadow: none;
+    color: var(--btn-primary-text);
+    border: 1px solid var(--btn-primary-border);
+}
+
+/* «Восстановить бэкап» — тоже бирюзовая */
+.backup-btn-restore {
+    background: var(--btn-primary-bg);
+    color:      var(--btn-primary-text);
+    border:     1px solid var(--btn-primary-border);
+    cursor: pointer;
+    margin: 0;
+}
+[data-theme="dark"] .backup-btn-restore {
+    background: var(--btn-primary-bg);
+    color:      var(--btn-primary-text);
+    border-color: var(--btn-primary-border);
+}
+
+
+/* --- Иконочные кнопки в шапке (обновить / маршрутизация / настройки) --- */
+/* Квадратные кнопки фиксированного размера с SVG-иконкой внутри.
+   Ширина/высота берутся из токена --header-icon. */
+.btn-settings-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--header-icon);
+    min-width: var(--header-icon);
+    height: var(--header-icon);
+    min-height: var(--header-icon);
+    max-height: var(--header-icon);
+    align-self: center;
+    flex: 0 0 auto;
+    background: var(--btn-seting);
+    color:      var(--btn-info-text);
+    border:     1px solid var(--btn-seting-border);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    box-shadow: none;                               /* плоский стиль, без тени */
+    padding: 0;
+    transition: filter .15s ease, transform .1s ease, box-shadow .2s;
+}
+.btn-settings-icon:active { transform: scale(.96); }
+
+
+/* ============================================================================
+ * PING-КНОПКИ
+ * - Названия (FAV / TCP / HTTP / Стоп) → цвет var(--text)
+ * - Иконки (SVG внутри)                → цвет var(--text-2)
+ * - Заголовок «PING» (в блоке подписки) → var(--text-2)
+ * ========================================================================= */
+
+/* --- PING-кнопки (глобальные, в шапке «Доступные серверы») ---
+   Фон серый, цвет текста — основной. Раньше тексты были цветными,
+   но после редизайна акценты убраны. */
+.btn-pingfav, .btn-pingtcp, .btn-pingall, .btn-stop {
+    background: var(--btn-set-ping);
+    border: 1px solid var(--btn-set-ping-border);
+    box-shadow: none;
+    font-size:var(--text-size);
+    color: var(--text);
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+[data-theme="dark"] .btn-pingfav {
+    border: 1px solid var(--btn-set-ping-border);
+}
+[data-theme="dark"] .btn-pingtcp {
+    border: 1px solid var(--btn-set-ping-border);
+}
+[data-theme="dark"] .btn-pingall {
+    border: 1px solid var(--btn-set-ping-border);
+}
+[data-theme="dark"] .btn-stop {
+    border: 1px solid var(--btn-set-ping-border);
+}
+
+/* --- PING-кнопки в блоке подписки (тот же вид, но скруглённые «пилюлей») --- */
+.btn-sub-fav-ping, .btn-sub-tcppool, .btn-sub-ping, .btn-sub-stop {
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    padding: 6px 10px;
+    border-radius: 999px;                           /* pill-форма */
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--btn-set-ping);
+    border: 1px solid var(--btn-set-ping-border);
+    color: var(--text);
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+
+/* --- Иконки внутри PING-кнопок → var(--text-2) ---
+   Иконки не наследуют цвет текста (у SVG свой color), поэтому задаём отдельно.
+   В итоге: название тёмное, иконка серая. */
+.btn-sub-fav-ping svg, .btn-sub-tcppool svg, .btn-sub-ping svg, .btn-sub-stop svg,
+.btn-pingfav svg, .btn-pingtcp svg, .btn-pingall svg, .btn-stop svg {
+    display: block;
+    flex-shrink: 0;
+    color: var(--text-2);
+}
+
+
+/* --- Кнопки управления ядрами (Xray / Hysteria) --- */
+.core-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.core-select { flex: 1; min-width: 140px; padding: 6px 10px; }
+.core-buttons { display: flex; gap: 8px; flex-wrap: wrap; }
+.core-btn {
+    font-size:var(--text-size);
+    padding: 6px 12px;
+    font-weight:var(--text-weight);
+    white-space: nowrap;
+    border: 1px solid transparent;
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+
+
+/* --- HWID-кнопки («Сгенерировать» / «Записать») --- */
+.hwid-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.hwid-btn {
+    font-size:var(--text-size);
+    padding: 6px 10px;
+    box-shadow: none;
+    font-weight:var(--text-weight);
+    white-space: nowrap;
+    cursor: pointer;
+    justify-content: center;
+    border: 1px solid var(--btn-primary-border);
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+.hwid-btn:disabled { filter: opacity(.7); cursor: wait; }   /* «Запись...» */
+
+
+/* --- Кнопки бэкапа («Скачать» / «Восстановить» / «Сброс») --- */
+.backup-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+.backup-btns-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.backup-btn {
+    font-size:var(--text-size);
+    padding: 6px 10px;
+    font-weight:var(--text-weight);
+    justify-content: center;
+    border: 1px solid transparent;
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+/* «Скачать бэкап» — нейтральная серая.
+   Через :not() отсекаем два особых класса, у которых свои цвета. */
+button.backup-btn:not(.backup-btn-restore):not(.backup-btn-reset) {
+    background: var(--btn-neutral-bg);
+    color:      var(--btn-neutral-text);
+    border:     1px solid var(--btn-neutral-border);
+}
+.backup-reset-row { margin-top: 8px; }
+
+
+/* --- Модалка: нижние кнопки (Отмена / Сохранить) --- */
+.modal-footer-btns {
+    display: flex;
+    justify-content: flex-end;                      /* кнопки в правом нижнем углу */
+    gap: 8px;
+    margin-top: 20px;
+}
+.modal-footer-btn {
+    font-size:var(--text-size);
+    padding: 10px 16px;
+    border: none;
+    font-weight:var(--text-weight);
+    justify-content: center;
+}
+/* «Отмена» — нейтральная */
+.modal-footer-cancel {
+    background: var(--btn-neutral-bg);
+    box-shadow: none;
+    color:      var(--btn-neutral-text);
+    border:     1px solid var(--btn-neutral-border);
+}
+
+
+/* --- Кнопка «вверх» (scroll-to-top) ---
+   Круглая, фиксированная в правом нижнем углу.
+   По умолчанию скрыта (opacity: 0, visibility: hidden), включается через .visible. */
+.btn-scroll-top {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--btn-neutral-bg);
+    color:      var(--btn-neutral-text);
+    border:     1px solid var(--btn-neutral-border);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: background .15s ease, opacity .2s ease;
+    z-index: 100;
+}
+.btn-scroll-top.visible { opacity: .95; visibility: visible; }
+
+/* --- Плавающая кнопка «Тест» — слева от кнопки «Вверх» ---
+   Идентична по размеру и форме .btn-scroll-top, отступ справа = 24+46+14 = 84px. */
+.btn-test-float {
+    position: fixed;
+    bottom: 24px;
+    right: 84px;                                    /* 24 + 46 + 14 */
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: var(--btn-neutral-bg);
+    color:      var(--btn-neutral-text);
+    border:     1px solid var(--btn-neutral-border);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transition: background .15s ease, opacity .2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    box-shadow: var(--sh-1);
+    z-index: 100;
+}
+.btn-test-float.visible { opacity: .95; visibility: visible; }
+.btn-test-float svg { display: block; }
+
+
+/* ============================================================================
+ * СВОРАЧИВАЕМЫЙ БЛОК ПОДПИСОК — заголовок «▼ Подписки: N» + чипы
+ * ========================================================================= */
+.subs-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+/* Кнопка-переключатель «▼ Подписки: N».
+   Прозрачный фон, чтобы выглядела как обычный текст + стрелка. */
+.btn-toggle-subs {
+    background: transparent;
+    border: none;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    cursor: pointer;
+    padding: 6px 4px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+    margin-bottom: 8px;
+    border-radius: var(--r-sm);
+    transition: background .15s;
+}
+.subs-header-row .btn-toggle-subs { margin-bottom: 0; }     /* отступ уже есть у родителя */
+
+/* Стрелка ▼ / ▶ перед словом «Подписки» */
+#subs_arrow {
+    display: inline-block;
+    width: 14px;                                    /* фиксированная ширина — заголовок не «дёргается» */
+    text-align: center;
+    font-size:var(--text-size);
+    color: var(--text-2);
+    transition: transform .15s;
+}
+
+/* Бейдж с числом подписок: «Подписки: (3)» */
+#subs_count_badge {
+    font-size:var(--text-size);
+    color: var(--text-2);
+    font-weight:var(--text-weight);
+    background: rgba(19,26,42,.05);
+    padding: 1px 9px;
+    border-radius: 999px;
+}
+[data-theme="dark"] #subs_count_badge { background: rgba(255,255,255,.1); }
+
+/* Правый блок шапки подписок: иконочные кнопки «обновить», «маршрутизация», «настройки» */
+.subs-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+}
+/* Уменьшенный размер иконочных кнопок, чтобы влезали в одну строку с заголовком */
+.subs-header-actions .btn-settings-icon {
+    width: 41px;
+    min-width: 41px;
+    height: 41px;
+    min-height: 41px;
+    max-height: 41px;
+    text-decoration: none;                          /* для <a>-кнопки «Маршрутизация» */
+    box-sizing: border-box;
+}
+.subs-header-actions .btn-settings-icon.btn-refresh-icon { width: 50px; min-width: 50px; }  /* «Обновить» чуть шире */
+
+/* Чипы подписок (свёрнутый вид): каждая подписка — пилюля с точкой цвета и именем */
+.subs-names { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0 12px; }
+.subs-name-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    border: 1px solid;                              /* цвет границы подставляет inline-стиль из app.py */
+    color: var(--text);
+    line-height: 1.3;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-shadow: var(--sh-1);
+}
+
+/* Точка цвета подписки внутри чипа. Цвет — inline из app.py */
+.subs-name-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+
+/* ============================================================================
+ * СТРОКИ ВВОДА ПОДПИСОК (развёрнутый вид)
+ * ========================================================================= */
+/* Вертикальный столбик: одна строка = одна подписка */
+#subs_container { display: flex; flex-direction: column; gap: 10px; }
+
+/* Строка подписки: [⠿ ручка] [имя] [URL-инпут] [🎲] [HWID] [✕].
+   Фон и цветную рамку подставляет inline-стиль из app.py (цвет подписки).
+   position: relative — чтобы input[type=color] можно было абсолютно
+   позиционировать ровно на левом бордере (см. .color-btn ниже). */
+.sub-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 11px 12px;
+    border-radius: var(--r-lg);
+    flex-wrap: wrap;                                /* на узком экране элементы переносятся */
+    backdrop-filter: blur(10px);
+    box-shadow: var(--sh-1);
+    transition: box-shadow .2s;
+    position: relative;                             /* ← точка отсчёта для .color-btn */
+}
+.sub-row:hover { box-shadow: var(--sh-2); }         /* легкий «подъём» при наведении */
+.sub-row.dragging { opacity: .5; border-style: dashed; }    /* состояние перетаскивания */
+
+/* Левая часть строки: ручка, имя, URL-инпут */
+.sub-row-inputs { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 280px; }
+
+/* Ручка перетаскивания ⠿ */
+.drag-handle {
+    font-size:var(--text-size);
+    color: #b3bdd1;
+    cursor: grab;
+    padding: 6px 12px 6px 4px;
+    touch-action: none;                             /* отключаем скролл на touch — важно для drag */
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+[data-theme="dark"] .drag-handle { color: #4b5563; }
+
+/* Имя подписки (бейдж) внутри строки */
+.sub-title-badge {
+    min-width: 120px;
+    max-width: 220px;
+    font-weight:var(--text-weight);
+    font-size:var(--text-size);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* URL-инпут подписки — растягивается на свободное место */
+.sub-url-input { flex: 1; min-width: 140px; padding: 6px 10px; }
+
+/* ============================================================================
+ * ПРАВАЯ ГРУППА КОНТРОЛОВ СТРОКИ ПОДПИСКИ
+ * ========================================================================= */
+.sub-row-controls {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+/* Все прямые дети — строго flex-элементы без сюрпризов */
+.sub-row-controls > * {
+    order: 0 !important;
+    align-self: center !important;
+    float: none !important;
+    clear: none !important;
+    position: static !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* ============================================================================
+ * ОБЁРТКА [color + dice].
+ * Раньше была причиной, почему color и dice вставали в столбик.
+ * Теперь .color-btn вынут из потока (position: absolute, см. ниже),
+ * поэтому группа содержит только кнопку 🎲 и остаётся обычной flex-строкой.
+ * position: static — группа НЕ должна быть containing block'ом для .color-btn,
+ * чтобы абсолютное позиционирование шло относительно .sub-row.
+ * ========================================================================= */
+.color-picker-group {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 8px !important;
+    flex: 0 0 auto !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: static !important;                    /* containing block = .sub-row */
+}
+
+/* ----------------------------------------------------------------------------
+ * Кнопка выбора цвета — ВСТРОЕНА В ЛЕВЫЙ БОРДЕР СТРОКИ ПОДПИСКИ.
+ *
+ * Идея:
+ *   - абсолютно позиционируем относительно .sub-row (у него position: relative);
+ *   - смещаем на ширину border-left (8px) влево за padding-edge,
+ *     т.к. абсолютный containing block — это padding-box, а не border-box;
+ *   - по вертикали растягиваем на весь бордер с небольшим выходом за границы
+ *     (top/bottom = -2px = толщина верхнего/нижнего бордера);
+ *   - width = ширина бордера (8px);
+ *   - opacity: 0 — input полностью невидим, виден только сам бордер;
+ *   - cursor: pointer — клик по бордеру открывает системный color picker;
+ *   - при выборе цвета JS меняет border-left через changeSubColor().
+ *
+ * Значения 8px и 2px синхронизированы с inline-стилем .sub-row из app.py
+ * (border-left:2px solid …; border:2px solid …).
+ * -------------------------------------------------------------------------- */
+.color-btn {
+    position: absolute !important;
+    top: -2px !important;                            /* = border-top-width */
+    bottom: -2px !important;                         /* = border-bottom-width */
+    left: -17px !important;                           /* = border-left-width */
+    right: auto !important;
+    width: 8px !important;                           /* = border-left-width */
+    height: auto !important;
+    min-width: 16px !important;
+    max-width: 8px !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    /* левые углы скруглены под border-radius строки; правые — прямые */
+    border-radius: var(--r-lg) 0 0 var(--r-lg) !important;
+    background: transparent !important;
+    opacity: 0 !important;                           /* невидим: виден бордер под ним */
+    cursor: pointer !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    overflow: hidden !important;
+    z-index: 5 !important;                           /* над бордером */
+    /* сброс дефолтного свечения при фокусе — оно бы «просвечивало» сквозь opacity */
+    box-shadow: none !important;
+    outline: none !important;
+}
+/* Убираем внутренние отступы у нативного свотча Chromium — иначе он «ужимает» цвет */
+.color-btn::-webkit-color-swatch-wrapper { padding: 0 !important; }
+.color-btn::-webkit-color-swatch { border: none !important; }
+.color-btn::-moz-color-swatch { border: none !important; }
+
+/* Кнопка 🎲 — случайный цвет из палитры */
+.dice-btn {
+    opacity: 1 !important;
+    mix-blend-mode: normal !important;
+    display: flex !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    background:
+        linear-gradient(
+            to bottom,
+            rgba(255,   0,   0, .16)  0%,     /* красный   */
+            rgba(255, 127,   0, .16) 16.6%,   /* оранжевый */
+            rgba(255, 255,   0, .16) 33.3%,   /* жёлтый    */
+            rgba(  0, 200,   0, .16) 50%,     /* зелёный   */
+            rgba(  0, 128, 255, .16) 66.6%,   /* голубой   */
+            rgba( 75,   0, 130, .16) 83.3%,   /* синий     */
+            rgba(148,   0, 211, .16) 100%     /* фиолетовый*/
+        ) !important;
+    border: 1px solid var(--btn-info-border);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    flex: 0 0 36px !important;
+}
+[data-theme="dark"] .dice-btn { background: var(--btn-info-bg); border: 1px solid var(--btn-info-border); }
+
+/* Лейбл с чекбоксом HWID — «HWID» */
+.hwid-label {
+    display: flex !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 10px !important;
+    margin: 0 !important;
+    font-size:var(--text-size);
+    background: var(--btn-info-bg);
+    border: 1px solid var(--btn-info-border);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    flex: 0 0 auto !important;
+    white-space: nowrap;
+}
+[data-theme="dark"] .hwid-label { background: var(--btn-info-bg); border: 1px solid var(--btn-info-border); }
+
+/* Кнопка ✕ удаления подписки — нейтральная с красным акцентом */
+.del-btn {
+    display: flex !important;
+    width: 36px !important;
+    min-width: 36px !important;
+    max-width: 36px !important;
+    height: 36px !important;
+    min-height: 36px !important;
+    max-height: 36px !important;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--btn-danger-bg);
+    color: var(--btn-danger-text);
+    border: 1px solid var(--btn-danger-border);
+    border-radius: var(--r-md);
+    cursor: pointer;
+    flex: 0 0 36px !important;
+}
+[data-theme="dark"] .del-btn { border-color: var(--btn-danger-border); color: var(--btn-danger-text); }
+
+
+/* ============================================================================
+ * БЛОК ПОДПИСКИ («Доступные серверы»)
+ * ========================================================================= */
+/* Обёртка одной подписки: [заголовок с кнопками] [grid с серверами].
+   Фон/цветную рамку подставляет inline-стиль из app.py (цвет подписки). */
+.sub-section {
+    border-radius: var(--r-xl);
+    padding: 18px;
+    margin-bottom: 22px;
+    box-shadow: var(--sh-1);
+    backdrop-filter: blur(10px);
+}
+
+/* Шапка подписки: [▼ Свернуть + Имя + (N серв.)] [Автовыбор + PING-блок] */
+.sub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Левая часть: имя подписки + счётчик + бейдж HWID */
+.sub-title {
+    font-weight:var(--text-weight);
+    font-size:var(--text-size);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Бейдж «(4 серв.)» */
+.sub-count {
+    font-size:var(--text-size);
+    color: var(--text-2);
+    background: rgba(19,26,42,.05);
+    padding: 2px 8px;
+    border-radius: 999px;
+}
+[data-theme="dark"] .sub-count { background: rgba(255,255,255,.1); }
+
+/* Бейдж «HWID ON» рядом с именем подписки */
+.hwid-badge {
+    font-size:var(--text-size);
+    background: rgba(79,70,229,.1);
+    color: var(--brand);
+    padding: 3px 8px;
+    border-radius: 999px;
+}
+[data-theme="dark"] .hwid-badge { background: rgba(99,102,241,.2); color: #818cf8; }
+
+/* Правая часть: «Автовыбор» + блок PING */
+.sub-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Кнопка «▼ Свернуть» / «▶ Развернуть» в шапке подписки */
+.btn-toggle-collapse {
+    background: var(--btn-set-ping);
+    border: 1px solid var(--btn-info-border);
+    color: var(--text-2);
+    padding: 5px 10px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    border-radius: 999px;
+    cursor: pointer;
+}
+[data-theme="dark"] .btn-toggle-collapse { background: var(--btn-set-ping); color: var(--text-2); border: 1px solid var(--btn-info-border); }
+
+/* === Кнопка «Тест» рядом с названием подписки — открывает заданный URL в новой вкладке ===
+   Располагается ПОСЛЕ бейджа «HWID ON» (порядок задаётся в app.py через порядок тегов). */
+.btn-test-site {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    border-radius: 999px;
+    background: var(--btn-set-ping);
+    border: 1px solid var(--btn-info-border);
+    color: var(--text);
+    text-decoration: none;
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 1.3;
+    transition: filter .15s ease, transform .1s ease, background .15s ease;
+}
+.btn-test-site svg { display: block; color: var(--text-2); flex-shrink: 0; }
+.btn-test-site:hover { filter: brightness(0.95); }
+.btn-test-site:active { transform: scale(.97); }
+[data-theme="dark"] .btn-test-site {
+    background: var(--btn-set-ping);
+    border: 1px solid var(--btn-info-border);
+    color: var(--text);
+}
+[data-theme="dark"] .btn-test-site:hover { filter: brightness(1.15); }
+
+/* Свёрнутая подписка: видны только избранные и активный сервер.
+   Остальные карточки скрываем через display: none !important. */
+.sub-section.collapsed .server-card[data-fav="0"]:not([data-active="1"]) { display: none !important; }
+
+/* Блок PING — обёртка вокруг 4 ping-кнопок в шапке подписки */
+.ping-block {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    align-items: stretch;
+    padding: 8px 10px 9px;
+    border-radius: var(--r-lg); /* var(--r-lg) */
+    border: 1px solid var(--line);
+    background: var(--ping-bg);
+    box-shadow: none;
+}
+
+/* Заголовок «PING» над кнопками */
+.ping-block-title {
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    text-transform: uppercase;
+    letter-spacing: .8px;
+    color: var(--text);
+    text-align: center;
+    line-height: 1;
+}
+
+/* Индикатор прогресса пинга в блоке PING.
+   Скрыт по умолчанию, показывается через .active во время замера.
+   После завершения (100%) прячется через 5 секунд (логика в JS). */
+.ping-progress {
+    display: none;
+    margin-left: 14px;
+    margin-top: -6px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    color: var(--btn-info-text);
+    letter-spacing: .3px;
+    vertical-align: middle;
+}
+.ping-progress.active { display: inline-block; }
+
+/* Ряд ping-кнопок внутри блока — выравнивание по правому краю */
+.ping-block-buttons {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+}
+[data-theme="dark"] .ping-block {
+    background: var(--ping-bg);
+    border: 1px solid var(--line);
+}
+
+
+/* ============================================================================
+ * КАРТОЧКИ СЕРВЕРОВ
+ * ========================================================================= */
+/* Сетка карточек: автоматически считает количество колонок.
+   220px — минимальная ширина карточки, дальше браузер сам распределяет. */
+.server-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+/* Карточка одного сервера: [♥ имя + ping-бейдж] [транспорт] [кнопка] */
+.server-card {
+    border-radius: var(--r-lg);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: var(--sh-1);
+    position: relative;
+    border: 1px solid color-mix(in srgb, var(--text), transparent 80%);
+    background: var(--surface);
+    transition: background .2s, border-color .2s;
+}
+/* Активная (подключенная) карточка — зелёная рамка + светло-зелёный фон */
+.server-card.active-card { border-color: color-mix(in srgb, var(--btn-primary-text), transparent 30%); background: color-mix(in srgb, var(--btn-primary-text), transparent 94%); }
+
+/* Имя сервера в карточке */
+.server-name {
+    font-weight:var(--text-weight);
+    font-size:var(--text-size);
+    word-break: break-word;                         /* длинные имена переносятся */
+    line-height: 1.3;
+}
+
+/* Флаг страны перед именем сервера.
+   Эмодзи-регионалки (🇷🇺, 🇩🇪, ...) корректно рендерятся на Linux/Android/iOS/macOS;
+   на Windows отображаются как буквенный код — это ограничение ОС, не баг. */
+.srv-flag {
+    display: inline-block;
+    vertical-align: middle;
+    flex-shrink: 0;
+    border: 0px solid var(--flags-bg);
+    border-radius: 2px;
+    box-shadow: 0 0 0 1px var(--flags-bg);
+    object-fit: cover;
+}
+[data-theme="dark"] .srv-flag { box-shadow: 0 0 0 1px var(--flags-bg); }
+
+/* Подзаголовок: «VLESS / TCP / REALITY / URI» — моноширинный, мелкий */
+.server-subtitle {
+    font-size:var(--text-size);
+    font-family:var(--text-font-family);
+    color: var(--text-2);
+    margin-top: 6px;
+    padding-left: 30px;                             /* выравнивание под именем, в обход ♥ */
+    letter-spacing: .4px;
+    font-weight:var(--text-weight);
+}
+
+/* Кнопка ♥ (избранное) в левом верхнем углу карточки */
+.fav-btn {
+    background: transparent;
+    border: none;
+    color: #b6c0d4;                                 /* пустое сердце — приглушённое */
+    cursor: pointer;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+.fav-btn svg { display: block; }
+.fav-btn.active { color: var(--danger); }           /* активное — красное */
+
+/* Ping-бейдж в карточке сервера. Кликается для одиночного пинга.
+   Начальное состояние — серый фон, серый текст, значение «-- ms». */
+.ping-badge {
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    color: var(--text-2);
+    border: 1px solid var(--btn-neutral-border);
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--btn-ping-click-srv);
+    cursor: pointer;
+    transition: color .2s, border-color .2s;
+}
+
+/* Цветовые состояния ping-бейджа по скорости:
+   <400ms  → зелёный  (быстро)
+   <800ms  → оранжевый (средне)
+   ≥800ms  → красный   (медленно) + состояние «dead» */
+.ping-green {
+    background: var(--btn-set-ping) !important;
+    border-color: var(--ping-green-border) !important;
+    color: var(--ping-green) !important;
+    font-weight:var(--text-weight) !important;
+}
+.ping-orange {
+    background: var(--btn-set-ping) !important;
+    border-color: var(--ping-orange-border) !important;
+    color: var(--ping-orange) !important;
+    font-weight:var(--text-weight) !important;
+}
+.ping-red {
+    background: var(--btn-set-ping) !important;
+    border-color: var(--ping-red-border) !important;
+    color: var(--ping-red) !important;
+    font-weight:var(--text-weight) !important;
+}
+
+/* Бейдж «⚠ Требует отдельное ядро» для неподдерживаемых протоколов */
+.badge-unsupported {
+    background: var(--btn-ping-click-srv);
+    color: #c2570c;
+    border: 1px solid #fde0c0;
+    font-size:var(--text-size);
+    padding: 7px 10px;
+    border-radius: var(--r-md);
+    text-align: center;
+}
+[data-theme="dark"] .badge-unsupported { background: #78350f; border-color: #9e6814; color: #fde68a; }
+
+
+/* ============================================================================
+ * БЕЙДЖИ ТРАНСПОРТА (grpc / hysteria) в подзаголовке карточки
+ * ========================================================================= */
+.tr-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    letter-spacing: .5px;
+    line-height: 1.4;
+    vertical-align: middle;
+}
+/* «GRPC» — фиолетовый */
+.badge-tr-grpc {
+    background: rgba(139,92,246,.15);
+    color: #6d28d9;
+    border: 1px solid rgba(139,92,246,.30);
+}
+/* «HYSTERIA» — оранжевый */
+.badge-tr-hysteria {
+    background: rgba(249,115,22,.15);
+    color: #c2410c;
+    border: 1px solid rgba(249,115,22,.30);
+}
+[data-theme="dark"] .badge-tr-grpc {
+    background: rgba(167,139,250,.22);
+    color: #c4b5fd;
+    border-color: rgba(167,139,250,.45);
+}
+[data-theme="dark"] .badge-tr-hysteria {
+    background: rgba(251,146,60,.22);
+    color: #fdba74;
+    border-color: rgba(251,146,60,.45);
+}
+
+
+/* ============================================================================
+ * МОДАЛКА НАСТРОЕК
+ * ========================================================================= */
+/* Оверлей: тёмный фон с blur, скрыт по умолчанию (display: none).
+   Открывается через JS: style.display = 'flex'. */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;                                       /* top/right/bottom/left: 0 */
+    background: rgba(12,17,29,.55);
+    backdrop-filter: blur(6px);
+    z-index: 1000;                                  /* выше основного контента, ниже update_overlay */
+    align-items: center;
+    justify-content: center;
+    padding: 50px 16px;
+}
+
+/* Содержимое модалки: карточка с прокруткой.
+   max-height = viewport − 100px, чтобы никогда не вылезать за экран. */
+.modal-content {
+    background: var(--bg);
+    border-radius: var(--r-xl);
+    width: 100%;
+    max-width: min(620px, calc(100vw - 32px));
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    padding: 16px 20px;
+    box-shadow: var(--sh-3);
+    border: 1px solid var(--line);
+}
+[data-theme="dark"] .modal-content { background: var(--bg); border-color: var(--line); }
+
+/* Шапка модалки: «Настройки OptiRay» + кнопки темы и закрытия */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* Кнопка ✕ закрытия модалки */
+.modal-close {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+/* ==== Общий заголовок модалки (единый стиль) ==== */
+.modal-header .modal-title {
+    margin: 0;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    color: var(--text);
+    line-height: 1.3;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+/* ==== Paste group / Bulk rules: единый стиль с mt_modal ==== */
+#paste_group_modal .modal-content,
+#bulk_rules_modal .modal-content {
+    padding: 0;
+    max-width: min(560px, calc(100vw - 32px));
+}
+#paste_group_modal .modal-header,
+#bulk_rules_modal .modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    padding: 14px 20px 12px;
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--r-xl) var(--r-xl) 0 0;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: nowrap;
+}
+#paste_group_modal .modal-header .modal-title,
+#bulk_rules_modal .modal-header .modal-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+#paste_group_modal .modal-header .modal-close,
+#bulk_rules_modal .modal-header .modal-close {
+    flex: 0 0 auto;
+}
+
+/* Содержимое: единые отступы слева/справа как в шапке */
+#paste_group_modal .modal-content > .setting-field,
+#bulk_rules_modal .modal-content > .setting-field {
+    padding: 14px 20px 0;
+    margin: 0;
+    gap: 8px;
+}
+#paste_group_modal .modal-content > .modal-footer-btns,
+#bulk_rules_modal .modal-content > .modal-footer-btns {
+    padding: 14px 20px 20px;
+    margin: 0;
+}
+
+/* Textarea — крупнее, моноширинный, с нормальным паддингом */
+#paste_group_modal textarea.setting-input,
+#bulk_rules_modal textarea.setting-input {
+    width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box;
+    font-family:var(--text-font-family);
+    font-size:var(--text-size);
+    line-height: 1.5;
+    padding: 10px 12px;
+    min-height: 200px;
+    resize: vertical;
+    white-space: pre;
+    flex: none !important;
+    align-self: stretch !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: var(--r-sm) !important;
+    color: var(--text);
+    outline: none !important;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+#paste_group_modal textarea.setting-input:focus,
+#bulk_rules_modal textarea.setting-input:focus {
+    border-color: var(--brand) !important;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-info-text), transparent 90%) !important;
+}
+[data-theme="dark"] #paste_group_modal textarea.setting-input,
+[data-theme="dark"] #bulk_rules_modal textarea.setting-input {
+    background: var(--surface) !important;
+    border-color: var(--line) !important;
+    color: var(--text);
+}
+#paste_group_modal textarea.setting-input::placeholder,
+#bulk_rules_modal textarea.setting-input::placeholder {
+    color: var(--text-2);
+    opacity: .45;
+    font-style: italic;
+}
+
+/* Подсказки под полем и вводный текст — единый ритм */
+#paste_group_modal .setting-field > div:first-child,
+#bulk_rules_modal .setting-field > div:first-child {
+    font-size:var(--text-size);
+    color: var(--text-2);
+    line-height: 1.45;
+    margin-bottom: 4px;
+}
+#paste_group_modal #paste_group_hint,
+#bulk_rules_modal #bulk_rules_hint {
+    font-size:var(--text-size);
+    color: var(--text-2);
+    margin-top: 4px;
+    min-height: 1.3em;
+}
+
+/* Мобильный */
+@media (max-width: 640px) {
+    #paste_group_modal .modal-header,
+    #bulk_rules_modal .modal-header {
+        padding: 10px 12px 10px;
+    }
+    #paste_group_modal .modal-content > .setting-field,
+    #bulk_rules_modal .modal-content > .setting-field {
+        padding: 10px 12px 0;
+    }
+    #paste_group_modal .modal-content > .modal-footer-btns,
+    #bulk_rules_modal .modal-content > .modal-footer-btns {
+        padding: 12px 12px 16px;
+    }
+    #paste_group_modal .modal-header .modal-title,
+    #bulk_rules_modal .modal-header .modal-title {
+        font-size:var(--text-size);
+    }
+}
+
+
+/* Кнопка ◐ переключения темы (light/dark) */
+.theme-toggle-btn {
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+/* Заголовки секций в модалке («XRAY-CORE», «HWID», «PING», ...).
+   ::after дорисовывает линию справа от текста до конца строки. */
+.modal-section-title {
+    font-size:var(--text-size);
+    text-transform: uppercase;
+    font-weight:var(--text-weight);
+    color: var(--text);
+    margin: 14px 0 8px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.modal-section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+/* Строка «Лейбл + инпут» в модалке */
+.setting-field { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.setting-label { font-size:var(--text-size); font-weight:var(--text-weight); width: 190px; color: var(--text-2); }
+.setting-input { flex: 1; min-width: 200px; padding: 6px 10px; }
+
+/* Вложенный блок-обёртка в модалке (Xray-менеджер, бэкап, интерфейс, безопасность) */
+.xray-manager-box {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+/* Бейджи версии ядра: «Установлено v25.1.1» / «Не установлено» */
+.badge-ver.installed {
+    background: color-mix(in srgb, var(--btn-info-text), transparent 90%) !important;
+    color: color-mix(in srgb, var(--status-install-text), transparent 0%) !important;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+}
+.badge-ver.missing {
+    background: color-mix(in srgb, var(--btn-danger-text), transparent 90%) !important;
+    color: color-mix(in srgb, var(--status-noninstall-text), transparent 0%) !important;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+}
+[data-theme="dark"] .badge-ver.installed { background:  color-mix(in srgb, var(--btn-info-text), transparent 85%) !important; color: color-mix(in srgb, var(--status-install-text), transparent 0%) !important; }
+[data-theme="dark"] .badge-ver.missing   { background: color-mix(in srgb, var(--btn-danger-text), transparent 85%) !important; color: color-mix(in srgb, var(--status-noninstall-text), transparent 0%) !important; }
+
+/* Основные кнопки главной страницы («Маршрутизация» / «Обновить»).
+   На десктопе — горизонтальный flex по центру; на мобильном (см. media) — grid в одну колонку. */
+.main-actions {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 100%;
+}
+.main-action-btn {
+    flex: 0 1 auto;
+    min-width: 180px;
+    max-width: 280px;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 20px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* ============================================================================
+ * ОВЕРЛЕЙ ОБНОВЛЕНИЯ ПОДПИСОК — спиннер поверх всей страницы
+ * ========================================================================= */
+.update-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12,17,29,.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);             /* для Safari */
+    z-index: 2000;                                  /* выше модалки настроек */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.update-overlay.active { display: flex; }           /* включается JS-ом при обновлении подписок */
+
+/* Карточка со спиннером и текстом «Обновление подписок...» */
+.update-spinner-card {
+    background: var(--surface);
+    border-radius: var(--r-xl);
+    padding: 28px 32px;
+    box-shadow: var(--sh-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    max-width: 320px;
+    text-align: center;
+    border: 1px solid var(--line);
+    animation: cardFadeIn .25s ease-out;            /* плавное появление */
+}
+[data-theme="dark"] .update-spinner-card { background: #080808; border-color: var(--line); }
+
+/* Анимации: появление карточки и бесконечное вращение спиннера */
+@keyframes cardFadeIn {
+    from { opacity: 0; transform: scale(.94); }
+    to   { opacity: 1; transform: scale(1); }
+}
+.update-spinner {
+    width: 48px;
+    height: 48px;
+    border: 4px solid var(--line);                  /* серое кольцо */
+    border-top-color: var(--btn-info-text);                 /* цветной сегмент — создаёт эффект вращения */
+    border-radius: 50%;
+    animation: spinAnim .8s linear infinite;
+}
+[data-theme="dark"] .update-spinner { border-top-color: var(--btn-info-text); }
+@keyframes spinAnim { to { transform: rotate(360deg); } }
+.update-text { font-size:var(--text-size); font-weight:var(--text-weight); color: var(--text); margin-top: 2px; }
+.update-subtext { font-size:var(--text-size); color: var(--text-2); margin-top: -6px; }
+
+/* Маленький спиннер внутри кнопки «Обновление...».
+   Отдельный класс — используется в JS при refreshSubs. */
+.spinner-sm {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(255,255,255,.4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spinAnim .7s linear infinite;
+    vertical-align: -2px;
+    margin-right: 6px;
+}
+
+
+/* ============================================================================
+ * АДАПТИВНОСТЬ — планшет и мобильные
+ * ========================================================================= */
+
+/* --- Планшет / узкий десктоп (≤640px) ---
+   Логика: всё, что на десктопе горизонтально, здесь разворачивается в столбик. */
+@media (max-width: 640px) {
+    body { padding: 14px 10px 80px; font-size:var(--text-size); }              /* уменьшаем внешние отступы и шрифт */
+
+    /* --- Шапка --- */
+    .header-top { flex-direction: column; align-items: stretch; gap: 10px; margin-bottom: 14px; }
+    .header-title { font-size:var(--text-size); }
+    .header-right { width: 100%; flex-direction: row; align-items: stretch; gap: 8px; }
+    .active-status-card { max-width: 100%; flex: 1; padding: 9px 12px; }
+    .btn-settings-icon { width: 44px; min-width: 44px; }
+
+    /* --- Подписки: input и контролы в столбик --- */
+    .btn-toggle-subs { font-size:var(--text-size); margin-bottom: 6px; }
+    .subs-header-row { gap: 8px; margin-bottom: 6px; }
+    .subs-header-actions .btn-settings-icon {
+        width: 37px; min-width: 37px;
+        height: 37px; min-height: 37px; max-height: 37px;
+    }
+    .subs-header-actions .btn-settings-icon.btn-refresh-icon { width: 45px; min-width: 45px; }
+    .subs-header-actions .btn-settings-icon svg { width: 20px; height: 20px; }   /* уменьшаем сами иконки внутри кнопок */
+    #subs_count_badge { font-size:var(--text-size); padding: 1px 7px; }
+    .subs-names { gap: 6px; padding-bottom: 10px; }
+    .subs-name-chip { font-size:var(--text-size); padding: 5px 10px; gap: 6px; }
+    /* --- Подписки на мобильном: сначала инпуты во всю ширину,
+           затем контролы отдельной строкой ПОД ними --- */
+    .sub-row {
+        padding: 10px;
+        gap: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    
+     /* Инпуты (ручка, имя, URL) занимают всю строку целиком */
+    .sub-row-inputs {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        min-width: 0;
+    }
+    .sub-title-badge { max-width: 100%; min-width: 0; font-size:var(--text-size); }
+    .sub-url-input { width: 100%; min-width: 0; }
+    
+     /* Контролы переносятся на новую строку: flex-basis 100% заставляет
+       родителя с flex-wrap:wrap отправить их вниз.
+       !important обязателен — иначе базовое `width: auto !important`
+       перебьёт `width: 100%` и кнопки останутся справа. */
+    .sub-row-controls {
+        flex: 1 1 100% !important;
+        width: 100% !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        margin-top: 2px !important;
+    }
+    .drag-handle { padding: 4px 8px 4px 0; }
+
+    /* --- Шапка подписки: в столбик --- */
+    .sub-section { padding: 12px; margin-bottom: 14px; }
+    .sub-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .sub-title { flex-wrap: wrap; gap: 6px; font-size:var(--text-size); }
+    .sub-count { font-size:var(--text-size); padding: 2px 6px; }
+    .hwid-badge { font-size:var(--text-size); padding: 2px 6px; }
+    .btn-test-site { font-size:var(--text-size); padding: 3px 8px; }     /* кнопка «Тест» на мобильном */
+    .btn-auto-select { padding: 7px 14px; font-size:var(--text-size); font-weight:var(--text-weight); margin: 0; }
+    .btn-toggle-collapse { padding: 4px 8px; font-size:var(--text-size); }
+    .sub-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
+        gap: 8px;
+        justify-content: flex-start;
+    }
+    .sub-actions .btn-auto-select { align-self: flex-end; margin: 0; }
+    .ping-block { width: 100%; }
+    .ping-block-buttons { width: 100%; justify-content: flex-start; }
+    .btn-sub-fav-ping, .btn-sub-tcppool, .btn-sub-ping, .btn-sub-stop {
+        font-size:var(--text-size); padding: 10px 8px; flex-grow: 1; justify-content: center;   /* растягиваем ping-кнопки на всю ширину */
+    }
+
+    /* --- Карточки серверов: 1 колонка --- */
+    .server-grid { grid-template-columns: 1fr; gap: 10px; }
+    .server-card { padding: 12px; }
+    .server-name { font-size:var(--text-size); }
+    .srv-flag { width: 18px; height: 13px; }                  /* уменьшаем флаг на мобильном */
+    .server-subtitle { font-size:var(--text-size); padding-left: 26px; margin-top: 5px; }
+    .ping-badge { font-size:var(--text-size); padding: 2px 6px; }
+    .btn-connect, .badge-connected { padding: 9px; font-size:var(--text-size); }
+    .fav-btn { font-size:var(--text-size); }
+
+    /* --- Остальные кнопки --- */
+    .btn { padding: 8px 12px; font-size:var(--text-size); }
+
+    /* --- Управление ядрами: сетка 1×2 --- */
+    .core-controls { flex-direction: column; align-items: stretch; gap: 8px; }
+    .core-select { width: 100%; min-width: 0; }
+    .core-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .core-btn { width: 100%; justify-content: center; font-size:var(--text-size); padding: 9px 10px; }
+
+    /* --- Основные кнопки: одна колонка, центрирование --- */
+    .main-actions {
+        display: grid !important;                    /* !important — перебивает базовый flex */
+        grid-template-columns: 1fr;
+        gap: 10px;
+        width: 100%;
+        max-width: 100% !important;
+        padding: 0 16px !important;
+        margin-left: auto;
+        margin-right: auto;
+        box-sizing: border-box;
+    }
+    .main-action-btn {
+        width: 100%;
+        min-width: 0;
+        justify-content: center;
+        align-items: center;
+        padding: 11px 8px !important;
+        font-size:var(--text-size) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        text-align: center;
+        gap: 4px;
+    }
+
+    /* --- Сетки кнопок модалки (2 колонки) --- */
+    .hwid-buttons { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .hwid-buttons .hwid-btn {
+        width: 100%;
+        box-shadow: none;
+        justify-content: center;
+        padding: 9px 10px !important;
+        font-size:var(--text-size) !important;
+    }
+    .backup-btns-row { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+    .backup-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 9px 10px !important;
+        font-size:var(--text-size) !important;
+    }
+    .backup-reset-row { width: 100%; margin-top: 8px; }
+    .backup-btn-reset {
+        width: 100%;
+        justify-content: center;
+        padding: 9px 10px !important;
+        font-size:var(--text-size) !important;
+    }
+    .modal-footer-btns {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        width: 100%;
+        margin-top: 16px;
+    }
+    #bulk_rules_modal .modal-footer-btns {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+    .modal-footer-btn { width: 100%; justify-content: center; padding: 10px 12px !important; }
+
+    /* --- Инфо-панель в шапке: перенос длинного текста в 2 строки --- */
+    .active-status-text { max-width: 100% !important; min-width: 0; flex: 1 1 auto; }
+    .active-status-caption {
+        white-space: normal !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        line-height: 1.3;
+    }
+    #active-sub-name { word-break: break-word; overflow-wrap: anywhere; }
+    .active-status-server {
+        white-space: normal !important;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        line-height: 1.3;
+        max-height: 2.6em;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;                       /* обрезать до 2 строк */
+        -webkit-box-orient: vertical;
+    }
+
+    /* --- Длинные имена: переносим вместо обрезки --- */
+    .sub-title { min-width: 0; max-width: 100%; }
+    .sub-title > span { word-break: break-word; overflow-wrap: anywhere; min-width: 0; }
+    .sub-section > .sub-header { min-width: 0; max-width: 100%; }
+    .server-name { word-break: break-word; overflow-wrap: anywhere; }
+    .server-subtitle { word-break: break-word; overflow-wrap: anywhere; padding-left: 26px; }
+    .subs-name-chip { white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
+
+    /* --- Модалка: на всю ширину --- */
+    .modal-overlay { padding: 50px 10px; }
+    .modal-content { max-width: 100%; max-height: calc(100vh - 100px); padding: 14px 14px; border-radius: 14px; }
+    .modal-header { margin-bottom: 12px; padding-bottom: 10px; }
+    .setting-label { width: 100%; }
+    .setting-input { min-width: 0; }
+    .setting-field { flex-direction: column; align-items: stretch; gap: 4px; }    /* лейбл над инпутом */
+    .setting-field > .setting-label { width: auto; }
+    .modal-section-title { font-size:var(--text-size); }
+
+    /* --- Мелкие элементы --- */
+    .btn-scroll-top { bottom: 18px; right: 14px; width: 42px; height: 42px; }
+    /* Плавающая «Тест» — слева от «Вверх», тот же размер */
+    .btn-test-float { bottom: 18px; right: 66px; width: 42px; height: 42px; }   /* 14 + 42 + 10 = 66 */
+    .core-badge { font-size:var(--text-size); padding: 1px 5px; }
+    .tr-badge { font-size:var(--text-size); padding: 1px 5px; }
+    .status-dot { width: 14px; height: 14px; }
+    h4 { font-size:var(--text-size); }
+
+    /* Глобальные ping-кнопки растягиваются на равные доли ширины */
+    .btn-pingfav, .btn-pingtcp, .btn-pingall, .btn-stop {
+        flex-grow: 1;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+/* --- Малые мобильные (≤400px) — минимум отступов --- */
+@media (max-width: 400px) {
+    body { padding: 10px 8px 70px; }
+    .header-title { font-size:var(--text-size); }
+    .server-name { font-size:var(--text-size); }
+    .srv-flag { width: 16px; height: 12px; }
+    .server-subtitle { font-size:var(--text-size); }
+    .btn { padding: 7px 10px; font-size:var(--text-size); }
+}
+
+/* ==== WAIT-MODAL CSS (v2) ==== */
+.wait-modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12,17,29,.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 2500;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.wait-modal-overlay.active { display: flex !important; }
+.wait-modal-card {
+    background: var(--surface);
+    border-radius: var(--r-xl);
+    padding: 26px 32px;
+    box-shadow: var(--sh-3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 340px;
+    min-width: 260px;
+    text-align: center;
+    border: 1px solid var(--line);
+    animation: cardFadeIn .2s ease-out;
+}
+[data-theme="dark"] .wait-modal-card { background: #080808; border-color: var(--line); }
+.wait-modal-title {
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    color: var(--text);
+    margin-top: 2px;
+}
+.wait-modal-subtext {
+    font-size:var(--text-size);
+    color: var(--text-2);
+    min-height: 1.2em;
+    line-height: 1.35;
+}
+
+/* stale badge */
+.stale-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size:var(--text-size);
+    font-weight:var(--text-weight);
+    letter-spacing: .2px;
+    line-height: 1.4;
+    background: rgba(245, 158, 11, .14);
+    color: #b45309;
+    border: 1px solid rgba(245, 158, 11, .35);
+    white-space: nowrap;
+    vertical-align: middle;
+}
+[data-theme="dark"] .stale-badge {
+    background: rgba(251, 191, 36, .18);
+    color: #fbbf24;
+    border-color: rgba(251, 191, 36, .40);
+}
+
+textarea[name="routing_block_rules"],
+textarea[name="routing_direct_rules"],
+textarea[name="routing_proxy_rules"] {
+    /* !important нужен, чтобы перебить .setting-input { flex: 1 }.
+       В родителе flex-direction: column flex-basis:0% управляет высотой,
+       из-за чего свойство height игнорируется, и resize не работает. */
+    flex: none !important;
+    align-self: stretch !important;
+    width: 100% !important;
+    resize: vertical !important;
+    overflow: auto !important;
+    min-height: 70px !important;
+    max-height: 70vh;
+}
+

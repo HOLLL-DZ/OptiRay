@@ -1,0 +1,292 @@
+/* Phone layout is kept separate from desktop styling. Earlier layer wins
+   against legacy !important layout overrides, only below the mobile breakpoint. */
+@layer optiray-mobile {
+ @media(max-width:760px){
+  body{padding:12px!important;box-sizing:border-box!important;min-width:0!important}
+  .header-top{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:0!important;margin:0 0 12px!important;min-height:0!important}
+  .header-title{order:0!important;margin:0!important;display:flex!important;align-items:center!important;gap:10px!important;min-height:40px!important;font-size:20px!important}
+  .header-brand-icon{width:34px!important;height:34px!important;flex:0 0 34px!important}
+  .header-heading,.header-name{display:flex!important;align-items:baseline!important;gap:6px!important;flex-wrap:wrap!important}
+  .header-version{position:static!important;font-size:11px!important;line-height:16px!important;margin:0!important}
+  .header-right{order:1!important;display:grid!important;grid-template-columns:1fr!important;gap:8px!important;width:100%!important;min-width:0!important}
+  .header-right>.active-status-card{position:static!important;inset:auto!important;z-index:auto!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:10px 12px!important;box-sizing:border-box!important;order:0!important}
+  .header-right>.router-metrics-card{width:100%!important;min-width:0!important;margin:0!important;padding:10px 12px!important;box-sizing:border-box!important;order:1!important}
+  .router-metrics-card .router-model{font-size:12px!important;line-height:18px!important}
+  .router-metrics-card .router-metric{font-size:12px!important;line-height:18px!important}
+  .subs-header-row{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;margin:0 0 8px!important;padding:0!important}
+  .subs-header-row>.btn-toggle-subs{flex:0 1 auto!important;order:0!important;padding:0 8px!important;height:38px!important;font-size:14px!important}
+  .subs-header-row>.subs-header-actions{order:1!important;display:flex!important;flex:0 0 auto!important;gap:5px!important;width:auto!important;margin:0!important;padding:0!important}
+  .subs-header-actions>.btn-settings-icon{width:38px!important;min-width:38px!important;height:38px!important;flex:0 0 38px!important;padding:0!important}
+  #subs_add_row{order:2!important;flex:1 0 100%!important;margin:0!important;padding:0!important}
+  #subs_add_row>.btn-add{height:36px!important;font-size:14px!important;margin:0!important}
+  .subs-names{gap:8px!important;overflow-x:auto!important;flex-wrap:nowrap!important;padding:2px 0 10px!important;margin:0!important}
+  .subs-name-chip{flex:0 0 auto!important;font-size:13px!important}
+  #subs_container .sub-row{padding:10px 10px 10px 18px!important;margin-bottom:8px!important}
+  #subs_container .sub-row-inputs{gap:8px!important;min-width:0!important}
+  #subs_container .sub-row input.sub-url-input{min-width:0!important;width:100%!important;font-size:13px!important}
+  .server-browser-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:6px 8px!important;margin:10px 0!important;padding:0!important}
+  .server-browser-toolbar>#server_search{grid-column:1/-1!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;height:40px!important}
+  .server-browser-toolbar>.optiray-select-trigger{width:100%!important;min-width:0!important;padding:0 6px!important;font-size:13px!important;height:38px!important;justify-content:flex-start!important}
+  .server-browser-toolbar>.server-view-switch{grid-column:1/-1!important;justify-self:end!important;width:auto!important;margin:0!important}
+  .server-view-switch>button{height:36px!important;padding:0 12px!important;font-size:13px!important}
+  #servers_container .sub-section{padding:0 8px 8px!important;margin-bottom:12px!important}
+  #servers_container .sub-header{display:flex!important;flex-wrap:wrap!important;gap:4px!important;padding:8px 6px 8px 14px!important;min-height:0!important}
+  #servers_container .sub-header .sub-title{flex:1 1 100%!important;min-height:32px!important;font-size:14px!important}
+  #servers_container .sub-header .sub-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:wrap!important;gap:4px!important;width:100%!important;margin:0!important;padding:0!important}
+  #servers_container .sub-header .sub-actions :is(.btn-test-site,.btn-auto-select){height:34px!important;font-size:13px!important;padding:0 7px!important}
+  #servers_container .sub-header .ping-block-buttons{display:inline-flex!important;gap:2px!important;padding:0 4px!important}
+  #servers_container .sub-header .ping-block-buttons>button{width:32px!important;height:32px!important;min-width:32px!important;padding:0!important}
+  #servers_container .sub-header .ping-block-label{display:none!important}
+  #servers_container.server-view-cards .server-card{min-height:150px!important;padding:12px!important;margin:0!important}
+  #servers_container .server-grid{gap:8px!important}
+  #servers_container .server-card .action-slot{margin-top:8px!important}
+  /* DNS headers: title and close on the first row, subtitle beneath. */
+  #router_dns_modal,.dns-templates-overlay{padding:0!important}
+  #router_dns_modal>.dns-window,#dns_templates_modal>.dns-window{width:100%!important;max-width:100%!important;height:100dvh!important;max-height:100dvh!important;border-radius:0!important;margin:0!important}
+  #router_dns_modal .modal-header{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto 38px!important;align-items:center!important;gap:4px 8px!important;min-height:0!important;padding:12px!important}
+  #router_dns_modal .modal-header>.dns-heading{display:contents!important}
+  #router_dns_modal .modal-header .modal-title{grid-row:1!important;grid-column:1!important;font-size:14px!important;line-height:20px!important;margin:0!important}
+  #router_dns_modal .modal-header .dns-subtitle{grid-row:2!important;grid-column:1/-1!important;font-size:12px!important;line-height:18px!important;margin:2px 0 0!important}
+  #router_dns_modal .modal-header>.modal-close{grid-row:1!important;grid-column:3!important;margin:0!important;position:static!important}
+  #router_dns_modal .dns-template-io{grid-row:1!important;grid-column:2!important;gap:4px!important}
+  #router_dns_modal .dns-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:4px 8px!important;padding:0 12px 8px!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;flex-direction:row!important}
+  #router_dns_modal .dns-toolbar>button{height:36px!important;min-height:36px!important;padding:0 4px!important;justify-content:flex-start!important;font-size:13px!important;margin:0!important}
+  #router_dns_modal .dns-toolbar>.dns-transit-label{margin:0!important;gap:7px!important;font-size:13px!important;min-height:36px!important}
+  #router_dns_modal .dns-toolbar>.mt-reload-btn{justify-content:flex-end!important;margin:0!important}
+  #router_dns_modal .dns-window main{padding:12px!important}
+  #router_dns_modal .dns-editor{grid-template-columns:minmax(0,1fr)!important;padding:14px!important;gap:12px!important;margin-top:12px!important}
+  #router_dns_modal #dns_servers{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+  #router_dns_modal .dns-window .mt-modal-footer{display:grid!important;grid-template-columns:minmax(0,1fr) 100px 100px!important;gap:8px!important;padding:10px 12px max(10px,env(safe-area-inset-bottom))!important}
+  #router_dns_modal .mt-modal-footer>#dns_status,#router_dns_modal #dns_templates_status{grid-row:1!important;grid-column:1/-1!important;margin:0!important;max-width:100%!important;font-size:12px!important;line-height:18px!important;white-space:normal!important}
+  #router_dns_modal .mt-modal-footer>.modal-app-version{grid-row:2!important;grid-column:1!important;font-size:10px!important;min-width:0!important}
+  #router_dns_modal .mt-modal-footer>.mt-cancel-btn{grid-row:2!important;grid-column:2!important;width:100px!important;min-width:0!important;margin:0!important}
+  #router_dns_modal .mt-modal-footer>:is(#dns_save,#dns_template_save){grid-row:2!important;grid-column:3!important;width:100px!important;min-width:0!important;margin:0!important}
+  #dns_templates_modal .mt-modal-footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  #dns_templates_modal .mt-modal-footer>.mt-cancel-btn{grid-column:1!important;justify-self:end!important}
+  #dns_templates_modal .mt-modal-footer>#dns_template_save{grid-column:2!important;justify-self:start!important}
+  #dns_templates_modal main.dns-templates-layout{display:block!important;overflow:auto!important;padding:12px!important}
+  #dns_templates_modal .dns-templates-sidebar{max-height:220px!important;padding-bottom:8px!important;margin-bottom:12px!important;border-right:0!important}
+  /* Routing toolbar uses short rows instead of large vertically stacked gaps. */
+  #mt_modal .mt-sticky-top>.modal-header{padding:10px 12px!important;gap:6px!important}
+  #mt_modal .mt-sticky-bar{display:flex!important;flex-direction:column!important;padding:6px 12px 10px!important;gap:6px!important}
+  #mt_modal .mt-sticky-bar .mt-groups-toolbar{display:flex!important;flex-wrap:wrap!important;justify-content:flex-start!important;gap:4px!important;width:100%!important}
+  #mt_modal .mt-sticky-bar .mt-groups-toolbar>button{padding-inline:6px!important;height:36px!important;min-height:36px!important;font-size:13px!important}
+  #mt_modal .mt-sticky-bar .mt-search-toolbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;gap:4px!important;width:100%!important}
+  #mt_modal #mt_group_search{grid-column:1/-1!important;height:38px!important;min-width:0!important}
+  #mt_modal .mt-sticky-bar .mt-search-toolbar>.optiray-select-trigger{height:36px!important;font-size:13px!important}
+  #mt_modal .mt-modal-footer{gap:8px!important;padding:10px 12px max(10px,env(safe-area-inset-bottom))!important}
+ }
+ @media(min-width:600px) and (max-width:760px){.header-right{grid-template-columns:1fr 1fr!important}#router_dns_modal #dns_servers{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+ @media(max-width:360px){.subs-header-row>.subs-header-actions{gap:3px!important}.subs-header-actions>.btn-settings-icon{width:34px!important;min-width:34px!important;height:34px!important;flex-basis:34px!important}}
+}
+
+@layer optiray-mobile { @media(max-width:760px){
+ #mt_modal .mt-sticky-bar .mt-groups-toolbar{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:4px!important;flex-direction:row!important}
+ #mt_modal .mt-sticky-bar .mt-groups-toolbar>:is(.mt-add-group,.mt-paste-group-btn,.mt-global-iface-btn){width:100%!important;max-width:100%!important;min-width:0!important;justify-content:center!important;margin:0!important;padding:0 3px!important;font-size:13px!important}
+ #mt_modal .mt-sticky-bar .mt-groups-toolbar>.rt-io-group{grid-column:1/-1!important;display:flex!important;justify-content:flex-start!important;gap:6px!important;padding-top:2px!important}
+ #dns_templates_modal .dns-templates-sidebar{max-height:none!important;overflow:visible!important}
+ }}
+
+@layer optiray-mobile { @media(max-width:760px){
+ .subs-header-actions>.btn-settings-icon{width:38px!important;min-width:38px!important;max-width:38px!important;height:38px!important;min-height:38px!important;max-height:38px!important;flex:0 0 38px!important;box-sizing:border-box!important;aspect-ratio:1/1!important;border-radius:50%!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;line-height:1!important}
+ #router_dns_modal>.dns-window>.mobile-modal-scroll,#dns_templates_modal>.dns-window>.mobile-modal-scroll{display:block!important;flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain}
+ #router_dns_modal .mobile-modal-scroll>.dns-sticky-top,#dns_templates_modal .mobile-modal-scroll>.mt-sticky-top{position:static!important;top:auto!important}
+ #router_dns_modal .mobile-modal-scroll>main,#dns_templates_modal .mobile-modal-scroll>main{flex:none!important;height:auto!important;max-height:none!important;overflow:visible!important;min-height:0!important}
+ #router_dns_modal .modal-header{padding:8px 12px!important;gap:0 8px!important}
+ #router_dns_modal .modal-header .dns-subtitle{font-size:11px!important;line-height:16px!important;margin:0!important}
+ #router_dns_modal .dns-toolbar{grid-template-columns:max-content minmax(0,1fr)!important;gap:0 12px!important;padding:0 12px 6px!important}
+ #router_dns_modal .dns-toolbar>button{height:32px!important;min-height:32px!important;font-size:13px!important}
+ #router_dns_modal .dns-toolbar>.dns-transit-label{white-space:nowrap!important;min-height:32px!important;gap:7px!important;font-size:13px!important}
+ #router_dns_modal .dns-toolbar>.dns-transit-label>input{flex-shrink:0!important}
+ #router_dns_modal .dns-toolbar>.mt-add-group:nth-child(2){justify-content:flex-end!important}
+ }}
+@layer optiray-mobile { @media(max-width:360px){.subs-header-actions>.btn-settings-icon{width:34px!important;min-width:34px!important;max-width:34px!important;height:34px!important;min-height:34px!important;max-height:34px!important;flex-basis:34px!important}}}
+
+/* DNS file actions use routing-header-actions/rt-import-export-btn directly. */
+#dns_templates_modal .dns-template-io.routing-header-actions{flex:0 0 auto;min-width:0;width:auto}
+
+/* Give the routing power control a distinct but soft state tint. */
+@layer optiray-interactions {
+    #mt_modal#mt_modal #mt_dialog_title#mt_dialog_title.routing-title-power[aria-pressed="true"] {
+        background-color:color-mix(in srgb, #278c45 11%, var(--app-background)) !important;
+        border-color:rgba(39,140,69,.42) !important;
+    }
+    #mt_modal#mt_modal #mt_dialog_title#mt_dialog_title.routing-title-power[aria-pressed="false"] {
+        background-color:color-mix(in srgb, #d93645 7%, var(--app-background)) !important;
+        border-color:rgba(217,54,69,.36) !important;
+    }
+}
+
+
+@layer optiray-mobile {
+ @media(max-width:760px) {
+  #mt_modal .mt-sticky-top > .modal-header {
+   position:relative !important;
+   padding-right:148px !important;
+   min-height:76px !important;
+  }
+  #mt_modal .mt-sticky-top > .modal-header > .modal-close {
+   position:absolute !important;right:12px !important;top:12px !important;
+   width:40px !important;height:40px !important;margin:0 !important;
+  }
+  #mt_modal .routing-header-actions > .rt-io-group {
+   position:absolute !important;right:58px !important;top:12px !important;
+   display:flex !important;gap:4px !important;margin:0 !important;padding:0 !important;
+  }
+  #mt_modal .routing-header-actions > .rt-io-group > button {
+   width:40px !important;min-width:40px !important;height:40px !important;margin:0 !important;
+  }
+ }
+}
+@layer optiray-mobile { @media(max-width:760px) {
+ #mt_modal .routing-header-actions { position:static !important; }
+}}
+@layer optiray-mobile { @media(max-width:760px) {
+ #mt_modal .routing-header-actions > .rt-io-group { top:22px !important; }
+ #mt_modal .routing-header-actions > .rt-io-group > button { width:38px !important;min-width:38px !important;height:38px !important; }
+}}
+@layer optiray-mobile { @media(max-width:760px) {
+ #mt_modal .mt-sticky-top > .modal-header { padding-right:12px !important; }
+ #mt_modal .mt-sticky-top > .modal-header > div:first-child { width:100% !important;min-width:0 !important; }
+ #mt_modal .mt-title-line { padding-right:140px !important;min-height:40px !important; }
+ #mt_modal .routing-header-actions { width:100% !important;min-width:0 !important;flex-basis:100% !important; }
+ #mt_modal .unified-routing-mode { width:100% !important;min-width:0 !important; }
+ #mt_modal .unified-rule-switch { display:flex !important;width:100% !important;min-width:0 !important; }
+ #mt_modal .unified-rule-switch > button { flex:1 1 0 !important;min-width:0 !important;white-space:nowrap !important;padding-inline:8px !important; }
+}}
+
+@layer optiray-interactions { @media(max-width:760px) {
+ #mt_modal#mt_modal .mt-group-head > .mt-group-name {
+  grid-column:3 / 6 !important;
+  width:100% !important;min-width:0 !important;max-width:100% !important;
+  box-sizing:border-box !important;padding-inline:12px !important;
+ }
+}}
+
+@layer optiray-interactions { @media(max-width:760px) {
+ #mt_modal#mt_modal .mt-sticky-top > .modal-header .mt-title-line {
+  padding-right:0 !important;width:100% !important;min-width:0 !important;
+  display:flex !important;flex-wrap:wrap !important;
+ }
+ #mt_modal#mt_modal .mt-title-line > .modal-title {
+  max-width:calc(100% - 140px) !important;margin-right:140px !important;
+ }
+ #mt_modal#mt_modal #mt_status_bar {
+  flex:0 0 100% !important;width:100% !important;max-width:100% !important;
+  min-width:0 !important;box-sizing:border-box !important;
+ }
+ #mt_modal#mt_modal .mt-sticky-top > .modal-header > .modal-close,
+ #mt_modal#mt_modal .routing-header-actions > .rt-io-group {
+  top:10px !important;margin-top:0 !important;
+ }
+}}
+@layer optiray-mobile { @media(max-width:760px) {
+ #mt_modal#mt_modal .mt-sticky-top > .modal-header {
+  display:block !important;padding:10px 12px !important;
+ }
+ #mt_modal#mt_modal .mt-title-line {
+  padding:0 !important;width:100% !important;display:flex !important;
+  flex-direction:column !important;align-items:stretch !important;gap:6px !important;
+ }
+ #mt_modal#mt_modal .mt-title-line > :first-child { align-self:flex-start !important;max-width:calc(100% - 140px) !important; }
+ #mt_modal#mt_modal #mt_status_bar {
+  width:100% !important;max-width:none !important;flex:none !important;align-self:stretch !important;
+ }
+ #mt_modal#mt_modal .mt-sticky-top > .modal-header > .modal-close,
+ #mt_modal#mt_modal .routing-header-actions > .rt-io-group { top:10px !important; }
+}}
+
+@layer optiray-mobile { @media(max-width:760px) {
+ #settings_modal .settings-sidebar { overflow-x:auto !important;cursor:grab;user-select:none;touch-action:pan-x; }
+ #settings_modal .settings-sidebar.is-dragging,
+ #settings_modal .settings-sidebar.is-dragging * { cursor:grabbing !important; }
+}}
+
+@layer optiray-mobile { @media(max-width:760px) {
+ #settings_modal#settings_modal .modal-header {
+  position:relative !important;display:block !important;padding:12px 16px !important;
+ }
+ #settings_modal#settings_modal .modal-header > div:first-child {
+  width:100% !important;min-width:0 !important;
+ }
+ #settings_modal#settings_modal #settings_dialog_title {
+  min-height:38px !important;display:flex !important;align-items:center !important;
+  padding-right:96px !important;box-sizing:border-box !important;
+ }
+ #settings_modal#settings_modal .settings-header-description {
+  width:100% !important;max-width:none !important;margin-top:4px !important;
+ }
+ #settings_modal#settings_modal .modal-header > div:last-child {
+  position:absolute !important;top:12px !important;right:16px !important;
+  gap:6px !important;margin:0 !important;
+ }
+}}
+@layer optiray-mobile { @media(max-width:760px) {
+ #settings_modal#settings_modal .modal-header > div:first-child {
+  max-width:none !important;flex:none !important;padding-right:0 !important;margin-right:0 !important;
+ }
+}}
+
+@layer optiray-mobile { @media(max-width:760px) {
+ #settings_modal#settings_modal .modal-header > div:last-child > :is(.theme-toggle-btn,.modal-close) {
+  position:static !important;inset:auto !important;margin:0 !important;
+  transform:none !important;flex:0 0 38px !important;
+  width:38px !important;height:38px !important;
+ }
+}}
+
+@layer optiray-mobile { @media(max-width:760px) {
+ #settings_modal#settings_modal {
+  padding:0 !important;height:100dvh !important;max-height:100dvh !important;
+  box-sizing:border-box !important;overflow:hidden !important;
+ }
+ #settings_modal#settings_modal > .modal-content {
+  display:flex !important;flex-direction:column !important;
+  height:100% !important;max-height:100% !important;min-height:0 !important;
+  margin:0 !important;box-sizing:border-box !important;overflow:hidden !important;
+ }
+ #settings_modal#settings_modal .modal-footer-btns {
+  flex:0 0 auto !important;position:static !important;width:100% !important;
+  box-sizing:border-box !important;margin:0 !important;
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom)) !important;
+ }
+ #settings_modal#settings_modal .mobile-modal-scroll {
+  min-height:0 !important;flex:1 1 0 !important;overflow-y:auto !important;
+ }
+}}
+
+@layer optiray-mobile { @media(max-width:760px) {
+ #settings_modal#settings_modal .modal-footer-btns {
+  height:auto !important;min-height:62px !important;max-height:none !important;
+  display:flex !important;align-items:center !important;gap:8px !important;
+  overflow:visible !important;z-index:5 !important;
+  padding:10px 12px calc(12px + env(safe-area-inset-bottom)) !important;
+ }
+ #settings_modal#settings_modal .modal-footer-btns > button {
+  position:relative !important;top:auto !important;bottom:auto !important;
+  transform:none !important;margin:0 !important;height:38px !important;
+  min-height:38px !important;align-self:center !important;
+ }
+}}
+
+@layer optiray-mobile { @media(max-width:760px) {
+ #servers_container#servers_container .sub-header .sub-actions {
+  display:flex !important;flex-flow:row nowrap !important;align-items:center !important;
+  justify-content:flex-end !important;gap:4px !important;width:100% !important;
+ }
+ #servers_container#servers_container .sub-header .sub-actions > :is(.btn-test-site,.btn-auto-select) {
+  flex:0 0 auto !important;white-space:nowrap !important;padding:0 4px !important;
+  font-size:12px !important;gap:4px !important;
+ }
+ #servers_container#servers_container .sub-header .ping-block {
+  display:flex !important;flex:0 0 auto !important;align-items:center !important;
+  margin:0 !important;padding:0 !important;border:0 !important;
+ }
+ #servers_container#servers_container .sub-header .ping-block-label { display:none !important; }
+ #servers_container#servers_container .sub-header .ping-block-buttons {
+  display:flex !important;flex-wrap:nowrap !important;gap:0 !important;padding:0 !important;
+ }
+ #servers_container#servers_container .sub-header .ping-block-buttons > button {
+  width:29px !important;min-width:29px !important;height:32px !important;
+ }
+}}

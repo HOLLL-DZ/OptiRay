@@ -4,10 +4,10 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"log"
 	"net"
 	"net/http"
 	"net/url"
-	"os"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -315,7 +315,7 @@ func (a *App) routerDNS(w http.ResponseWriter, r *http.Request) {
 	k := a.keenetic
 	k.mu.Lock()
 	defer k.mu.Unlock()
-	text, e := k.run(r.Context(), "show running-config")
+	text, e := k.readDNSConfig(r.Context())
 	if e != nil {
 		jsonReply(w, 502, Object{"error": e.Error()})
 		return
@@ -340,140 +340,77 @@ func (a *App) routerDNS(w http.ResponseWriter, r *http.Request) {
 		jsonReply(w, 400, Object{"error": "Некорректный запрос"})
 		return
 	}
-	if request.Action == "edit" || request.Action == "delete" {
-		var replacement *routerDNSServer
-		if request.Action == "edit" {
-			replacement = request.Server
-			if replacement == nil {
-				jsonReply(w, 400, Object{"error": "Не указан сервер"})
-				return
-			}
-			cmd, err := dnsCommand(*replacement)
-			if err != nil {
-				jsonReply(w, 400, Object{"error": err.Error()})
-				return
-			}
-			replacement.Command = cmd
-			if replacement.Interface != "" {
-				found := false
-				for _, v := range interfaces {
-					if v["id"] == replacement.Interface || v["canonical_id"] == replacement.Interface {
-						found = true
-					}
-				}
-				if !found {
-					jsonReply(w, 400, Object{"error": "Подключение больше не существует"})
-					return
-				}
-			}
-		}
-		commands, undo, desired, err := dnsCardChange(servers, request.Original, replacement)
-		if err != nil {
-			jsonReply(w, 409, Object{"error": err.Error()})
-			return
-		}
-		if request.Transit != nil && *request.Transit != routerDNSTransit(text) {
-			change := "dns-proxy intercept enable"
-			restore := "dns-proxy no intercept enable"
-			if *request.Transit {
-				change, restore = restore, change
-			}
-			commands = append(commands, change)
-			undo = append(undo, restore)
-		}
-		if err = os.MkdirAll(k.dir, 0700); err == nil {
-			err = os.WriteFile(filepath.Join(k.dir, fmt.Sprintf("dns-before-%d.txt", time.Now().UnixNano())), []byte(text), 0600)
-		}
-		if err != nil {
-			jsonReply(w, 500, Object{"error": "Не удалось сохранить резервную копию DNS"})
-			return
-		}
-		for _, cmd := range commands {
-			if _, err = k.run(r.Context(), cmd); err != nil {
-				break
-			}
-		}
-		if err == nil {
-			var updated string
-			updated, err = k.run(r.Context(), "show running-config")
-			if err == nil {
-				got, _ := parseRouterDNS(updated)
-				if (request.Transit != nil && routerDNSTransit(updated) != *request.Transit) || !dnsSameServers(got, desired) {
-					err = fmt.Errorf("Роутер не подтвердил изменение DNS")
-				}
-			}
-		}
-		if err == nil {
-			_, err = k.run(r.Context(), "system configuration save")
-		}
-		if err != nil {
-			ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-			defer cancel()
-			rollbackOK := true
-			for _, cmd := range undo {
-				if _, e := k.run(ctx, cmd); e != nil {
-					rollbackOK = false
-				}
-			}
-			if _, e := k.run(ctx, "system configuration save"); e != nil {
-				rollbackOK = false
-			}
-			message := "Не удалось изменить DNS; прежние серверы восстановлены"
-			if !rollbackOK {
-				message = "Не удалось изменить DNS и полностью восстановить настройки. Проверь DNS в Keenetic"
-			}
-			jsonReply(w, 502, Object{"error": message})
-			return
-		}
-		jsonReply(w, 200, Object{"ok": true})
+	if request.Action != "" && request.Action != "add" && request.Action != "edit" && request.Action != "delete" {
+		jsonReply(w, 400, Object{"error": "Неизвестное действие DNS"})
 		return
 	}
-	commands := []string{}
-	if request.Server != nil {
-		cmd, err := dnsCommand(*request.Server)
+	server := request.Server
+	if request.Action == "delete" {
+		server = nil
+	}
+	if request.Action == "edit" && server == nil {
+		jsonReply(w, 400, Object{"error": "Не указан сервер"})
+		return
+	}
+	if server != nil {
+		cmd, err := dnsCommand(*server)
 		if err != nil {
 			jsonReply(w, 400, Object{"error": err.Error()})
 			return
 		}
-		if request.Server.Interface != "" {
-			found := false
-			for _, v := range interfaces {
-				if v["id"] == request.Server.Interface || v["canonical_id"] == request.Server.Interface {
-					found = true
-				}
-			}
-			if !found {
-				jsonReply(w, 400, Object{"error": "Подключение больше не существует"})
-				return
-			}
+		if server.Interface != "" && !dnsInterfaceExists(interfaces, server.Interface) {
+			jsonReply(w, 400, Object{"error": "Подключение больше не существует"})
+			return
 		}
+		server.Command = cmd
+	}
+	var commands, undo []string
+	desired := servers
+	if request.Action == "edit" || request.Action == "delete" {
+		commands, undo, desired, e = dnsCardChange(servers, request.Original, server)
+		if e != nil {
+			jsonReply(w, 409, Object{"error": e.Error()})
+			return
+		}
+		if dnsSameServers(servers, desired) {
+			commands = nil
+			undo = nil
+		}
+	} else if server != nil {
 		exists := false
 		for _, v := range servers {
-			if v.Command == cmd {
+			if v.Command == server.Command {
 				exists = true
+				break
 			}
 		}
 		if !exists {
-			commands = append(commands, dnsCLI(cmd))
+			desired = append(servers, *server)
+			commands = []string{dnsCLI(server.Command)}
+			// Removal of an encrypted upstream also removes routes sharing its address.
+			undo, _, _, e = dnsCardChange(desired, server.Command, nil)
+			if e != nil {
+				jsonReply(w, 409, Object{"error": e.Error()})
+				return
+			}
 		}
 	}
 	oldTransit := routerDNSTransit(text)
-	transitChanged := request.Transit != nil && *request.Transit != oldTransit
-	if transitChanged {
-		cmd := "dns-proxy intercept enable"
-		if *request.Transit {
-			cmd = "dns-proxy no intercept enable"
+	transit := oldTransit
+	if request.Transit != nil && *request.Transit != oldTransit {
+		transit = *request.Transit
+		change, restore := "dns-proxy intercept enable", "dns-proxy no intercept enable"
+		if transit {
+			change, restore = restore, change
 		}
-		commands = append(commands, cmd)
+		commands = append(commands, change)
+		undo = append(undo, restore)
 	}
 	if len(commands) == 0 {
 		jsonReply(w, 200, Object{"ok": true})
 		return
 	}
-	if e = os.MkdirAll(k.dir, 0700); e == nil {
-		e = os.WriteFile(filepath.Join(k.dir, fmt.Sprintf("dns-before-%d.txt", time.Now().UnixNano())), []byte(text), 0600)
-	}
-	if e != nil {
+	if e = saveDNSBackup(k.dir, text); e != nil {
 		jsonReply(w, 500, Object{"error": "Не удалось сохранить резервную копию DNS"})
 		return
 	}
@@ -483,33 +420,66 @@ func (a *App) routerDNS(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	if e == nil {
-		var updated string
-		updated, e = k.run(r.Context(), "show running-config")
-		if e == nil && request.Transit != nil && routerDNSTransit(updated) != *request.Transit {
-			e = fmt.Errorf("Роутер не подтвердил изменение транзита DNS")
-		}
-		if e == nil && request.Server != nil {
-			cmd, _ := dnsCommand(*request.Server)
-			found := false
-			vv, _ := parseRouterDNS(updated)
-			for _, v := range vv {
-				if v.Command == cmd {
-					found = true
-				}
-			}
-			if !found {
-				e = fmt.Errorf("Роутер не подтвердил добавление DNS")
-			}
-		}
+		e = k.verifyDNS(r.Context(), desired, transit)
 	}
 	if e == nil {
 		_, e = k.run(r.Context(), "system configuration save")
 	}
 	if e != nil {
-		jsonReply(w, 502, Object{"error": e.Error() + ". Проверь текущее состояние кнопкой Обновить."})
+		ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+		defer cancel()
+		// A failed command may still have reached the router. Verify the final state.
+		err := k.verifyDNS(ctx, servers, oldTransit)
+		if err != nil {
+			for _, cmd := range undo {
+				_, _ = k.run(ctx, cmd)
+			}
+			err = k.verifyDNS(ctx, servers, oldTransit)
+			if err == nil {
+				_, err = k.run(ctx, "system configuration save")
+			}
+		}
+		message := "Изменения DNS не сохранены. Прежние настройки восстановлены."
+		if err != nil {
+			message = "Не удалось подтвердить восстановление DNS. Проверь настройки в Keenetic."
+		}
+		jsonReply(w, 502, Object{"error": message})
 		return
 	}
 	jsonReply(w, 200, Object{"ok": true})
+}
+
+func (k *Keenetic) readDNSConfig(ctx context.Context) (string, error) {
+	text, err := k.run(ctx, "show running-config")
+	if err == nil && strings.TrimSpace(text) == "" {
+		err = fmt.Errorf("Keenetic вернул пустую конфигурацию")
+	}
+	return text, err
+}
+
+func (k *Keenetic) verifyDNS(ctx context.Context, want []routerDNSServer, transit bool) error {
+	text, err := k.readDNSConfig(ctx)
+	if err != nil {
+		return err
+	}
+	got, _ := parseRouterDNS(text)
+	if !dnsSameServers(got, want) || routerDNSTransit(text) != transit {
+		return fmt.Errorf("Роутер не подтвердил настройки DNS")
+	}
+	return nil
+}
+
+var dnsBackupName = regexp.MustCompile(`^dns-before-[0-9]+\.txt$`)
+
+func saveDNSBackup(dir, text string) error {
+	path := filepath.Join(dir, fmt.Sprintf("dns-before-%d.txt", time.Now().UnixNano()))
+	if err := atomicBytes(path, []byte(text)); err != nil {
+		return err
+	}
+	if err := trimMatchingBackups(dir, 10, dnsBackupName.MatchString); err != nil {
+		log.Printf("DNS backup retention: %v", err)
+	}
+	return nil
 }
 
 // CLI removal identifies an upstream by address, not by its route. Reapply the
@@ -541,26 +511,31 @@ func dnsCardChange(servers []routerDNSServer, original string, replacement *rout
 		}
 		desired = append(desired, *replacement)
 	}
-	affected := []routerDNSServer{*target}
-	if replacement != nil && (replacement.Kind != target.Kind || replacement.Address != target.Address) {
-		affected = append(affected, *replacement)
-	}
-	makePlan := func(entries []routerDNSServer) []string {
+	// Plain DNS removal targets the full command. Encrypted upstreams
+	// share one removal command across routes with the same address.
+	makePlan := func(remove []routerDNSServer, entries []routerDNSServer, add *routerDNSServer) []string {
 		out := []string{}
-		for _, a := range affected {
-			out = append(out, dnsRemoval(a))
+		removed := map[string]bool{}
+		for _, v := range remove {
+			cmd := dnsRemoval(v)
+			if !removed[cmd] {
+				out = append(out, cmd)
+				removed[cmd] = true
+			}
 		}
 		for _, v := range entries {
-			for _, a := range affected {
-				if v.Kind == a.Kind && v.Address == a.Address {
-					out = append(out, dnsCLI(v.Command))
-					break
-				}
+			if removed[dnsRemoval(v)] || (add != nil && v.Command == add.Command) {
+				out = append(out, dnsCLI(v.Command))
 			}
 		}
 		return out
 	}
-	return makePlan(desired), makePlan(servers), desired, nil
+	affected := []routerDNSServer{*target}
+	commands := makePlan(affected, desired, replacement)
+	if replacement != nil {
+		affected = append(affected, *replacement)
+	}
+	return commands, makePlan(affected, servers, nil), desired, nil
 }
 func dnsSameServers(a, b []routerDNSServer) bool {
 	if len(a) != len(b) {
