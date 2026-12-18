@@ -172,6 +172,7 @@
 /* Плавный скролл + защита от авто-увеличения текста на iOS.
    background-color нужен, чтобы при overflow-скролле не было белых полос. */
 html {
+    scrollbar-gutter: stable both-edges;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background-color: var(--bg);
@@ -1466,6 +1467,34 @@ button.backup-btn:not(.backup-btn-restore):not(.backup-btn-reset) {
     align-items: center;
     justify-content: center;
     padding: 50px 16px;
+}
+
+/* Opening and closing share the same motion. */
+:is(.modal-overlay,.dns-overlay,.dns-templates-overlay,.geo-picker-modal) {
+    opacity: 0;
+    transition: opacity 180ms ease, display 220ms allow-discrete;
+    pointer-events: none;
+}
+:is(.modal-overlay[style*="display: flex"],.dns-overlay:not([hidden]),.dns-templates-overlay:not([hidden]),.geo-picker-modal:not([hidden])) {
+    opacity: 1;
+    pointer-events: auto;
+}
+:is(.modal-overlay,.dns-overlay,.dns-templates-overlay,.geo-picker-modal) > :is(.modal-content,.dns-window,.geo-picker-card) {
+    translate: 0 8px;
+    scale: .985;
+    transition: translate 220ms cubic-bezier(.2,.8,.2,1), scale 220ms cubic-bezier(.2,.8,.2,1);
+}
+:is(.modal-overlay[style*="display: flex"],.dns-overlay:not([hidden]),.dns-templates-overlay:not([hidden]),.geo-picker-modal:not([hidden])) > :is(.modal-content,.dns-window,.geo-picker-card) {
+    translate: 0 0;
+    scale: 1;
+}
+@starting-style {
+    :is(.modal-overlay[style*="display: flex"],.dns-overlay:not([hidden]),.dns-templates-overlay:not([hidden]),.geo-picker-modal:not([hidden])) { opacity: 0; }
+    :is(.modal-overlay[style*="display: flex"],.dns-overlay:not([hidden]),.dns-templates-overlay:not([hidden]),.geo-picker-modal:not([hidden])) > :is(.modal-content,.dns-window,.geo-picker-card) { translate: 0 8px; scale: .985; }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(.modal-overlay,.dns-overlay,.dns-templates-overlay,.geo-picker-modal),
+    :is(.modal-overlay,.dns-overlay,.dns-templates-overlay,.geo-picker-modal) > :is(.modal-content,.dns-window,.geo-picker-card) { transition: none; }
 }
 
 /* Содержимое модалки: карточка с прокруткой.

@@ -632,10 +632,10 @@
 @layer optiray-interactions {
  :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-group-card:not(.collapsed) > .mt-group-head {
   position:relative !important; z-index:1;
-  box-shadow:0 3px 6px -3px rgba(24,39,58,.22) !important;
+  box-shadow:inset 0 0 0 1px #718399,0 3px 6px -3px rgba(24,39,58,.22) !important;
  }
  [data-theme="dark"] :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-group-card:not(.collapsed) > .mt-group-head {
-  box-shadow:0 3px 6px -3px rgba(0,0,0,.45) !important;
+  box-shadow:inset 0 0 0 1px #8598ac,0 3px 6px -3px rgba(0,0,0,.45) !important;
  }
 }
 
@@ -1327,7 +1327,7 @@
         border:0 !important;
         border-radius:0 4px 4px 0 !important;
         opacity:1 !important;
-        background:color-mix(in srgb,var(--rule-group-color,#888888) 45%,transparent) !important;
+        background:color-mix(in srgb,var(--rule-group-color,#888888) 55%,transparent) !important;
     }
     :is(#mt_modal,#router_dns_modal) :is(.mt-group-color,.xr-group-color)::-webkit-color-swatch-wrapper { padding:0; }
     :is(#mt_modal,#router_dns_modal) :is(.mt-group-color,.xr-group-color)::-webkit-color-swatch {

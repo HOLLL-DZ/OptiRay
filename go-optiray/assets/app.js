@@ -122,21 +122,35 @@ function toggleSubsCollapse() {
     var full = document.getElementById('subs_container');
     var addRow = document.getElementById('subs_add_row');
     var arrow = document.getElementById('subs_arrow');
-    if (!names || !full || !arrow) return;
-    var isCollapsed = full.style.display === 'none';
-    if (isCollapsed) {
+    if (!names || !full || !arrow || full.dataset.animating) return;
+    var opening = full.style.display === 'none';
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (opening) {
         names.style.display = 'none';
         full.style.display = '';
         if (addRow) addRow.style.display = '';
-        arrow.innerHTML = serverChevron(false);
-        localStorage.setItem('subs_collapsed', '0');
-    } else {
-        names.style.display = '';
-        full.style.display = 'none';
-        if (addRow) addRow.style.display = 'none';
-        arrow.innerHTML = serverChevron(true);
-        localStorage.setItem('subs_collapsed', '1');
     }
+    arrow.innerHTML = serverChevron(!opening);
+    localStorage.setItem('subs_collapsed', opening ? '0' : '1');
+    function finish() {
+        if (!opening) {
+            full.style.display = 'none';
+            names.style.display = '';
+            if (addRow) addRow.style.display = 'none';
+        }
+        delete full.dataset.animating;
+    }
+    if (reduced) { finish(); return; }
+    var height = full.getBoundingClientRect().height + 'px';
+    full.dataset.animating = 'true';
+    var motion = full.animate([
+        { height: opening ? '0px' : height, overflow: 'hidden' },
+        { height: opening ? height : '0px', overflow: 'hidden' }
+    ], { duration: 200, easing: 'ease-in-out', fill: 'both' });
+    motion.finished.then(function() {
+        finish();
+        motion.cancel();
+    }, finish);
 }
 
 function applySubsCollapseState() {
@@ -1050,19 +1064,31 @@ function _mtEsc(s) {
 
 /* Генерирует ID в формате OptiRout: ровно 8 hex-символов.
    Другие форматы ломают парсер OptiRout и приводят к потере групп. */
-var OPTIRAY_AUTO_COLOR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.1-2.5H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2Z"/><circle cx="7.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="6.8" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.2" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg>';
+var OPTIRAY_COLOR_PALETTE = [
+    { name: 'Коралл', color: '#D46A72' },
+    { name: 'Терракота', color: '#B86F59' },
+    { name: 'Абрикос', color: '#DB9756' },
+    { name: 'Персик', color: '#E8B18F' },
+    { name: 'Песок', color: '#B8A178' },
+    { name: 'Мёд', color: '#C4A34E' },
+    { name: 'Олива', color: '#919C59' },
+    { name: 'Лайм', color: '#83B653' },
+    { name: 'Шалфей', color: '#8BAE89' },
+    { name: 'Мята', color: '#58B59A' },
+    { name: 'Нефрит', color: '#358F83' },
+    { name: 'Бирюза', color: '#4FA8BE' },
+    { name: 'Лёд', color: '#82B8D5' },
+    { name: 'Лазурь', color: '#598FCB' },
+    { name: 'Индиго', color: '#596AB3' },
+    { name: 'Лаванда', color: '#8580CC' },
+    { name: 'Ирис', color: '#9B61B4' },
+    { name: 'Сирень', color: '#B47BBE' },
+    { name: 'Малина', color: '#C96799' },
+    { name: 'Пыльная роза', color: '#B98690' }
+];
 
 function randomRoutingGroupColor() {
-    // Pick a hue once when creating a group; its saved color stays unchanged.
-    var hue = Math.random() * 6;
-    var chroma = 0.60;
-    var x = chroma * (1 - Math.abs(hue % 2 - 1));
-    var rgb = hue < 1 ? [chroma,x,0] : hue < 2 ? [x,chroma,0] :
-              hue < 3 ? [0,chroma,x] : hue < 4 ? [0,x,chroma] :
-              hue < 5 ? [x,0,chroma] : [chroma,0,x];
-    return '#' + rgb.map(function(channel) {
-        return ('0' + Math.round((channel + 0.20) * 255).toString(16)).slice(-2);
-    }).join('');
+    return OPTIRAY_COLOR_PALETTE[Math.floor(Math.random() * OPTIRAY_COLOR_PALETTE.length)].color;
 }
 
 function _mtNewId() {
@@ -1263,7 +1289,7 @@ function _mtIfacePickerHtml(current, gid) {
 var OPTIRAY_ROUTING_ICONS = {
     drag: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg>',
     delete: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg>',
-    bulk: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h4"/></svg>',
+    bulk: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h12M8 10h12M8 15h5M4 5h.01M4 10h.01M4 15h.01M18 14v8m-4-4h8"/></svg>',
     copy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>',
     toggle: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
 };
@@ -2068,8 +2094,31 @@ document.addEventListener('click', function(e) {
         if (typeof _mtCollectFromUi === 'function') {
             if (!_mtCollectFromUi()) return;
         }
-        MT_UI.collapsed[gid4] = !MT_UI.collapsed[gid4];
-        mtRenderGroups();
+        if (card3.dataset.animating) return;
+        var opening = card3.classList.contains('collapsed');
+        var startHeight = card3.offsetHeight;
+        var body = card3.querySelector('.mt-group-body');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !body) {
+            card3.classList.toggle('collapsed', !opening);
+            MT_UI.collapsed[gid4] = !opening;
+            return;
+        }
+        if (opening) {
+            card3.classList.remove('collapsed');
+            MT_UI.collapsed[gid4] = false;
+        }
+        var endHeight = opening ? card3.offsetHeight : startHeight - body.offsetHeight;
+        card3.dataset.animating = 'true';
+        var motion = card3.animate([
+            { height: startHeight + 'px', overflow: 'hidden' },
+            { height: endHeight + 'px', overflow: 'hidden' }
+        ], { duration: 200, easing: 'ease-in-out', fill: 'both' });
+        motion.finished.then(function() {
+            card3.classList.toggle('collapsed', !opening);
+            MT_UI.collapsed[gid4] = !opening;
+            delete card3.dataset.animating;
+            motion.cancel();
+        });
         return;
     }
 }, true);
@@ -5352,10 +5401,7 @@ document.addEventListener('DOMContentLoaded',function(){
   button.innerHTML='<svg viewBox="0 0 18 26" width="14" height="18" fill="none" stroke="currentColor" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1 0H17V25L9 20L1 25Z"/></svg>';
   syncFavoriteButton(button,button.classList.contains('active'));
  });
- document.querySelectorAll('.sub-row .dice-btn').forEach(function(button){
-  button.innerHTML=OPTIRAY_AUTO_COLOR_ICON;
-  button.title='Выбрать другой случайный цвет';button.setAttribute('aria-label',button.title);
- });
+
 });
 
 
@@ -5947,6 +5993,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var picker = row.querySelector('.color-btn');
         if (!picker) return;
         row.appendChild(picker);
+        var oldControls = row.querySelector('.color-picker-group');
+        if (oldControls) oldControls.remove();
         picker.setAttribute('aria-label', 'Выбрать цвет подписки');
         picker.addEventListener('input', function () {
             previewSubscriptionColor(Number(row.dataset.subId), picker.value);
@@ -5992,7 +6040,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var actions = {
         '.mt-add-group':['Добавить','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>'],
         '.mt-global-iface-btn':['Интерфейс','<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M5.5 8v3h13V8M12 11v5"/>'],
-        '.mt-paste-group-btn':['Вставить','<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/>'],
+        '.mt-paste-group-btn':['Вставить','<path d="M8 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3M10 3v4h6V3M2 12h10m-4-4 4 4-4 4"/>'],
         '.mt-reload-btn':['Обновить','<path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5M4 13a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/>']
     };
     Object.keys(actions).forEach(function(selector){
@@ -6291,7 +6339,15 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 (function(){
  var menu,anchor,dialog;
- function closeMenu(){if(menu)menu.remove();menu=null;if(anchor)anchor.setAttribute('aria-expanded','false');}
+ function closeMenu(){
+  var closing=menu;menu=null;
+  if(anchor)anchor.setAttribute('aria-expanded','false');
+  if(!closing)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){closing.remove();return;}
+  closing.style.pointerEvents='none';
+  var animation=closing.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(-5px) scale(.98)'}],{duration:150,easing:'ease-in',fill:'forwards'});
+  animation.finished.then(function(){closing.remove();},function(){closing.remove();});
+ }
  function enhance(root){if(!root.querySelectorAll)return;var cards=Array.from(root.querySelectorAll('.server-card'));if(root.matches&&root.matches('.server-card'))cards.unshift(root);cards.forEach(function(card){if(card.querySelector('.server-menu-trigger'))return;var button=document.createElement('button');button.type='button';button.className='server-menu-trigger';button.setAttribute('aria-label','Действия с сервером');button.setAttribute('aria-haspopup','menu');button.setAttribute('aria-expanded','false');button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';card.appendChild(button);});}
  async function viewConfig(card){
   closeMenu();
@@ -7020,3 +7076,128 @@ document.addEventListener('DOMContentLoaded',function(){
   button.title=restore?'Восстановить из файла':'Сохранить в файл';button.setAttribute('aria-label',button.title);
  });
 });
+
+/* Shared palette for subscription accents and routing groups. */
+(function () {
+    var menu, source, anchor, preview, caption;
+    var selector = '.sub-row .color-btn, .mt-group-color, .xr-group-color';
+
+    function showPreview(color, name) {
+        preview.style.backgroundColor = color;
+        caption.textContent = name || color.toUpperCase();
+    }
+
+    function currentPreview() {
+        if (!source) return;
+        var selected = OPTIRAY_COLOR_PALETTE.find(function (item) {
+            return item.color.toLowerCase() === source.value.toLowerCase();
+        });
+        showPreview(source.value, selected && selected.name);
+    }
+
+    function choose(color) {
+        var input = source;
+        menu.hidePopover();
+        if (!input || !input.isConnected || input.disabled) return;
+        if (anchor && anchor.isConnected) anchor.focus({preventScroll: true});
+        if (input.value.toLowerCase() === color.toLowerCase()) return;
+        input.value = color;
+        input.dispatchEvent(new Event('input', {bubbles: true}));
+        input.dispatchEvent(new Event('change', {bubbles: true}));
+    }
+
+    function createMenu() {
+        menu = document.createElement('div');
+        menu.className = 'color-palette-menu';
+        menu.popover = 'auto';
+        menu.tabIndex = -1;
+        menu.setAttribute('role', 'group');
+        menu.setAttribute('aria-label', 'Выбор цвета');
+        menu.innerHTML = '<div class="color-palette-preview"><span class="color-palette-circle" aria-hidden="true"></span><div><strong>Цвет</strong><small></small></div></div><div class="color-palette-grid"></div>';
+        preview = menu.querySelector('.color-palette-circle');
+        caption = menu.querySelector('small');
+        var grid = menu.querySelector('.color-palette-grid');
+        OPTIRAY_COLOR_PALETTE.forEach(function (item) {
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'color-palette-swatch';
+            button.style.setProperty('--swatch', item.color);
+            button.dataset.color = item.color;
+            button.title = item.name;
+            button.setAttribute('aria-label', item.name);
+            button.addEventListener('pointerenter', function () { showPreview(item.color, item.name); });
+            button.addEventListener('pointerleave', currentPreview);
+            button.addEventListener('focus', function () { showPreview(item.color, item.name); });
+            button.addEventListener('blur', currentPreview);
+            button.addEventListener('click', function () { choose(item.color); });
+            grid.appendChild(button);
+        });
+        menu.addEventListener('toggle', function () {
+            if (!menu.matches(':popover-open') && source) {
+                if (anchor) anchor.setAttribute('aria-expanded', 'false');
+                source = null;
+                anchor = null;
+            }
+        });
+        document.body.appendChild(menu);
+    }
+
+    function open(input, trigger) {
+        if (!menu) createMenu();
+        if (menu.matches(':popover-open')) {
+            if (anchor === trigger) { menu.hidePopover(); return; }
+            if (anchor) anchor.setAttribute('aria-expanded', 'false');
+            menu.hidePopover();
+        }
+        source = input;
+        anchor = trigger;
+        anchor.setAttribute('aria-expanded', 'true');
+        anchor.setAttribute('aria-haspopup', 'true');
+        currentPreview();
+        menu.querySelectorAll('.color-palette-swatch').forEach(function (button) {
+            button.setAttribute('aria-pressed', String(button.dataset.color.toLowerCase() === input.value.toLowerCase()));
+        });
+        var rect = trigger.getBoundingClientRect();
+        menu.showPopover();
+        var left = Math.max(8, Math.min(rect.left, innerWidth - menu.offsetWidth - 8));
+        var top = rect.bottom + 5;
+        if (top + menu.offsetHeight > innerHeight - 8) top = Math.max(8, rect.top - menu.offsetHeight - 5);
+        menu.style.left = left + 'px';
+        menu.style.top = top + 'px';
+        menu.focus({preventScroll: true});
+        currentPreview();
+    }
+
+    document.addEventListener('click', function (event) {
+        var input = event.target.closest(selector);
+        if (!input || input.disabled) return;
+        event.preventDefault();
+        event.stopPropagation();
+        open(input, input);
+    }, true);
+
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('#servers_container .sub-section > .sub-header').forEach(function (header) {
+            var id = header.parentElement.id.replace('sub-section-', '');
+            var row = document.getElementById('sub-row-' + id);
+            var input = row && row.querySelector('.color-btn');
+            if (!input) return;
+            var button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'subscription-color-trigger';
+            button.title = 'Выбрать цвет подписки';
+            button.setAttribute('aria-label', button.title);
+            button.setAttribute('aria-haspopup', 'true');
+            button.setAttribute('aria-expanded', 'false');
+            button.addEventListener('click', function (event) {
+                event.stopPropagation();
+                if (!input.disabled) open(input, button);
+            });
+            header.appendChild(button);
+        });
+    });
+
+    window.addEventListener('resize', function () {
+        if (menu && menu.matches(':popover-open')) menu.hidePopover();
+    });
+})();

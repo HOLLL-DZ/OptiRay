@@ -36,7 +36,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var actions = {
         '.mt-add-group':['Добавить','<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 8v8M8 12h8"/>'],
         '.mt-global-iface-btn':['Интерфейс','<rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><path d="M5.5 8v3h13V8M12 11v5"/>'],
-        '.mt-paste-group-btn':['Вставить','<rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h6"/>'],
+        '.mt-paste-group-btn':['Вставить','<path d="M8 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-3M10 3v4h6V3M2 12h10m-4-4 4 4-4 4"/>'],
         '.mt-reload-btn':['Обновить','<path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5M4 13a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/>']
     };
     Object.keys(actions).forEach(function(selector){
@@ -335,7 +335,15 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 (function(){
  var menu,anchor,dialog;
- function closeMenu(){if(menu)menu.remove();menu=null;if(anchor)anchor.setAttribute('aria-expanded','false');}
+ function closeMenu(){
+  var closing=menu;menu=null;
+  if(anchor)anchor.setAttribute('aria-expanded','false');
+  if(!closing)return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){closing.remove();return;}
+  closing.style.pointerEvents='none';
+  var animation=closing.animate([{opacity:1,transform:'translateY(0) scale(1)'},{opacity:0,transform:'translateY(-5px) scale(.98)'}],{duration:150,easing:'ease-in',fill:'forwards'});
+  animation.finished.then(function(){closing.remove();},function(){closing.remove();});
+ }
  function enhance(root){if(!root.querySelectorAll)return;var cards=Array.from(root.querySelectorAll('.server-card'));if(root.matches&&root.matches('.server-card'))cards.unshift(root);cards.forEach(function(card){if(card.querySelector('.server-menu-trigger'))return;var button=document.createElement('button');button.type='button';button.className='server-menu-trigger';button.setAttribute('aria-label','Действия с сервером');button.setAttribute('aria-haspopup','menu');button.setAttribute('aria-expanded','false');button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';card.appendChild(button);});}
  async function viewConfig(card){
   closeMenu();

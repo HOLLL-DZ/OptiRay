@@ -586,6 +586,8 @@ document.addEventListener('DOMContentLoaded', function () {
         var picker = row.querySelector('.color-btn');
         if (!picker) return;
         row.appendChild(picker);
+        var oldControls = row.querySelector('.color-picker-group');
+        if (oldControls) oldControls.remove();
         picker.setAttribute('aria-label', 'Выбрать цвет подписки');
         picker.addEventListener('input', function () {
             previewSubscriptionColor(Number(row.dataset.subId), picker.value);

@@ -2038,6 +2038,32 @@
     padding: 4px;
     -webkit-overflow-scrolling: touch;
 }
+/* Shared dropdown opening and closing motion. */
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd),
+.mt-add-menu {
+    opacity: 0;
+    translate: 0 -5px;
+    scale: .98;
+    transform-origin: top center;
+    transition: opacity 150ms ease, translate 150ms ease, scale 150ms ease, display 150ms allow-discrete, overlay 150ms allow-discrete;
+}
+:is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd)[style*="display: block"], .mt-add-menu:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+}
+@starting-style {
+    :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd)[style*="display: block"], .mt-add-menu:popover-open { opacity: 0; translate: 0 -5px; scale: .98; }
+}
+@keyframes optiray-menu-enter {
+    from { opacity: 0; transform: translateY(-5px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+    :is(#mt_global_iface_dd,#mt_group_iface_dd,#optiray_select_dd),
+.mt-add-menu { transition: none; }
+    #server_actions_menu { animation: none !important; }
+}
 [data-theme="dark"] :is(#mt_global_iface_dd, #mt_group_iface_dd, #optiray_select_dd) {
     background: var(--surface-2);
     border-color: var(--ui-control-outline);
@@ -2480,7 +2506,7 @@
 :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar { margin:0 !important; }
 :is(#mt_modal,#router_dns_modal) .mt-add-group { flex:0 0 auto !important; }
 :is(#mt_modal,#router_dns_modal) .mt-root { min-height:0 !important; overflow-y:auto !important; overscroll-behavior:contain; padding:18px 26px 26px !important; margin:0 !important; border:0 !important; border-radius:0 !important; background:var(--bg) !important; }
-:is(#mt_modal,#router_dns_modal) .mt-group-card { margin-bottom:10px; border:1px solid var(--line); border-radius:12px; background:var(--bg); overflow:visible; }
+:is(#mt_modal,#router_dns_modal) .mt-group-card { margin-bottom:10px; border:1px solid var(--line); border-radius:12px; background:var(--bg); overflow:hidden; transition:border-color 180ms ease, box-shadow 180ms ease; }
 :is(#mt_modal,#router_dns_modal) .mt-group-card[hidden] { display:none !important; }
 :is(#mt_modal,#router_dns_modal) .mt-group-head { display:flex !important; align-items:center; gap:10px !important; padding:12px 14px !important; background:var(--surface-2); border-radius:12px; flex-wrap:nowrap !important; }
 :is(#mt_modal,#router_dns_modal) .mt-group-name { flex:1 !important; width:auto !important; min-width:90px !important; font-size:var(--text-size) !important; font-weight:var(--text-weight); }
@@ -2491,7 +2517,11 @@
 :is(#mt_modal,#router_dns_modal) .mt-iface-desc { font-size:var(--text-size) !important; }
 :is(#mt_modal,#router_dns_modal) .mt-group-color { width:20px !important; height:20px !important; min-width:20px; }
 :is(#mt_modal,#router_dns_modal) .mt-group-rule-count { color:var(--text-2); font-size:var(--text-size); white-space:nowrap; }
-:is(#mt_modal,#router_dns_modal) .mt-group-body { padding:16px !important; border-top:1px solid var(--line); }
+:is(#mt_modal,#router_dns_modal) .mt-group-body { min-height:0; padding:16px !important; border-top:1px solid var(--line); overflow:hidden; }
+@media(prefers-reduced-motion:reduce) {
+ :is(#mt_modal,#router_dns_modal) .mt-group-card,
+ :is(#mt_modal,#router_dns_modal) .mt-group-body { transition:none !important; animation:none !important; }
+}
 :is(#mt_modal,#router_dns_modal) .mt-group-actions { gap:6px; }
 :is(#mt_modal,#router_dns_modal) .rt-icon-btn, :is(#mt_modal,#router_dns_modal) .mt-groups-toolbar button, :is(#mt_modal,#router_dns_modal) .rt-import-export-btn, :is(#mt_modal,#router_dns_modal) .mt-add-rule, :is(#mt_modal,#router_dns_modal) .mt-modal-footer .btn, :is(#mt_modal,#router_dns_modal) .mt-reset-btn {
  display:inline-flex !important; align-items:center; justify-content:center; gap:8px; border:1px solid var(--mt-action-line) !important; border-radius:10px !important; background:var(--mt-action-bg) !important; color:var(--mt-action-text) !important; min-height:38px; font-family:var(--text-font-family); font-size:var(--text-size); font-weight:var(--text-weight); cursor:pointer;

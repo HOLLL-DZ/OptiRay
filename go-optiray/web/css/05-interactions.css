@@ -550,12 +550,12 @@ body input[type="checkbox"],
  --text-weight:var(--text-style-9-weight) !important;
 }
 
-/* Group colors form a 12px strip with 50% transparency instead of a circular swatch. */
+/* Group colors form a 12px strip with 40% transparency instead of a circular swatch. */
 :is(#mt_modal,#router_dns_modal) .mt-group-head, :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head { position:relative; isolation:isolate; }
 :is(#mt_modal,#router_dns_modal) .mt-group-head::before, :is(#mt_modal,#router_dns_modal) #routing_modal .rt-group-head::before {
  content:""; position:absolute; left:0; top:0; bottom:0; width:12px; pointer-events:none; z-index:-1;
  border-radius:11px 0 0 11px;
- background:color-mix(in srgb,var(--rule-group-color,#888888) 50%,transparent);
+ background:color-mix(in srgb,var(--rule-group-color,#888888) 60%,transparent);
 }
 :is(#mt_modal,#router_dns_modal) .mt-group-color, :is(#mt_modal,#router_dns_modal) #routing_modal .xr-category-dot {
  visibility:hidden !important; width:0 !important; min-width:0 !important; padding:0 !important; border:0 !important;
@@ -2407,7 +2407,7 @@ hr.subscriptions-divider { height:0; border:0; border-top:2px solid var(--line);
         bottom:4px;
         width:12px;
         border-radius:6px;
-        background:color-mix(in srgb,var(--subscription-color,#1971c2) 50%,transparent);
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 60%,transparent);
         pointer-events:none;
     }
     #subs_container .sub-row .color-btn {
@@ -2569,7 +2569,7 @@ hr.subscriptions-divider { height:0; border:0; border-top:2px solid var(--line);
         width:auto !important;
         height:8px !important;
         border-radius:4px !important;
-        background:color-mix(in srgb,var(--subscription-color,#1971c2) 50%,transparent) !important;
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 60%,transparent) !important;
     }
     .subs-header-group:has(#subs_names_container[style*="none"]) > .btn-toggle-subs,
     .subs-header-group:has(#subs_names_container:empty) > .btn-toggle-subs {
@@ -3154,7 +3154,7 @@ hr.subscriptions-divider { height:0; border:0; border-top:2px solid var(--line);
     #servers_container .sub-header::before {
         content:''; position:absolute; left:4px; top:4px; bottom:4px;
         width:12px; border-radius:6px;
-        background:color-mix(in srgb,var(--subscription-color,#1971c2) 50%,transparent);
+        background:color-mix(in srgb,var(--subscription-color,#1971c2) 60%,transparent);
     }
     #servers_container .sub-title::before { display:none !important; }
     #servers_container .sub-header .sub-actions {

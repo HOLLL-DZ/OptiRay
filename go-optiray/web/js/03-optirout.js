@@ -44,19 +44,31 @@ function _mtEsc(s) {
 
 /* Генерирует ID в формате OptiRout: ровно 8 hex-символов.
    Другие форматы ломают парсер OptiRout и приводят к потере групп. */
-var OPTIRAY_AUTO_COLOR_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.5 1.5 0 0 1 1.1-2.5H17a4 4 0 0 0 4-4c0-4.4-4-8.2-9-8.2Z"/><circle cx="7.5" cy="10" r="1" fill="currentColor" stroke="none"/><circle cx="10.5" cy="6.8" r="1" fill="currentColor" stroke="none"/><circle cx="15" cy="7.2" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/></svg>';
+var OPTIRAY_COLOR_PALETTE = [
+    { name: 'Коралл', color: '#D46A72' },
+    { name: 'Терракота', color: '#B86F59' },
+    { name: 'Абрикос', color: '#DB9756' },
+    { name: 'Персик', color: '#E8B18F' },
+    { name: 'Песок', color: '#B8A178' },
+    { name: 'Мёд', color: '#C4A34E' },
+    { name: 'Олива', color: '#919C59' },
+    { name: 'Лайм', color: '#83B653' },
+    { name: 'Шалфей', color: '#8BAE89' },
+    { name: 'Мята', color: '#58B59A' },
+    { name: 'Нефрит', color: '#358F83' },
+    { name: 'Бирюза', color: '#4FA8BE' },
+    { name: 'Лёд', color: '#82B8D5' },
+    { name: 'Лазурь', color: '#598FCB' },
+    { name: 'Индиго', color: '#596AB3' },
+    { name: 'Лаванда', color: '#8580CC' },
+    { name: 'Ирис', color: '#9B61B4' },
+    { name: 'Сирень', color: '#B47BBE' },
+    { name: 'Малина', color: '#C96799' },
+    { name: 'Пыльная роза', color: '#B98690' }
+];
 
 function randomRoutingGroupColor() {
-    // Pick a hue once when creating a group; its saved color stays unchanged.
-    var hue = Math.random() * 6;
-    var chroma = 0.60;
-    var x = chroma * (1 - Math.abs(hue % 2 - 1));
-    var rgb = hue < 1 ? [chroma,x,0] : hue < 2 ? [x,chroma,0] :
-              hue < 3 ? [0,chroma,x] : hue < 4 ? [0,x,chroma] :
-              hue < 5 ? [x,0,chroma] : [chroma,0,x];
-    return '#' + rgb.map(function(channel) {
-        return ('0' + Math.round((channel + 0.20) * 255).toString(16)).slice(-2);
-    }).join('');
+    return OPTIRAY_COLOR_PALETTE[Math.floor(Math.random() * OPTIRAY_COLOR_PALETTE.length)].color;
 }
 
 function _mtNewId() {
@@ -257,7 +269,7 @@ function _mtIfacePickerHtml(current, gid) {
 var OPTIRAY_ROUTING_ICONS = {
     drag: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg>',
     delete: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg>',
-    bulk: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="16" rx="2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6m-6 4h4"/></svg>',
+    bulk: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h12M8 10h12M8 15h5M4 5h.01M4 10h.01M4 15h.01M18 14v8m-4-4h8"/></svg>',
     copy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>',
     toggle: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>'
 };
@@ -1062,8 +1074,31 @@ document.addEventListener('click', function(e) {
         if (typeof _mtCollectFromUi === 'function') {
             if (!_mtCollectFromUi()) return;
         }
-        MT_UI.collapsed[gid4] = !MT_UI.collapsed[gid4];
-        mtRenderGroups();
+        if (card3.dataset.animating) return;
+        var opening = card3.classList.contains('collapsed');
+        var startHeight = card3.offsetHeight;
+        var body = card3.querySelector('.mt-group-body');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !body) {
+            card3.classList.toggle('collapsed', !opening);
+            MT_UI.collapsed[gid4] = !opening;
+            return;
+        }
+        if (opening) {
+            card3.classList.remove('collapsed');
+            MT_UI.collapsed[gid4] = false;
+        }
+        var endHeight = opening ? card3.offsetHeight : startHeight - body.offsetHeight;
+        card3.dataset.animating = 'true';
+        var motion = card3.animate([
+            { height: startHeight + 'px', overflow: 'hidden' },
+            { height: endHeight + 'px', overflow: 'hidden' }
+        ], { duration: 200, easing: 'ease-in-out', fill: 'both' });
+        motion.finished.then(function() {
+            card3.classList.toggle('collapsed', !opening);
+            MT_UI.collapsed[gid4] = !opening;
+            delete card3.dataset.animating;
+            motion.cancel();
+        });
         return;
     }
 }, true);

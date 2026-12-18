@@ -122,21 +122,35 @@ function toggleSubsCollapse() {
     var full = document.getElementById('subs_container');
     var addRow = document.getElementById('subs_add_row');
     var arrow = document.getElementById('subs_arrow');
-    if (!names || !full || !arrow) return;
-    var isCollapsed = full.style.display === 'none';
-    if (isCollapsed) {
+    if (!names || !full || !arrow || full.dataset.animating) return;
+    var opening = full.style.display === 'none';
+    var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (opening) {
         names.style.display = 'none';
         full.style.display = '';
         if (addRow) addRow.style.display = '';
-        arrow.innerHTML = serverChevron(false);
-        localStorage.setItem('subs_collapsed', '0');
-    } else {
-        names.style.display = '';
-        full.style.display = 'none';
-        if (addRow) addRow.style.display = 'none';
-        arrow.innerHTML = serverChevron(true);
-        localStorage.setItem('subs_collapsed', '1');
     }
+    arrow.innerHTML = serverChevron(!opening);
+    localStorage.setItem('subs_collapsed', opening ? '0' : '1');
+    function finish() {
+        if (!opening) {
+            full.style.display = 'none';
+            names.style.display = '';
+            if (addRow) addRow.style.display = 'none';
+        }
+        delete full.dataset.animating;
+    }
+    if (reduced) { finish(); return; }
+    var height = full.getBoundingClientRect().height + 'px';
+    full.dataset.animating = 'true';
+    var motion = full.animate([
+        { height: opening ? '0px' : height, overflow: 'hidden' },
+        { height: opening ? height : '0px', overflow: 'hidden' }
+    ], { duration: 200, easing: 'ease-in-out', fill: 'both' });
+    motion.finished.then(function() {
+        finish();
+        motion.cancel();
+    }, finish);
 }
 
 function applySubsCollapseState() {

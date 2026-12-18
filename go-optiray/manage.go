@@ -114,7 +114,7 @@ func (a *App) manageSubscriptions(ctx context.Context, form url.Values) error {
 					id = n
 				}
 			}
-			d["subscriptions"] = append(subs, Object{"id": id + 1, "name": fmt.Sprintf("Новое подкл. #%d", id+1), "url": "", "use_hwid": false, "color": []string{"#2b8a3e", "#1971c2", "#d9480f", "#862e9c", "#0c8599", "#e67700", "#495057"}[rand.IntN(7)], "servers": []any{}})
+			d["subscriptions"] = append(subs, Object{"id": id + 1, "name": fmt.Sprintf("Новое подкл. #%d", id+1), "url": "", "use_hwid": false, "color": []string{"#D46A72", "#B86F59", "#DB9756", "#E8B18F", "#B8A178", "#C4A34E", "#919C59", "#83B653", "#8BAE89", "#58B59A", "#358F83", "#4FA8BE", "#82B8D5", "#598FCB", "#596AB3", "#8580CC", "#9B61B4", "#B47BBE", "#C96799", "#B98690"}[rand.IntN(20)], "servers": []any{}})
 			return nil
 		}
 		if strings.HasPrefix(action, "del_") {

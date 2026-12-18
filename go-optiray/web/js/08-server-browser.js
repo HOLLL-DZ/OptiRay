@@ -156,9 +156,6 @@ document.addEventListener('DOMContentLoaded',function(){
   button.innerHTML='<svg viewBox="0 0 18 26" width="14" height="18" fill="none" stroke="currentColor" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M1 0H17V25L9 20L1 25Z"/></svg>';
   syncFavoriteButton(button,button.classList.contains('active'));
  });
- document.querySelectorAll('.sub-row .dice-btn').forEach(function(button){
-  button.innerHTML=OPTIRAY_AUTO_COLOR_ICON;
-  button.title='Выбрать другой случайный цвет';button.setAttribute('aria-label',button.title);
- });
+
 });
 
