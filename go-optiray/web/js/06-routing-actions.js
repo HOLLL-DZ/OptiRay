@@ -61,7 +61,7 @@
 
     function scan() {
         var modal = document.getElementById('mt_modal');
-        if (!modal || modal.style.display !== 'flex') return;
+        if (!modal || modal.style.display !== 'flex' || !MT_STATE.config) return;
         var entries = new Map();
         var groups = new Map((MT_STATE.config?.groups || []).map(g => [g.id,g]));
         modal.querySelectorAll('.mt-dup-badge-group').forEach(el => el.remove());
@@ -87,6 +87,8 @@
                     var key = normRule(r.type,r.rule);
                     add(key,items.get(key));
                 });
+            } else if (card.dataset.rulesDeferred === '1') {
+                (group?.rules || []).filter(r => r.enable !== false).forEach(r => add(normRule(r.type,r.rule),null));
             } else card.querySelectorAll('.mt-rule').forEach(row => {
                 if (!row.querySelector('.mt-rule-enable')?.checked) return;
                 var el = row.querySelector('.mt-rule-input');
@@ -147,6 +149,7 @@
             badge.title=[...info.details].join('\n\n');
             card.querySelector('.mt-group-name').after(badge);
         });
+        if (window.__mtRefreshSaveBtn) window.__mtRefreshSaveBtn();
     }
 
     function schedule() {
@@ -159,7 +162,7 @@
 
     document.addEventListener('input', function(e) {
         var t = e.target;
-        if (t && t.classList && t.classList.contains('mt-rule-input') &&
+        if (t && t.matches('.mt-rule-input,.mt-group-name') &&
             t.closest && t.closest('#mt_modal')) schedule();
     }, true);
 
@@ -223,12 +226,8 @@
         return r;
     };
 
-    setInterval(function() {
-        var modal = document.getElementById('mt_modal');
-        if (modal && modal.style.display === 'flex') scan();
-    }, 2000);
-
-    // Экспорт для внешних проверок (save guard)
+    // Export debounced updates and synchronous validation for the save guard.
+    window.__mtScheduleDups = schedule;
     window.__mtScanDups = scan;
 
     if (window.console && console.log) {
@@ -242,13 +241,13 @@
     if (window.__MT_SAVE_GUARD) return;
     window.__MT_SAVE_GUARD = true;
 
-    function _mtCountDups() {
+    function _mtCountDups(force) {
         var modal = document.getElementById('mt_modal');
         if (!modal || modal.style.display !== 'flex') return { dups: 0, confs: 0 };
 
         // Форсируем свежий пересчёт, чтобы не было race с debounce
-        if (typeof window.__mtScanDups === 'function') {
-            try { window.__mtScanDups(); } catch(e) {}
+        if (force !== false && typeof window.__mtScanDups === 'function') {
+            window.__mtScanDups();
         }
         return {
             dups: 0,
@@ -280,7 +279,7 @@
             btn.title = '';
             return;
         }
-        var r = _mtCountDups();
+        var r = _mtCountDups(false);
         var blocked = (r.dups > 0 || r.confs > 0);
 
         btn.classList.toggle('mt-blocked', blocked);
@@ -366,11 +365,6 @@
         return r;
     };
 
-    // Периодический пересчёт (страховка от пропущенных событий)
-    setInterval(function() {
-        var modal = document.getElementById('mt_modal');
-        if (modal && modal.style.display === 'flex') _mtRefreshSaveBtn();
-    }, 1500);
 
     if (window.console && console.log) {
         console.log('optiray: MT save guard installed');
@@ -565,6 +559,7 @@
         // Автопереключение (только при вводе и без ручного выбора)
         if (autoSwitch && !manual && detected && detected !== typeEl.value) {
             typeEl.value = detected;
+            if (typeEl.optiraySyncLabel) typeEl.optiraySyncLabel();
             // Вспышка — пользователь видит, что тип переключился
             typeEl.classList.remove('mt-type-flash');
             void typeEl.offsetWidth;
@@ -611,10 +606,10 @@
     }, true);
 
     // При открытии/перерисовке — только подсветка, без автопереключения
-    function scanAll() {
+    function scanAll(root) {
         var modal = document.getElementById('mt_modal');
         if (!modal || modal.style.display !== 'flex') return;
-        var rules = modal.querySelectorAll('.mt-rule');
+        var rules = (root && root.nodeType === 1 ? root : modal).querySelectorAll('.mt-rule');
         for (var i = 0; i < rules.length; i++) {
             mtApplyDetection(rules[i], false);
         }
@@ -630,10 +625,6 @@
         return r;
     };
 
-    setInterval(function() {
-        var modal = document.getElementById('mt_modal');
-        if (modal && modal.style.display === 'flex') scanAll();
-    }, 2000);
 
     window.mtDetectRuleType = mtDetectRuleType;
     window.mtParseImportedRule = function(value) {

@@ -159,7 +159,9 @@ function applySubsCollapseState() {
     var addRow = document.getElementById('subs_add_row');
     var arrow = document.getElementById('subs_arrow');
     if (!names || !full || !arrow) return;
-    if (localStorage.getItem('subs_collapsed') === '1') {
+    var collapsed = document.documentElement.hasAttribute('data-subs-initial-collapsed');
+    try { collapsed = localStorage.getItem('subs_collapsed') === '1'; } catch (e) {}
+    if (collapsed) {
         names.style.display = '';
         full.style.display = 'none';
         if (addRow) addRow.style.display = 'none';
@@ -170,6 +172,7 @@ function applySubsCollapseState() {
         if (addRow) addRow.style.display = '';
         arrow.innerHTML = serverChevron(false);
     }
+    document.documentElement.removeAttribute('data-subs-initial-collapsed');
 }
 
 async function setOptirayAppearance(appearance) {
@@ -1311,10 +1314,7 @@ function _mtRuleHtml(gid, r) {
         + '</div>';
 }
 
-function _mtGroupHtml(g) {
-    var isCollapsed = !!(MT_UI && MT_UI.collapsed && MT_UI.collapsed[g.id]);
-    var collapsed = isCollapsed ? ' collapsed' : '';
-    var off = (g.enable === false) ? ' mt-group-off' : '';
+function _mtGroupRulesHtml(g) {
     var rulesHtml = '';
     var rs = g.rules || [];
     var geo = g.geo_source;
@@ -1329,7 +1329,28 @@ function _mtGroupHtml(g) {
     }
     if (!rs.length) rs = [{id: _mtNewId(), type: 'namespace', rule: '', enable: true}];
     if (!geo) for (var i = 0; i < rs.length; i++) rulesHtml += _mtRuleHtml(g.id, rs[i]);
-    return '<div class="mt-group-card' + collapsed + off + '" style="--rule-group-color:' + (/^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#888888') + '" data-gid="' + _mtEsc(g.id) + '">'
+    return rulesHtml;
+}
+
+function _mtEnsureGroupRules(card) {
+    if (!card || card.dataset.rulesDeferred !== '1') return;
+    var group = (MT_STATE.config?.groups || []).find(function(g) { return g.id === card.dataset.gid; });
+    if (!group) return;
+    var rules = card.querySelector('.mt-rules');
+    rules.innerHTML = _mtGroupRulesHtml(group);
+    delete card.dataset.rulesDeferred;
+    if (window.optirayEnhanceSelect) rules.querySelectorAll('select.mt-rule-type').forEach(window.optirayEnhanceSelect);
+    if (window.__mtScanRuleTypes) window.__mtScanRuleTypes(card);
+    if (window.__mtScheduleDups) window.__mtScheduleDups();
+}
+
+function _mtGroupHtml(g) {
+    var isCollapsed = !!(MT_UI && MT_UI.collapsed && MT_UI.collapsed[g.id]);
+    var collapsed = isCollapsed ? ' collapsed' : '';
+    var off = (g.enable === false) ? ' mt-group-off' : '';
+    var geo = g.geo_source;
+    var rulesHtml = isCollapsed ? '' : _mtGroupRulesHtml(g);
+    return '<div class="mt-group-card' + collapsed + off + '" style="--rule-group-color:' + (/^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#888888') + '" data-gid="' + _mtEsc(g.id) + '"' + (isCollapsed ? ' data-rules-deferred="1"' : '') + '>'
         + '<div class="mt-group-head">'
         +   '<span class="mt-group-drag" title="Перетащить"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg></span>'
         +   '<label class="rt-check" title="Включить группу"><input type="checkbox" class="mt-group-enable"' + (g.enable !== false ? ' checked' : '') + '></label>'
@@ -1363,6 +1384,7 @@ function mtRenderGroups() {
     var groups = cfg.groups || [];
     if (!groups.length) {
         cont.innerHTML = '<div style="text-align:center;color:var(--text-2);padding:20px;font-size:var(--text-size);">Групп нет. Нажмите «+ Добавить группу».</div>';
+        if (window.__mtScheduleDups) window.__mtScheduleDups();
         return;
     }
     var html = '';
@@ -1382,6 +1404,8 @@ function mtRenderGroups() {
     }
     cont.innerHTML = html;
     mtFilterGroups();
+    if (window.__mtScanRuleTypes) window.__mtScanRuleTypes();
+    if (window.__mtScheduleDups) window.__mtScheduleDups();
     if (failed > 0) {
         _mtSetStatus('Внимание: ' + failed + ' групп(ы) не отрендерились. Не сохраняйте до исправления!', 'err');
     }
@@ -1445,7 +1469,7 @@ function _mtCollectFromUi(silent) {
         if (MT_UI && MT_UI.collapsed) {
             MT_UI.collapsed[gid] = card.classList.contains('collapsed');
         }
-        if (g.geo_source) { newGroups.push(g); return; }
+        if (g.geo_source || card.dataset.rulesDeferred === '1') { newGroups.push(g); return; }
         var newRules = [];
         card.querySelectorAll('.mt-rule').forEach(function(rEl) {
             var rid = rEl.getAttribute('data-rid');
@@ -1540,6 +1564,19 @@ window.mtImportFile = function(inp) {
 
 window.saveMtConfig = function() {
     if(window.__mtScanRuleTypes)window.__mtScanRuleTypes();
+    if(window.mtRuleValidationError) {
+        var deferred = Array.from(document.querySelectorAll('#mt_groups_container .mt-group-card[data-rules-deferred="1"]'));
+        for (var card of deferred) {
+            var group = (MT_STATE.config?.groups || []).find(function(g) { return g.id === card.dataset.gid; });
+            if (!group || group.geo_source) continue;
+            if ((group.rules || []).some(function(rule) { return window.mtRuleValidationError(rule.type || 'namespace', rule.rule); })) {
+                _mtEnsureGroupRules(card);
+                card.classList.remove('collapsed');
+                MT_UI.collapsed[card.dataset.gid] = false;
+                break;
+            }
+        }
+    }
     var invalid=document.querySelector('#mt_groups_container .mt-rule-input[aria-invalid="true"]');
     if(invalid){alert('Проверь подсвеченное правило: '+invalid.title);invalid.focus();return;}
 
@@ -2097,6 +2134,7 @@ document.addEventListener('click', function(e) {
         if (card3.dataset.animating) return;
         var opening = card3.classList.contains('collapsed');
         var startHeight = card3.offsetHeight;
+        if (opening) _mtEnsureGroupRules(card3);
         var body = card3.querySelector('.mt-group-body');
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !body) {
             card3.classList.toggle('collapsed', !opening);
@@ -3987,10 +4025,10 @@ window.applyPasteGroup = function () {
         return r;
     };
 
-    setInterval(function() {
-        var modal = document.getElementById('routing_modal');
-        if (modal && modal.style.display === 'flex') scan();
-    }, 1500);
+    document.addEventListener('change', function(e) {
+        var t = e.target;
+        if (t && t.matches('.rt-rule-enabled,.rt-group-enabled') && t.closest('#routing_modal')) schedule();
+    }, true);
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function() { setTimeout(scan, 200); });
@@ -4065,7 +4103,7 @@ window.applyPasteGroup = function () {
 
     function scan() {
         var modal = document.getElementById('mt_modal');
-        if (!modal || modal.style.display !== 'flex') return;
+        if (!modal || modal.style.display !== 'flex' || !MT_STATE.config) return;
         var entries = new Map();
         var groups = new Map((MT_STATE.config?.groups || []).map(g => [g.id,g]));
         modal.querySelectorAll('.mt-dup-badge-group').forEach(el => el.remove());
@@ -4091,6 +4129,8 @@ window.applyPasteGroup = function () {
                     var key = normRule(r.type,r.rule);
                     add(key,items.get(key));
                 });
+            } else if (card.dataset.rulesDeferred === '1') {
+                (group?.rules || []).filter(r => r.enable !== false).forEach(r => add(normRule(r.type,r.rule),null));
             } else card.querySelectorAll('.mt-rule').forEach(row => {
                 if (!row.querySelector('.mt-rule-enable')?.checked) return;
                 var el = row.querySelector('.mt-rule-input');
@@ -4151,6 +4191,7 @@ window.applyPasteGroup = function () {
             badge.title=[...info.details].join('\n\n');
             card.querySelector('.mt-group-name').after(badge);
         });
+        if (window.__mtRefreshSaveBtn) window.__mtRefreshSaveBtn();
     }
 
     function schedule() {
@@ -4163,7 +4204,7 @@ window.applyPasteGroup = function () {
 
     document.addEventListener('input', function(e) {
         var t = e.target;
-        if (t && t.classList && t.classList.contains('mt-rule-input') &&
+        if (t && t.matches('.mt-rule-input,.mt-group-name') &&
             t.closest && t.closest('#mt_modal')) schedule();
     }, true);
 
@@ -4227,12 +4268,8 @@ window.applyPasteGroup = function () {
         return r;
     };
 
-    setInterval(function() {
-        var modal = document.getElementById('mt_modal');
-        if (modal && modal.style.display === 'flex') scan();
-    }, 2000);
-
-    // Экспорт для внешних проверок (save guard)
+    // Export debounced updates and synchronous validation for the save guard.
+    window.__mtScheduleDups = schedule;
     window.__mtScanDups = scan;
 
     if (window.console && console.log) {
@@ -4246,13 +4283,13 @@ window.applyPasteGroup = function () {
     if (window.__MT_SAVE_GUARD) return;
     window.__MT_SAVE_GUARD = true;
 
-    function _mtCountDups() {
+    function _mtCountDups(force) {
         var modal = document.getElementById('mt_modal');
         if (!modal || modal.style.display !== 'flex') return { dups: 0, confs: 0 };
 
         // Форсируем свежий пересчёт, чтобы не было race с debounce
-        if (typeof window.__mtScanDups === 'function') {
-            try { window.__mtScanDups(); } catch(e) {}
+        if (force !== false && typeof window.__mtScanDups === 'function') {
+            window.__mtScanDups();
         }
         return {
             dups: 0,
@@ -4284,7 +4321,7 @@ window.applyPasteGroup = function () {
             btn.title = '';
             return;
         }
-        var r = _mtCountDups();
+        var r = _mtCountDups(false);
         var blocked = (r.dups > 0 || r.confs > 0);
 
         btn.classList.toggle('mt-blocked', blocked);
@@ -4370,11 +4407,6 @@ window.applyPasteGroup = function () {
         return r;
     };
 
-    // Периодический пересчёт (страховка от пропущенных событий)
-    setInterval(function() {
-        var modal = document.getElementById('mt_modal');
-        if (modal && modal.style.display === 'flex') _mtRefreshSaveBtn();
-    }, 1500);
 
     if (window.console && console.log) {
         console.log('optiray: MT save guard installed');
@@ -4569,6 +4601,7 @@ window.applyPasteGroup = function () {
         // Автопереключение (только при вводе и без ручного выбора)
         if (autoSwitch && !manual && detected && detected !== typeEl.value) {
             typeEl.value = detected;
+            if (typeEl.optiraySyncLabel) typeEl.optiraySyncLabel();
             // Вспышка — пользователь видит, что тип переключился
             typeEl.classList.remove('mt-type-flash');
             void typeEl.offsetWidth;
@@ -4615,10 +4648,10 @@ window.applyPasteGroup = function () {
     }, true);
 
     // При открытии/перерисовке — только подсветка, без автопереключения
-    function scanAll() {
+    function scanAll(root) {
         var modal = document.getElementById('mt_modal');
         if (!modal || modal.style.display !== 'flex') return;
-        var rules = modal.querySelectorAll('.mt-rule');
+        var rules = (root && root.nodeType === 1 ? root : modal).querySelectorAll('.mt-rule');
         for (var i = 0; i < rules.length; i++) {
             mtApplyDetection(rules[i], false);
         }
@@ -4634,10 +4667,6 @@ window.applyPasteGroup = function () {
         return r;
     };
 
-    setInterval(function() {
-        var modal = document.getElementById('mt_modal');
-        if (modal && modal.style.display === 'flex') scanAll();
-    }, 2000);
 
     window.mtDetectRuleType = mtDetectRuleType;
     window.mtParseImportedRule = function(value) {
@@ -5084,9 +5113,15 @@ function mtFilterGroups() {
   var name = card.querySelector('.mt-group-name');
   var check = card.querySelector('.mt-group-enable');
   var enabled = !check || check.checked;
+  var group = MT_STATE.config?.groups?.find(function(g){return g.id === card.dataset.gid;});
   var ruleInputs = Array.from(card.querySelectorAll('.mt-rule-input'));
-  var values = ruleInputs.map(function(input) { return input.value; });
-  var ruleMatch = ruleInputs.some(function(input) { return query && input.value.toLowerCase().includes(query); });
+  var values = card.dataset.rulesDeferred === '1' ? (group?.rules || []).map(function(rule) { return String(rule.rule || ''); }) : ruleInputs.map(function(input) { return input.value; });
+  if (group?.geo_source) values = (group.rules || []).map(function(rule) { return String(rule.rule || ''); });
+  var ruleMatch = !!query && values.some(function(value) { return value.toLowerCase().includes(query); });
+  if (ruleMatch && card.dataset.rulesDeferred === '1') {
+   _mtEnsureGroupRules(card);
+   ruleInputs = Array.from(card.querySelectorAll('.mt-rule-input'));
+  }
   ruleInputs.forEach(function(input) { input.classList.toggle('routing-search-match', !!query && input.value.toLowerCase().includes(query)); });
   if(name)name.classList.toggle('routing-search-match', !!query && name.value.toLowerCase().includes(query));
   if(query && !card.dataset.searchCollapseSaved){
@@ -5106,7 +5141,6 @@ function mtFilterGroups() {
   if (head && name) {
    var badge = head.querySelector('.mt-group-rule-count');
    if (!badge) { badge = document.createElement('span'); badge.className = 'mt-group-rule-count'; name.after(badge); }
-   var group = MT_STATE.config?.groups?.find(function(g){return g.id === card.dataset.gid;});
    var count = group?.geo_source ? group.rules.length : values.filter(function(value) { return value.trim(); }).length;
    var n = count % 100, last = count % 10;
    badge.textContent = count + ' ' + (n >= 11 && n <= 14 ? 'правил' : last === 1 ? 'правило' : last >= 2 && last <= 4 ? 'правила' : 'правил');
@@ -5475,7 +5509,14 @@ document.addEventListener('DOMContentLoaded',function(){
    var filterCount=select.id==='mt_group_filter'?document.getElementById('mt_filter_count'):select.id==='xr_group_filter'?document.getElementById('xr_filter_count'):select.id==='server_filter'?document.getElementById('server_results_count'):null;
    button.setAttribute('aria-label',select.getAttribute('aria-label'));button.setAttribute('aria-haspopup','menu');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','optiray_select_dd');
    function sync(){button.replaceChildren();var text=document.createElement('span');text.textContent=(select.selectedOptions[0]||select.options[0]||{textContent:''}).textContent;button.appendChild(text);if(filterCount)button.appendChild(filterCount);button.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');}
-   select.hidden=true;select.style.display='none';select.after(button);sync();if(select.matches('.mt-rule-type')){var ctx=document.createElement('canvas').getContext('2d');ctx.font=getComputedStyle(button).font;var widest=Math.max.apply(null,Array.from(select.options).map(function(option){return ctx.measureText(option.textContent).width;}));button.style.setProperty('--rule-type-width',Math.ceil(widest+34)+'px');}select.addEventListener('change',sync);new MutationObserver(sync).observe(select,{childList:true,subtree:true,characterData:true});
+   select.hidden=true;select.style.display='none';select.after(button);sync();
+   select.addEventListener('change',sync);
+   if(select.matches('.mt-rule-type')) {
+    button.style.setProperty('--rule-type-width','145px');
+    select.optiraySyncLabel=sync;
+   } else {
+    new MutationObserver(sync).observe(select,{childList:true,subtree:true,characterData:true});
+   }
    button.addEventListener('click',function(e){e.stopPropagation();open(button,select);});
    button.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open(button,select);}});
  };

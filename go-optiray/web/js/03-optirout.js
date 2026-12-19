@@ -291,10 +291,7 @@ function _mtRuleHtml(gid, r) {
         + '</div>';
 }
 
-function _mtGroupHtml(g) {
-    var isCollapsed = !!(MT_UI && MT_UI.collapsed && MT_UI.collapsed[g.id]);
-    var collapsed = isCollapsed ? ' collapsed' : '';
-    var off = (g.enable === false) ? ' mt-group-off' : '';
+function _mtGroupRulesHtml(g) {
     var rulesHtml = '';
     var rs = g.rules || [];
     var geo = g.geo_source;
@@ -309,7 +306,28 @@ function _mtGroupHtml(g) {
     }
     if (!rs.length) rs = [{id: _mtNewId(), type: 'namespace', rule: '', enable: true}];
     if (!geo) for (var i = 0; i < rs.length; i++) rulesHtml += _mtRuleHtml(g.id, rs[i]);
-    return '<div class="mt-group-card' + collapsed + off + '" style="--rule-group-color:' + (/^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#888888') + '" data-gid="' + _mtEsc(g.id) + '">'
+    return rulesHtml;
+}
+
+function _mtEnsureGroupRules(card) {
+    if (!card || card.dataset.rulesDeferred !== '1') return;
+    var group = (MT_STATE.config?.groups || []).find(function(g) { return g.id === card.dataset.gid; });
+    if (!group) return;
+    var rules = card.querySelector('.mt-rules');
+    rules.innerHTML = _mtGroupRulesHtml(group);
+    delete card.dataset.rulesDeferred;
+    if (window.optirayEnhanceSelect) rules.querySelectorAll('select.mt-rule-type').forEach(window.optirayEnhanceSelect);
+    if (window.__mtScanRuleTypes) window.__mtScanRuleTypes(card);
+    if (window.__mtScheduleDups) window.__mtScheduleDups();
+}
+
+function _mtGroupHtml(g) {
+    var isCollapsed = !!(MT_UI && MT_UI.collapsed && MT_UI.collapsed[g.id]);
+    var collapsed = isCollapsed ? ' collapsed' : '';
+    var off = (g.enable === false) ? ' mt-group-off' : '';
+    var geo = g.geo_source;
+    var rulesHtml = isCollapsed ? '' : _mtGroupRulesHtml(g);
+    return '<div class="mt-group-card' + collapsed + off + '" style="--rule-group-color:' + (/^#[0-9a-f]{6}$/i.test(g.color || '') ? g.color : '#888888') + '" data-gid="' + _mtEsc(g.id) + '"' + (isCollapsed ? ' data-rules-deferred="1"' : '') + '>'
         + '<div class="mt-group-head">'
         +   '<span class="mt-group-drag" title="Перетащить"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/></svg></span>'
         +   '<label class="rt-check" title="Включить группу"><input type="checkbox" class="mt-group-enable"' + (g.enable !== false ? ' checked' : '') + '></label>'
@@ -343,6 +361,7 @@ function mtRenderGroups() {
     var groups = cfg.groups || [];
     if (!groups.length) {
         cont.innerHTML = '<div style="text-align:center;color:var(--text-2);padding:20px;font-size:var(--text-size);">Групп нет. Нажмите «+ Добавить группу».</div>';
+        if (window.__mtScheduleDups) window.__mtScheduleDups();
         return;
     }
     var html = '';
@@ -362,6 +381,8 @@ function mtRenderGroups() {
     }
     cont.innerHTML = html;
     mtFilterGroups();
+    if (window.__mtScanRuleTypes) window.__mtScanRuleTypes();
+    if (window.__mtScheduleDups) window.__mtScheduleDups();
     if (failed > 0) {
         _mtSetStatus('Внимание: ' + failed + ' групп(ы) не отрендерились. Не сохраняйте до исправления!', 'err');
     }
@@ -425,7 +446,7 @@ function _mtCollectFromUi(silent) {
         if (MT_UI && MT_UI.collapsed) {
             MT_UI.collapsed[gid] = card.classList.contains('collapsed');
         }
-        if (g.geo_source) { newGroups.push(g); return; }
+        if (g.geo_source || card.dataset.rulesDeferred === '1') { newGroups.push(g); return; }
         var newRules = [];
         card.querySelectorAll('.mt-rule').forEach(function(rEl) {
             var rid = rEl.getAttribute('data-rid');
@@ -520,6 +541,19 @@ window.mtImportFile = function(inp) {
 
 window.saveMtConfig = function() {
     if(window.__mtScanRuleTypes)window.__mtScanRuleTypes();
+    if(window.mtRuleValidationError) {
+        var deferred = Array.from(document.querySelectorAll('#mt_groups_container .mt-group-card[data-rules-deferred="1"]'));
+        for (var card of deferred) {
+            var group = (MT_STATE.config?.groups || []).find(function(g) { return g.id === card.dataset.gid; });
+            if (!group || group.geo_source) continue;
+            if ((group.rules || []).some(function(rule) { return window.mtRuleValidationError(rule.type || 'namespace', rule.rule); })) {
+                _mtEnsureGroupRules(card);
+                card.classList.remove('collapsed');
+                MT_UI.collapsed[card.dataset.gid] = false;
+                break;
+            }
+        }
+    }
     var invalid=document.querySelector('#mt_groups_container .mt-rule-input[aria-invalid="true"]');
     if(invalid){alert('Проверь подсвеченное правило: '+invalid.title);invalid.focus();return;}
 
@@ -1077,6 +1111,7 @@ document.addEventListener('click', function(e) {
         if (card3.dataset.animating) return;
         var opening = card3.classList.contains('collapsed');
         var startHeight = card3.offsetHeight;
+        if (opening) _mtEnsureGroupRules(card3);
         var body = card3.querySelector('.mt-group-body');
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !body) {
             card3.classList.toggle('collapsed', !opening);

@@ -1,0 +1,39 @@
+/* Seasonal decoration of the application header. */
+.header-title {
+    position:relative;
+    isolation:isolate;
+}
+.header-title::before {
+    content:"" !important;
+    position:absolute;
+    left:-5px;
+    top:calc(50% - 44px);
+    width:56px;
+    height:48px;
+    z-index:2;
+    pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2056%2048%22%3E%3Cpath%20d%3D%22M6%2032C7%2017%2012%205%2025%205c12%200%2016%209%2023%2011l1%205c-6-2-12-5-16-3l7%2014C28%2023%2018%2023%206%2032Z%22%20fill%3D%22%23d93645%22%20stroke%3D%22%23ae2836%22%20stroke-width%3D%221%22%20stroke-linejoin%3D%22round%22%2F%3E%3Cpath%20d%3D%22M10%2028C11%2015%2016%208%2025%208c5%200%209%202%2012%205-10-4-19%201-22%2012Z%22%20fill%3D%22%23ef5b62%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M5%2031C13%2020%2030%2020%2041%2031q2%203-1%206c-11-10-25-10-35%200q-3-3%200-6Z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d5e0e9%22%20stroke-width%3D%221.1%22%20stroke-linejoin%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2249%22%20cy%3D%2219%22%20r%3D%225%22%20fill%3D%22%23fff%22%20stroke%3D%22%23d5e0e9%22%20stroke-width%3D%221%22%2F%3E%3C%2Fsvg%3E") no-repeat center / contain;
+    filter:drop-shadow(0 1px 1px #0002);
+}
+.header-title::after {
+    content:"";
+    position:absolute;
+    inset:-7px -2px -5px;
+    z-index:3;
+    pointer-events:none;
+    opacity:.7;
+    background-image:
+        radial-gradient(circle, #dceaf6 0 1.4px, transparent 2px),
+        radial-gradient(circle, #b9d1e5 0 1px, transparent 1.6px),
+        radial-gradient(circle, #f8fbff 0 1.5px, transparent 2.2px);
+    background-size:67px 49px, 89px 62px, 107px 73px;
+    background-position:12px -18px, 31px -28px, 52px -35px;
+    mask-image:linear-gradient(transparent, #000 18%, #000 78%, transparent);
+    animation:header-snowfall 7s linear infinite;
+}
+@keyframes header-snowfall {
+    to { background-position:12px 31px, 31px 34px, 52px 38px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .header-title::after { animation:none; }
+}

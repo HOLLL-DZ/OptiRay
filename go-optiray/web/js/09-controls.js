@@ -68,7 +68,14 @@
    var filterCount=select.id==='mt_group_filter'?document.getElementById('mt_filter_count'):select.id==='xr_group_filter'?document.getElementById('xr_filter_count'):select.id==='server_filter'?document.getElementById('server_results_count'):null;
    button.setAttribute('aria-label',select.getAttribute('aria-label'));button.setAttribute('aria-haspopup','menu');button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','optiray_select_dd');
    function sync(){button.replaceChildren();var text=document.createElement('span');text.textContent=(select.selectedOptions[0]||select.options[0]||{textContent:''}).textContent;button.appendChild(text);if(filterCount)button.appendChild(filterCount);button.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>');}
-   select.hidden=true;select.style.display='none';select.after(button);sync();if(select.matches('.mt-rule-type')){var ctx=document.createElement('canvas').getContext('2d');ctx.font=getComputedStyle(button).font;var widest=Math.max.apply(null,Array.from(select.options).map(function(option){return ctx.measureText(option.textContent).width;}));button.style.setProperty('--rule-type-width',Math.ceil(widest+34)+'px');}select.addEventListener('change',sync);new MutationObserver(sync).observe(select,{childList:true,subtree:true,characterData:true});
+   select.hidden=true;select.style.display='none';select.after(button);sync();
+   select.addEventListener('change',sync);
+   if(select.matches('.mt-rule-type')) {
+    button.style.setProperty('--rule-type-width','145px');
+    select.optiraySyncLabel=sync;
+   } else {
+    new MutationObserver(sync).observe(select,{childList:true,subtree:true,characterData:true});
+   }
    button.addEventListener('click',function(e){e.stopPropagation();open(button,select);});
    button.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();open(button,select);}});
  };

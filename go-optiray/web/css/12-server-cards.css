@@ -18,7 +18,7 @@
     }
     #servers_container.server-view-cards .server-row-main {
         grid-area:1 / 1 / 2 / -1 !important;
-        grid-template-rows:auto auto !important;
+        grid-template-rows:40px auto !important;
         align-content:start !important;
         align-self:start !important;
         gap:6px !important;
@@ -26,8 +26,9 @@
     }
     #servers_container.server-view-cards .server-identity {
         position:static !important;
-        min-height:24px !important;
-        height:auto !important;
+        min-height:40px !important;
+        height:40px !important;
+        max-height:40px !important;
         gap:8px !important;
         justify-content:flex-start !important;
         align-items:flex-start !important;
@@ -38,6 +39,13 @@
         font-size:14px !important;
         font-weight:600 !important;
         text-align:left !important;
+        line-height:20px !important;
+        display:-webkit-box !important;
+        -webkit-box-orient:vertical !important;
+        -webkit-line-clamp:2 !important;
+        line-clamp:2 !important;
+        max-height:40px !important;
+        overflow:hidden !important;
     }
     #servers_container.server-view-cards .server-identity .srv-flag { margin-top:2px !important; }
     #servers_container .server-card .fav-btn {

@@ -7,6 +7,24 @@
     <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20108%20108%22%3E%3Cdefs%3E%3CclipPath%20id%3D%22rounded%22%3E%3Crect%20width%3D%22108%22%20height%3D%22108%22%20rx%3D%2223%22%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20clip-path%3D%22url%28%23rounded%29%22%3E%3Cpath%20fill%3D%22%232D55B5%22%20fill-rule%3D%22nonzero%22%20d%3D%22M0%2C0%20H108%20V108%20H0%20Z%22%2F%3E%3Cpath%20fill%3D%22%23386BD1%22%20fill-rule%3D%22nonzero%22%20d%3D%22M0%2C0%20H65%20C58%2C18%2029%2C28%200%2C41%20Z%22%2F%3E%3Cpath%20fill%3D%22%232447A4%22%20fill-rule%3D%22nonzero%22%20d%3D%22M0%2C108%20C28%2C87%2070%2C89%20108%2C59%20V108%20Z%22%2F%3E%3Cg%20transform%3D%22translate%2854%2054%29%20scale%281.18%29%20translate%28-54%20-54%29%20translate%28-2.5%200%29%22%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M65%2C54%20A21%2C21%200%2C1%200%2C23%2054%20A21%2C21%200%2C1%200%2C65%2054%20Z%20M44%2C41%20C43%2C41%2037%2C44%2033%2C45.5%20C31.8%2C46%2031.5%2C47%2031.5%2C49%20C31.5%2C59%2035.5%2C64%2043%2C68%20C43.6%2C68.4%2044.4%2C68.4%2045%2C68%20C52.5%2C64%2056.5%2C59%2056.5%2C49%20C56.5%2C47%2056.2%2C46%2055%2C45.5%20C51%2C44%2045%2C41%2044%2C41%20Z%22%2F%3E%3Cpath%20fill%3D%22%23FFFFFF%22%20fill-rule%3D%22evenodd%22%20d%3D%22M61%2C38.5%20L74%2C38.5%20C84%2C38.5%2088%2C43%2088%2C49%20C88%2C54%2085%2C57%2081%2C58.5%20L90%2C69.5%20L79.5%2C69.5%20L70.5%2C59%20L68%2C59%20L68%2C69.5%20L61%2C69.5%20Z%20M68%2C45%20L68%2C52.5%20L74%2C52.5%20C78%2C52.5%2080%2C51%2080%2C48.8%20C80%2C46.4%2078%2C45%2074%2C45%20Z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E">
     <script>
         (function() {
+            var root = document.documentElement;
+            var ua = navigator.userAgent;
+            var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+            if (ios || (/AppleWebKit/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|YaBrowser/.test(ua))) {
+                root.setAttribute('data-webkit-routing', 'true');
+            }
+            root.setAttribute('data-server-initializing', 'true');
+            // Wait until all DOMContentLoaded handlers restore the saved layout.
+            document.addEventListener('DOMContentLoaded', function() {
+                requestAnimationFrame(function() {
+                    root.removeAttribute('data-server-initializing');
+                });
+            }, {once: true});
+            try {
+                if (localStorage.getItem('subs_collapsed') === '1') {
+                    document.documentElement.setAttribute('data-subs-initial-collapsed', 'true');
+                }
+            } catch (e) {}
             var st = localStorage.getItem('optiray_theme') ||
                 (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             document.documentElement.setAttribute('data-theme', st);

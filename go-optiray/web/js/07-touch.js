@@ -221,9 +221,15 @@ function mtFilterGroups() {
   var name = card.querySelector('.mt-group-name');
   var check = card.querySelector('.mt-group-enable');
   var enabled = !check || check.checked;
+  var group = MT_STATE.config?.groups?.find(function(g){return g.id === card.dataset.gid;});
   var ruleInputs = Array.from(card.querySelectorAll('.mt-rule-input'));
-  var values = ruleInputs.map(function(input) { return input.value; });
-  var ruleMatch = ruleInputs.some(function(input) { return query && input.value.toLowerCase().includes(query); });
+  var values = card.dataset.rulesDeferred === '1' ? (group?.rules || []).map(function(rule) { return String(rule.rule || ''); }) : ruleInputs.map(function(input) { return input.value; });
+  if (group?.geo_source) values = (group.rules || []).map(function(rule) { return String(rule.rule || ''); });
+  var ruleMatch = !!query && values.some(function(value) { return value.toLowerCase().includes(query); });
+  if (ruleMatch && card.dataset.rulesDeferred === '1') {
+   _mtEnsureGroupRules(card);
+   ruleInputs = Array.from(card.querySelectorAll('.mt-rule-input'));
+  }
   ruleInputs.forEach(function(input) { input.classList.toggle('routing-search-match', !!query && input.value.toLowerCase().includes(query)); });
   if(name)name.classList.toggle('routing-search-match', !!query && name.value.toLowerCase().includes(query));
   if(query && !card.dataset.searchCollapseSaved){
@@ -243,7 +249,6 @@ function mtFilterGroups() {
   if (head && name) {
    var badge = head.querySelector('.mt-group-rule-count');
    if (!badge) { badge = document.createElement('span'); badge.className = 'mt-group-rule-count'; name.after(badge); }
-   var group = MT_STATE.config?.groups?.find(function(g){return g.id === card.dataset.gid;});
    var count = group?.geo_source ? group.rules.length : values.filter(function(value) { return value.trim(); }).length;
    var n = count % 100, last = count % 10;
    badge.textContent = count + ' ' + (n >= 11 && n <= 14 ? 'правил' : last === 1 ? 'правило' : last >= 2 && last <= 4 ? 'правила' : 'правил');

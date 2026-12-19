@@ -1367,10 +1367,10 @@ window.applyPasteGroup = function () {
         return r;
     };
 
-    setInterval(function() {
-        var modal = document.getElementById('routing_modal');
-        if (modal && modal.style.display === 'flex') scan();
-    }, 1500);
+    document.addEventListener('change', function(e) {
+        var t = e.target;
+        if (t && t.matches('.rt-rule-enabled,.rt-group-enabled') && t.closest('#routing_modal')) schedule();
+    }, true);
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', function() { setTimeout(scan, 200); });

@@ -792,3 +792,72 @@
     }
     #servers_container .sub-header > .subscription-color-trigger:focus-visible { outline:2px solid var(--btn-info-text); outline-offset:2px; }
 }
+
+/* Individual routing rules use compact checkboxes; group switches retain their track. */
+@layer optiray-appearance {
+    #mt_modal .mt-rule > .rt-check > input.mt-rule-enable,
+    #routing_modal .rt-rule > .rt-check > input.rt-rule-enabled {
+        --rule-check-on:var(--skin-accent,var(--ui-primary-button-bg));
+        appearance:none !important;
+        position:relative !important;
+        width:15px !important;
+        min-width:15px !important;
+        max-width:15px !important;
+        height:15px !important;
+        min-height:15px !important;
+        max-height:15px !important;
+        flex:0 0 15px !important;
+        box-sizing:border-box !important;
+        border:1px solid #b9c1c9 !important;
+        border-radius:3px !important;
+        background:var(--app-background,var(--bg)) !important;
+        box-shadow:none !important;
+        cursor:pointer;
+        transition:background-color .15s ease,border-color .15s ease;
+    }
+    [data-theme="dark"] :is(#mt_modal .mt-rule > .rt-check > input.mt-rule-enable,#routing_modal .rt-rule > .rt-check > input.rt-rule-enabled) {
+        border-color:#68727e !important;
+    }
+    :is(#mt_modal .mt-rule > .rt-check > input.mt-rule-enable,#routing_modal .rt-rule > .rt-check > input.rt-rule-enabled):checked {
+        background:var(--rule-check-on) !important;
+        border-color:var(--rule-check-on) !important;
+    }
+    :is(#mt_modal .mt-rule > .rt-check > input.mt-rule-enable,#routing_modal .rt-rule > .rt-check > input.rt-rule-enabled)::before { content:none !important; }
+    :is(#mt_modal .mt-rule > .rt-check > input.mt-rule-enable,#routing_modal .rt-rule > .rt-check > input.rt-rule-enabled)::after {
+        content:none !important;
+    }
+    :is(#mt_modal .mt-rule > .rt-check > input.mt-rule-enable,#routing_modal .rt-rule > .rt-check > input.rt-rule-enabled):checked::after {
+        content:"" !important;
+        position:absolute !important;
+        width:11px !important;
+        height:11px !important;
+        inset:0 !important;
+        margin:auto !important;
+        background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='m2 6 2.7 2.7L10 3.3' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat !important;
+        border:0 !important;
+        border-radius:0 !important;
+        box-shadow:none !important;
+        transform:none !important;
+    }
+    @media(prefers-reduced-motion:reduce) {
+        :is(#mt_modal .mt-rule > .rt-check > input.mt-rule-enable,#routing_modal .rt-rule > .rt-check > input.rt-rule-enabled) { transition:none !important; }
+    }
+}
+
+/* WebKit: keep the routing dialog on a simple opaque backdrop without scale compositing. */
+@layer optiray-appearance {
+    html[data-webkit-routing] #mt_modal.modal-overlay {
+        -webkit-backdrop-filter:none !important;
+        backdrop-filter:none !important;
+        background:rgba(24,27,33,.42) !important;
+        transition:opacity 150ms ease,display 150ms allow-discrete !important;
+    }
+    html[data-webkit-routing] #mt_modal.modal-overlay > .modal-content {
+        translate:none !important;
+        scale:none !important;
+        transition:none !important;
+    }
+    @media(prefers-reduced-motion:reduce) {
+        html[data-webkit-routing] #mt_modal.modal-overlay { transition:none !important; }
+    }
+}

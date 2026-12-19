@@ -773,3 +773,14 @@ body, body *, body *::before, body *::after {
  --text-weight:var(--text-style-8-weight);
 }
 /* Add subscriptions with the shared blue primary action. */
+
+/* Honor saved subscription visibility before the application script initializes. */
+html[data-subs-initial-collapsed] #subs_container,
+html[data-subs-initial-collapsed] #subs_add_row {
+    display:none !important;
+}
+
+/* Reveal the complete page together after the saved layout has been restored. */
+html[data-server-initializing] body {
+    opacity:0 !important;
+}

@@ -159,7 +159,9 @@ function applySubsCollapseState() {
     var addRow = document.getElementById('subs_add_row');
     var arrow = document.getElementById('subs_arrow');
     if (!names || !full || !arrow) return;
-    if (localStorage.getItem('subs_collapsed') === '1') {
+    var collapsed = document.documentElement.hasAttribute('data-subs-initial-collapsed');
+    try { collapsed = localStorage.getItem('subs_collapsed') === '1'; } catch (e) {}
+    if (collapsed) {
         names.style.display = '';
         full.style.display = 'none';
         if (addRow) addRow.style.display = 'none';
@@ -170,6 +172,7 @@ function applySubsCollapseState() {
         if (addRow) addRow.style.display = '';
         arrow.innerHTML = serverChevron(false);
     }
+    document.documentElement.removeAttribute('data-subs-initial-collapsed');
 }
 
 async function setOptirayAppearance(appearance) {
