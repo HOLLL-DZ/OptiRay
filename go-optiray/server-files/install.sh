@@ -89,8 +89,8 @@ cleanup() {
  trap - EXIT INT TERM HUP
  set +e
  if [ "$SUCCESS" = 0 ] && [ "$CHANGED" = 1 ]; then
-  [ ! -f "$ROOT/manager.log" ] || cp "$ROOT/manager.log" "$WORK/failed-manager.log"
-  [ ! -f "$ROOT/routing/engine.log" ] || cp "$ROOT/routing/engine.log" "$WORK/failed-engine.log"
+  [ ! -f "$ROOT/log/manager.log" ] || cp "$ROOT/log/manager.log" "$WORK/failed-manager.log"
+  [ ! -f "$ROOT/log/engine.log" ] || cp "$ROOT/log/engine.log" "$WORK/failed-engine.log"
   echo 'Установка не завершилась. Возвращаются прежние файлы и службы.' >&2
   if [ -f "$SERVICE" ]; then
    if ! "$SERVICE" stop; then echo "Не удалось остановить Go. Проверьте $ROOT/manager.log; сохранённые файлы: $WORK" >&2; exit 1; fi
@@ -107,7 +107,7 @@ cleanup() {
  fi
  if [ "$SUCCESS" = 0 ] && [ "$CHANGED" = 0 ] && [ "$GO_WAS_RUNNING" = 1 ]; then "$SERVICE" start || result=1; fi
  if [ "$SUCCESS" = 0 ]; then
-  [ ! -f "$ROOT/manager.log" ] || cp "$ROOT/manager.log" "$WORK/manager.log"
+  [ ! -f "$ROOT/log/manager.log" ] || cp "$ROOT/log/manager.log" "$WORK/manager.log"
   echo "Диагностика и резервная копия установки: $WORK" >&2
  else rm -rf "$WORK"; fi
  exit "$result"

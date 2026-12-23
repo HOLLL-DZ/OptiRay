@@ -99,7 +99,7 @@ func (s *Store) setServerBrowse(state Object) error {
 }
 
 func validAppearance(name string) bool {
-	return name == "optiray" || name == "keenetic" || name == "lagoon"
+	return name == "optiray" || name == "keenetic" || name == "lagoon" || name == "obsidian"
 }
 
 func uiAppearance(d Object) string {

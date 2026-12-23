@@ -345,14 +345,70 @@ document.addEventListener('DOMContentLoaded',function(){
   animation.finished.then(function(){closing.remove();},function(){closing.remove();});
  }
  function enhance(root){if(!root.querySelectorAll)return;var cards=Array.from(root.querySelectorAll('.server-card'));if(root.matches&&root.matches('.server-card'))cards.unshift(root);cards.forEach(function(card){if(card.querySelector('.server-menu-trigger'))return;var button=document.createElement('button');button.type='button';button.className='server-menu-trigger';button.setAttribute('aria-label','Действия с сервером');button.setAttribute('aria-haspopup','menu');button.setAttribute('aria-expanded','false');button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';card.appendChild(button);});}
- async function viewConfig(card){
+ var requestId=0, noticeTimer;
+ async function configText(card){
+  const response=await fetch('/api/server_config?sid='+encodeURIComponent(card.dataset.sid),{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok || data.config==null) throw Error(data.error||'Не удалось загрузить конфиг');
+  return JSON.stringify(data.config,null,2);
+ }
+ function notifyCopy(message){
+  let notice=document.getElementById('server_copy_notice');
+  if(!notice){
+   notice=document.createElement('div');
+   notice.id='server_copy_notice';
+   notice.setAttribute('role','status');
+   document.body.appendChild(notice);
+  }
+  notice.textContent=message;
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>notice.remove(),2200);
+ }
+ async function copyConfig(card){
   closeMenu();
-  if(!dialog){dialog=document.createElement('div');dialog.className='modal-overlay';dialog.id='server_config_viewer';dialog.innerHTML='<div class="modal-content"><div class="modal-header"><span>Просмотр конфига <span class="server-config-name"></span></span><button type="button" class="modal-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="server-config-body"><textarea readonly spellcheck="false" aria-label="Конфигурация сервера"></textarea><div class="server-config-error" role="alert"></div></div></div>';document.body.appendChild(dialog);dialog.querySelector('.modal-close').onclick=function(){dialog.style.display='none';if(anchor)anchor.focus();};dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.querySelector('.modal-close').click();});}
-  dialog.querySelector('.server-config-name').textContent=card.dataset.name||'';dialog.querySelector('textarea').value='Загрузка…';dialog.querySelector('.server-config-error').textContent='';dialog.style.display='flex';dialog.querySelector('.modal-close').focus();
-  try{var response=await fetch('/api/server_config?sid='+encodeURIComponent(card.dataset.sid),{cache:'no-store'});var data=await response.json();if(!response.ok)throw Error(data.error||'Не удалось загрузить конфиг');dialog.querySelector('textarea').value=JSON.stringify(data.config,null,2);}catch(error){dialog.querySelector('textarea').value='';dialog.querySelector('.server-config-error').textContent=error.message;}
+  let text;
+  try {
+   text=card ? await configText(card) : dialog.querySelector('textarea').value;
+   await copyOptirayText(text);
+   notifyCopy('Конфиг скопирован');
+  } catch(error){
+   notifyCopy(text ? 'Не удалось скопировать конфиг' : 'Не удалось загрузить конфиг');
+  }
+ }
+ async function viewConfig(card){
+  const current=++requestId;
+  closeMenu();
+  if(!dialog){dialog=document.createElement('div');dialog.className='modal-overlay';dialog.id='server_config_viewer';dialog.innerHTML='<div class="modal-content"><div class="modal-header"><div class="server-config-heading"><span class="server-config-subscription"></span><span class="server-config-name"></span></div><button type="button" class="btn-settings-icon server-config-copy" title="Копировать все" aria-label="Копировать все" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="modal-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="server-config-body"><textarea readonly spellcheck="false" aria-label="Конфигурация сервера"></textarea><div class="server-config-error" role="alert"></div></div></div>';document.body.appendChild(dialog);dialog.querySelector('.modal-close').onclick=function(){dialog.style.display='none';if(anchor)anchor.focus();};dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.querySelector('.modal-close').click();});}
+  const section=card.closest('.sub-section');
+  const subscription=dialog.querySelector('.server-config-subscription');
+  const name=dialog.querySelector('.server-config-name');
+  subscription.title=subscription.textContent=section?.dataset.subname || '';
+  const flag=card.querySelector('.srv-flag');
+  name.title=card.dataset.name || '';
+  name.textContent=flag ? (card.querySelector('.server-name')?.textContent || name.title) : name.title;
+  if(flag) name.prepend(flag.cloneNode(true),' ');
+  dialog.querySelector('textarea').value='Загрузка…';dialog.querySelector('.server-config-error').textContent='';dialog.style.display='flex';dialog.querySelector('.modal-close').focus();
+  const copy=dialog.querySelector('.server-config-copy');
+  copy.disabled=true;
+  copy.onclick=()=>copyConfig();
+  try{
+   const text=await configText(card);
+   if(current!==requestId)return;
+   dialog.querySelector('textarea').value=text;
+   copy.disabled=false;
+  }catch(error){
+   if(current!==requestId)return;
+   dialog.querySelector('textarea').value='';
+   dialog.querySelector('.server-config-error').textContent=error.message;
+  }
  }
  document.addEventListener('DOMContentLoaded',function(){var root=document.getElementById('servers_container');if(!root)return;enhance(root);new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(enhance);});}).observe(root,{subtree:true,childList:true});});
- document.addEventListener('click',function(e){var button=e.target.closest('.server-menu-trigger');if(button){e.preventDefault();e.stopPropagation();if(menu&&anchor===button){closeMenu();return;}closeMenu();anchor=button;menu=document.createElement('div');menu.id='server_actions_menu';menu.setAttribute('role','menu');var item=document.createElement('button');item.type='button';item.textContent='Просмотр конфига';item.setAttribute('role','menuitem');item.onclick=function(){viewConfig(button.closest('.server-card'));};menu.appendChild(item);document.body.appendChild(menu);button.setAttribute('aria-expanded','true');var rect=button.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(rect.right-menu.offsetWidth,innerWidth-menu.offsetWidth-8))+'px';menu.style.top=(rect.bottom+menu.offsetHeight+6<innerHeight?rect.bottom+6:rect.top-menu.offsetHeight-6)+'px';item.focus();}else if(menu&&!menu.contains(e.target))closeMenu();});
+ document.addEventListener('click',function(e){var button=e.target.closest('.server-menu-trigger');if(button){e.preventDefault();e.stopPropagation();if(menu&&anchor===button){closeMenu();return;}closeMenu();anchor=button;menu=document.createElement('div');menu.id='server_actions_menu';menu.setAttribute('role','menu');var item=document.createElement('button');item.type='button';item.textContent='Просмотр конфига';item.setAttribute('role','menuitem');item.onclick=function(){viewConfig(button.closest('.server-card'));};menu.appendChild(item);
+ var copy=item.cloneNode(false);
+ copy.textContent='Скопировать конфиг';
+ copy.onclick=()=>copyConfig(button.closest('.server-card'));
+ menu.appendChild(copy);
+ document.body.appendChild(menu);button.setAttribute('aria-expanded','true');var rect=button.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(rect.right-menu.offsetWidth,innerWidth-menu.offsetWidth-8))+'px';menu.style.top=(rect.bottom+menu.offsetHeight+6<innerHeight?rect.bottom+6:rect.top-menu.offsetHeight-6)+'px';item.focus();}else if(menu&&!menu.contains(e.target))closeMenu();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(menu){closeMenu();if(anchor)anchor.focus();}else if(dialog&&dialog.style.display!=='none'){dialog.querySelector('.modal-close').click();}}});
  window.addEventListener('resize',closeMenu);document.addEventListener('scroll',closeMenu,true);
 })();

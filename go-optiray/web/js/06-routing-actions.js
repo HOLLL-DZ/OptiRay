@@ -371,33 +371,29 @@
     }
 })();
 
+async function copyOptirayText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    const previous = document.activeElement;
+    document.body.appendChild(field);
+    try {
+        field.select();
+        field.setSelectionRange(0, text.length);
+        if (!document.execCommand('copy')) throw Error('Не удалось скопировать');
+    } finally {
+        field.remove();
+        if (previous && previous.isConnected) previous.focus({preventScroll:true});
+    }
+}
+
 /* ==== OptiRout: копирование группы в буфер ==== */
 (function() {
     'use strict';
     if (window.__MT_COPY_GROUP) return;
     window.__MT_COPY_GROUP = true;
-
-    function _mtCopyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            return navigator.clipboard.writeText(text);
-        }
-        return new Promise(function(resolve, reject) {
-            try {
-                var ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.top = '-1000px';
-                ta.style.left = '-1000px';
-                document.body.appendChild(ta);
-                ta.select();
-                ta.setSelectionRange(0, ta.value.length);
-                var ok = document.execCommand('copy');
-                document.body.removeChild(ta);
-                ok ? resolve() : reject(new Error('copy failed'));
-            } catch (e) { reject(e); }
-        });
-    }
 
     function _mtFlashCopyBtn(btn, ok) {
         if (!btn) return;
@@ -442,7 +438,7 @@
         }
 
         var text = lines.join('\n');
-        _mtCopyText(text).then(function() {
+        copyOptirayText(text).then(function() {
             _mtFlashCopyBtn(btn, true);
             if (window.console) {
                 console.log('optiray: скопирована группа:\n' + text);

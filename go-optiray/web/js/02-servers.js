@@ -66,7 +66,10 @@ async function runQueue(cards, concurrency, pingType) {
     });
     Object.keys(bySub).forEach(function(sid) {
         bySub[sid].state = showPingProgress(sid, bySub[sid].total);
+        var section = document.getElementById('sub-section-' + sid);
+        if (section) section.classList.add('is-pinging');
     });
+    if (cards.length) document.body.classList.add('is-pinging');
 
     var index = 0;
     var slots = pingType === 'tcp' ? _tcpConc : _realConc;
@@ -89,7 +92,13 @@ async function runQueue(cards, concurrency, pingType) {
     Object.keys(bySub).forEach(function(sid) {
         finishPingProgress(sid, bySub[sid].state);
     });
-    if (queueCtrl === abortCtrl) isPinging = false;
+    if (queueCtrl === abortCtrl) {
+        isPinging = false;
+        document.body.classList.remove('is-pinging');
+        document.querySelectorAll('.sub-section.is-pinging').forEach(function(el) {
+            el.classList.remove('is-pinging');
+        });
+    }
 }
 
 async function pingGroup(subId, pingType) {
@@ -220,33 +229,49 @@ function notifyFavoriteError() {
     favoriteErrorTimer = setTimeout(() => notice.remove(), 4500);
 }
 
+function applyFavorite(cards, active) {
+    const sections = new Set();
+    for (const card of cards) {
+        card.dataset.fav = active ? '1' : '0';
+        syncFavoriteButton(card.querySelector('.fav-btn'), active);
+        const section = card.closest('.sub-section');
+        if (section) sections.add(section);
+    }
+    for (const section of sections) {
+        const msg = document.getElementById('no_favs_msg_' + section.id.split('-')[2]);
+        if (section.classList.contains('collapsed') && msg) {
+            msg.style.display = section.querySelector('.server-grid').querySelector('[data-fav="1"], [data-active="1"]') ? 'none' : 'block';
+        }
+    }
+    browseServers();
+}
+
 async function toggleFav(btn, cardId) {
-    var card = document.getElementById(cardId);
+    const card = document.getElementById(cardId);
     if (!card || btn.disabled) return;
-    btn.disabled = true;
+    const sid = card.dataset.sid;
+    const cards = Array.from(document.querySelectorAll('.server-card')).filter(item => item.dataset.sid === sid);
+    const previous = card.dataset.fav === '1';
+    const desired = !previous;
+    for (const item of cards) item.querySelector('.fav-btn').disabled = true;
+    applyFavorite(cards, desired);
     try {
-        var res = await fetch('/api/toggle_favorite', {
+        const res = await fetch('/api/toggle_favorite', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'sid=' + encodeURIComponent(card.dataset.sid)
+            body: 'sid=' + encodeURIComponent(sid) + '&favorite=' + (desired ? '1' : '0')
         });
         if (!res.ok) throw Error('Favorite update failed');
         const result = await res.json();
         if (typeof result.favorite !== 'boolean') throw Error('Invalid favorite state');
         document.getElementById('favorite_error')?.remove();
-        const newFav = result.favorite ? '1' : '0';
-        card.dataset.fav = newFav;
-        var grid = card.parentNode;
-        var sec = card.closest('.sub-section');
-        syncFavoriteButton(btn, newFav === '1');
-        if (sec) {
-            var msg = document.getElementById('no_favs_msg_' + sec.id.split('-')[2]);
-            if (sec.classList.contains('collapsed') && msg) {
-                msg.style.display = grid.querySelectorAll('[data-fav="1"], [data-active="1"]').length ? 'none' : 'block';
-            }
-        }
-    } catch(e) { notifyFavoriteError(); } finally { btn.disabled = false; }
-    browseServers();
+        if (result.favorite !== desired) applyFavorite(cards, result.favorite);
+    } catch (e) {
+        applyFavorite(cards, previous);
+        notifyFavoriteError();
+    } finally {
+        for (const item of cards) item.querySelector('.fav-btn').disabled = false;
+    }
 }
 
 function toggleSubCollapse(subId) {

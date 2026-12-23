@@ -172,7 +172,7 @@
 /* Плавный скролл + защита от авто-увеличения текста на iOS.
    background-color нужен, чтобы при overflow-скролле не было белых полос. */
 html {
-    scrollbar-gutter: stable both-edges;
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     background-color: var(--bg);
@@ -1467,6 +1467,22 @@ button.backup-btn:not(.backup-btn-restore):not(.backup-btn-reset) {
     align-items: center;
     justify-content: center;
     padding: 50px 16px;
+}
+
+/* Lock only the page while an overlay is open. Embedded routing tabs
+   follow their outer dialog and must not keep the page locked. */
+html:has(
+    .modal-overlay[style*="display: flex"]:not(.modal-overlay .modal-overlay),
+    .dns-overlay:not([hidden]),
+    .geo-picker-modal:not([hidden]),
+    .wait-modal-overlay.active,
+    .update-overlay.active
+) {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+:is(.modal-overlay, .dns-templates-overlay, .geo-picker-modal) {
+    overscroll-behavior: contain;
 }
 
 /* Opening and closing share the same motion. */

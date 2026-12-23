@@ -1,14 +1,44 @@
 let dnsCardAction=null,dnsInterfaceList=[];
 let dnsBusy=false,dnsLoaded=false,dnsOriginalTransit=true,dnsLoadSequence=0;
 function dnsUpdateSave(){document.getElementById("dns_add").disabled=dnsBusy||!dnsLoaded;document.getElementById("dns_save").disabled=dnsBusy||!dnsLoaded||(dnsCardAction===null&&document.getElementById("dns_editor").hidden&&document.getElementById("dns_transit").checked===dnsOriginalTransit);}
-const dnsTemplates={yandex:['77.88.8.8','common.dot.dns.yandex.net','https://common.dot.dns.yandex.net/dns-query'],google:['8.8.8.8','dns.google','https://dns.google/dns-query'],cloudflare:['1.1.1.1','cloudflare-dns.com','https://cloudflare-dns.com/dns-query'],quad9:['9.9.9.10','dns10.quad9.net','https://dns10.quad9.net/dns-query']};
+const dnsTemplates={
+ yandex:{ipv4:'77.88.8.8',ipv6:'2a02:6b8::feed:0ff',sni:'common.dot.dns.yandex.net',doh:'https://common.dot.dns.yandex.net/dns-query'},
+ google:{ipv4:'8.8.8.8',ipv6:'2001:4860:4860::8888',sni:'dns.google',doh:'https://dns.google/dns-query'},
+ cloudflare:{ipv4:'1.1.1.1',ipv6:'2606:4700:4700::1111',sni:'cloudflare-dns.com',doh:'https://cloudflare-dns.com/dns-query'},
+ quad9:{ipv4:'9.9.9.10',ipv6:'2620:fe::10',sni:'dns10.quad9.net',doh:'https://dns10.quad9.net/dns-query'},
+ comss:{doh:'https://dns.comss.one/dns-query'}
+};
+function dnsBuiltinServer(id,kind){
+ const template=dnsTemplates[id];
+ if(!template)return null;
+ if(!template.ipv4)kind='https';
+ const address=kind==='https'?template.doh:kind==='ipv6'?template.ipv6:template.ipv4;
+ return {kind,address,sni:kind==='tls'?template.sni:''};
+}
 function closeRouterDNS(){if(!dnsBusy){dnsLoadSequence++;document.getElementById('router_dns_modal').hidden=true;document.getElementById('dns_editor').hidden=true;document.getElementById('dns_save').disabled=true;}}
 function openRouterDNS(){document.getElementById('dns_templates_modal').hidden=true;document.querySelectorAll('#dns_editor select').forEach(e=>{if(window.optirayEnhanceSelect)window.optirayEnhanceSelect(e)});dnsCardAction=null;document.getElementById('dns_preset').value='custom';document.getElementById('dns_kind').value='default';for(const id of ['dns_spki','dns_domain'])document.getElementById(id).value='';dnsTypeFields();dnsSyncSelects();document.getElementById('dns_address').value='';document.getElementById('dns_sni').value='';document.getElementById('dns_sni').disabled=false;document.getElementById('router_dns_modal').hidden=false;document.getElementById('dns_editor').hidden=true;dnsCardAction=null;document.getElementById('dns_save').disabled=true;loadRouterDNS();loadDNSUserTemplates().catch(e=>{document.getElementById('dns_status').textContent=e.message;});}
 function addRouterDNS(){if(dnsBusy||!dnsLoaded)return;dnsCardAction=null;document.querySelector("#dns_editor>b").textContent="Новый сервер";document.getElementById('dns_editor').hidden=false;dnsUpdateSave();document.getElementById('dns_status').textContent='Новый сервер будет добавлен после сохранения';document.getElementById('dns_editor').scrollIntoView({block:'nearest',behavior:'smooth'});}
 function refreshRouterDNS(){if(dnsBusy)return;if((dnsCardAction||!document.getElementById('dns_editor').hidden||(dnsLoaded&&document.getElementById('dns_transit').checked!==dnsOriginalTransit))&&!confirm('Отменить несохранённое добавление и обновить список DNS?'))return;document.getElementById('dns_editor').hidden=true;dnsCardAction=null;document.getElementById('dns_save').disabled=true;loadRouterDNS();}
 
 function dnsTypeFields(){const kind=document.getElementById('dns_kind').value;document.getElementById('dns_sni').required=kind==='tls';document.getElementById('dns_sni_field').hidden=kind!=='tls';document.getElementById('dns_spki_field').hidden=!['tls','https'].includes(kind);document.getElementById('dns_address_caption').textContent=kind==='https'?'URL сервера DNS':'Адрес сервера DNS';document.getElementById('dns_address').placeholder=kind==='https'?'https://…/dns-query':kind==='ipv6'?'IPv6-адрес':kind==='tls'?'Сервер[:TLS-порт]':'IP-адрес[:порт]';}
-function dnsPreset(){const own=dnsUserTemplates.find(v=>v.id===document.getElementById('dns_preset').value);if(own){applyDNSUserTemplate(own);return;}if(document.getElementById('dns_preset').value==='comss'){document.getElementById('dns_kind').value='https';document.getElementById('dns_address').value='https://dns.comss.one/dns-query';for(const id of ['dns_sni','dns_spki','dns_domain'])document.getElementById(id).value='';if(dnsCardAction)dnsCardAction.format='';dnsTypeFields();dnsSyncSelects();dnsValidateFields(false);document.getElementById('dns_status').textContent='Comss: DNS-over-HTTPS с фильтрацией рекламы и вредоносных сайтов';return;}dnsTypeFields();const kind=document.getElementById('dns_kind').value;const p=dnsTemplates[document.getElementById('dns_preset').value];if(p){const v6={yandex:'2a02:6b8::feed:0ff',cloudflare:'2606:4700:4700::1111',quad9:'2620:fe::10',google:'2001:4860:4860::8888'};document.getElementById('dns_address').value=kind==='https'?p[2]:kind==='ipv6'?v6[document.getElementById('dns_preset').value]:p[0];document.getElementById('dns_sni').value=kind==='tls'?p[1]:'';document.getElementById('dns_spki').value='';document.getElementById('dns_domain').value='';if(dnsCardAction)dnsCardAction.format='';dnsValidateFields(false);}}
+function dnsPreset(){
+ const id=document.getElementById('dns_preset').value;
+ const own=dnsUserTemplates.find(v=>v.id===id);
+ if(own){applyDNSUserTemplate(own);return;}
+ const kind=document.getElementById('dns_kind');
+ const server=dnsBuiltinServer(id,kind.value);
+ if(!server){dnsTypeFields();return;}
+ const changedKind=kind.value!==server.kind;
+ kind.value=server.kind;
+ document.getElementById('dns_address').value=server.address;
+ document.getElementById('dns_sni').value=server.sni;
+ for(const field of ['dns_spki','dns_domain'])document.getElementById(field).value='';
+ if(dnsCardAction)dnsCardAction.format='';
+ dnsTypeFields();
+ if(changedKind)dnsSyncSelects();
+ dnsValidateFields(false);
+ if(id==='comss')document.getElementById('dns_status').textContent='Comss: DNS-over-HTTPS с фильтрацией рекламы и вредоносных сайтов';
+}
 async function loadRouterDNS(afterSave=false){if(document.getElementById('dns_editor').hidden)dnsValidateFields(false);const sequence=++dnsLoadSequence;dnsLoaded=false;document.getElementById('dns_transit').disabled=true;dnsUpdateSave();const status=document.getElementById('dns_status');status.textContent='Загрузка…';try{const r=await fetch('/api/router_dns',{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error);if(sequence!==dnsLoadSequence)return;dnsOriginalTransit=d.transit===true;document.getElementById('dns_transit').checked=dnsOriginalTransit;dnsInterfaceList=d.interfaces;const list=document.getElementById('dns_servers');list.replaceChildren();for(const v of d.servers){const card=document.createElement('div');card.className='dns-card';for(const [field,text] of [['type',({default:'DNS',ipv6:'IPv6',tls:'DoT',https:'DoH'}[v.kind]||v.kind)],['interface',v.interface?dnsInterfaceName(v.interface):'Любой интерфейс'],['address',dnsFormatAddress(v.address,v.port)],['domain',v.sni]]){if(!text)continue;const line=document.createElement('div');line.className='dns-card-'+field;line.textContent=text;card.append(line);}const actions=document.createElement('div');actions.className='dns-card-actions mt-group-actions';for(const [action,title,svg] of [['edit','Редактировать','<path d="m15 4 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14Z"/>'],['delete','Удалить','<path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/>']]){const button=document.createElement('button');button.type='button';button.className='rt-icon-btn'+(action==='delete'?' rt-group-del':'');button.title=title;button.setAttribute('aria-label',title);button.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg>';button.onclick=()=>dnsEditCard(v,action,card);actions.append(button);}card.append(actions);list.append(card);}if(!d.servers.length)list.textContent='Серверы DoT и DoH не настроены';const select=document.getElementById('dns_iface'),old=select.value;select.replaceChildren(new Option('Любой интерфейс',''));for(const i of d.interfaces){select.add(new Option(i.name,i.id));}select.value=dnsInterfaceID(old);dnsSyncSelects();
 document.getElementById('dns_transit').disabled=false;
 dnsLoaded=true;

@@ -143,7 +143,6 @@
 #servers_container .server-card.active-card {
  border:2px solid var(--subscription-color,#1971c2) !important;
  background:color-mix(in srgb,var(--subscription-color,#1971c2) 9%,var(--bg)) !important;
- box-shadow:0 0 0 2px color-mix(in srgb,var(--subscription-color,#1971c2) 16%,transparent) !important;
 }
 #servers_container .active-card .server-name { font-weight:var(--text-weight); }
 #servers_container .active-card .badge-connected {
@@ -489,9 +488,6 @@ input, select, textarea, button { font-family:var(--text-font-family); }
 }
 
 /* Компактный статус активного сервера вместо сплошного цветного бара. */
-#servers_container .server-card.active-card {
- box-shadow:0 0 0 1px color-mix(in srgb,var(--subscription-color,#1971c2) 12%,transparent) !important;
-}
 #servers_container .server-card .badge-connected {
  display:inline-flex !important; align-items:center; justify-content:center; gap:7px;
  height:var(--settings-button-height); min-height:var(--settings-button-height);
@@ -783,4 +779,52 @@ html[data-subs-initial-collapsed] #subs_add_row {
 /* Reveal the complete page together after the saved layout has been restored. */
 html[data-server-initializing] body {
     opacity:0 !important;
+}
+
+/* Explicit action next to a new or edited subscription URL. */
+#subs_container .sub-url-field {
+    display:flex;
+    align-items:center;
+    flex:1 1 0;
+    min-width:0;
+    gap:6px;
+}
+#subs_container .sub-url-field > input.sub-url-input {
+    flex:1 1 0;
+    min-width:0 !important;
+}
+#subs_container .sub-url-save {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+    height:var(--settings-button-height);
+    min-width:110px;
+    padding:0 16px 3px;
+    line-height:1;
+    border:1px solid var(--ui-primary-button-bg);
+    border-radius:var(--skin-radius,10px);
+    background:var(--ui-primary-button-bg);
+    color:#fff;
+    font-family:var(--text-font-family);
+    font-size:14px !important;
+    font-weight:var(--text-weight);
+    white-space:nowrap;
+    cursor:pointer;
+}
+#subs_container .sub-url-save[hidden] { display:none !important; }
+#subs_container .sub-url-save:disabled { opacity:.5; cursor:default; }
+#subs_container .sub-url-save:hover:not(:disabled) {
+    background:color-mix(in srgb,var(--ui-primary-button-bg) 88%,black);
+}
+@media(max-width:760px) {
+    #subs_container .sub-row .sub-row-inputs > .sub-url-field {
+        grid-column:1 / -1;
+        grid-row:2;
+        width:100%;
+        flex-direction:column;
+        align-items:stretch;
+    }
+    #subs_container .sub-url-field > input.sub-url-input { flex:0 0 auto; }
+    #subs_container .sub-url-field > .sub-url-save { align-self:flex-end; }
 }

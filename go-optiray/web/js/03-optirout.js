@@ -188,6 +188,9 @@ async function openMtModal() {
 
         mtRenderGlobal();
         mtRenderGroups();
+        if (typeof mtFilterGroups === 'function') mtFilterGroups();
+        var _mtRoot = m.querySelector('.mt-root');
+        if (_mtRoot) _mtRoot.scrollTop = 0;
         MT_STATE.dirty = false;   /* триггерит setter → кнопка «Сохранить» dim */
         _mtSetStatus('Конфиг загружен. ' + ruCount((MT_STATE.config.groups || []).length, 'группа', 'группы', 'групп'), 'ok');
 

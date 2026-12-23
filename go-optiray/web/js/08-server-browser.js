@@ -58,7 +58,7 @@ function browseServers() {
   if(!empty){empty=document.createElement('p');empty.className='server-filter-empty settings-description';empty.textContent='Нет доступных серверов по текущему отбору. Запусти или повтори замер.';grid.after(empty);}
   empty.hidden=matched>0||filter!=='available';
   cards.sort(function(a,b){var favorite=Number(b.dataset.fav==='1')-Number(a.dataset.fav==='1');if(priorityFavorites&&favorite)return favorite;var active=Number(b.dataset.active==='1')-Number(a.dataset.active==='1');if(active)return active;if(sort==='name')return a.dataset.name.localeCompare(b.dataset.name,'ru');if(sort==='latency')return latency(a)-latency(b)||Number(a.dataset.browseOrder)-Number(b.dataset.browseOrder);return favorite||Number(a.dataset.browseOrder)-Number(b.dataset.browseOrder);});
-  cards.forEach(function(card){grid.appendChild(card);});
+  cards.forEach(function(card,index){if(grid.children[index]!==card)grid.insertBefore(card,grid.children[index]||null);});
  });
  document.getElementById('server_results_count').textContent=visible+'/'+total;
  document.getElementById('server_results_empty').hidden=visibleSections>0||total===0;
@@ -82,9 +82,9 @@ document.addEventListener('DOMContentLoaded',function(){
  var view='list';try{view=localStorage.getItem('optiray_server_view')||'list';}catch(e){}setServerView(view==='cards'?'cards':'list');browseServers();
  var scheduled=false;
  new MutationObserver(function(records){
-  if(!records.some(function(r){var el=r.target.nodeType===1?r.target:r.target.parentElement;return el&&(el.closest('.ping-badge')||(r.type==='attributes'&&(r.attributeName==='data-fav'||r.attributeName==='data-active')));}))return;
+  if(!records.some(function(r){var el=r.target.nodeType===1?r.target:r.target.parentElement;return el&&(el.closest('.ping-badge')||(r.type==='attributes'&&r.attributeName==='data-active'));}))return;
   if(scheduled)return;scheduled=true;setTimeout(function(){scheduled=false;browseServers();},250);
- }).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-fav','data-active']});
+ }).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-active']});
 });
 
 function serverChevron(collapsed) {

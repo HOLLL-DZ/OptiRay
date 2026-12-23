@@ -429,9 +429,6 @@
 
 /* ==== Routing modal: единые отступы по всему интерфейсу ==== */
 
-/* Содержимое модалки — без собственного padding, его задают header и root */
-#routing_modal .modal-content { padding: 0; }
-
 /* Шапка — отступы слева/справа 20px, как у обычной модалки */
 #routing_modal .modal-header {
     padding: 14px 20px 12px;

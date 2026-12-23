@@ -9,13 +9,15 @@ import (
 	"strings"
 )
 
+var hexColorPattern = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
+
 func esc(v any) string { return html.EscapeString(str(v)) }
 func colorOf(sub Object) string {
 	if boolean(sub["standalone_group"]) {
 		return "#101010"
 	}
 	v := str(sub["color"])
-	if !regexp.MustCompile(`^#[0-9a-fA-F]{6}$`).MatchString(v) {
+	if !hexColorPattern.MatchString(v) {
 		return "#1971c2"
 	}
 	return v

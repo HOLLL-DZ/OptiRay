@@ -14,8 +14,10 @@ import (
 	"time"
 )
 
+var optiroutIDPattern = regexp.MustCompile(`^[0-9a-f]{8}$`)
+
 func optiroutID(seen map[string]bool, id string) (string, error) {
-	if regexp.MustCompile(`^[0-9a-f]{8}$`).MatchString(id) && !seen[id] {
+	if optiroutIDPattern.MatchString(id) && !seen[id] {
 		seen[id] = true
 		return id, nil
 	}

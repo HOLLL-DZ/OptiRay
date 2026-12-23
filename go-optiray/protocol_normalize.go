@@ -7,6 +7,8 @@ import (
 	"strings"
 )
 
+var nonHexPattern = regexp.MustCompile(`[^0-9a-fA-F]`)
+
 func certPin(v any) string {
 	if a := list(v); len(a) > 0 {
 		v = a[0]
@@ -15,7 +17,7 @@ func certPin(v any) string {
 	if !ok {
 		return ""
 	}
-	pin = regexp.MustCompile(`[^0-9a-fA-F]`).ReplaceAllString(pin, "")
+	pin = nonHexPattern.ReplaceAllString(pin, "")
 	if len(pin) != 64 {
 		return ""
 	}

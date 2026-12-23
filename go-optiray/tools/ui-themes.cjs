@@ -27,7 +27,7 @@ async function test(browser) {
   await page.setContent(html);
   await page.addStyleTag({path:'assets/style.css'});
   await page.addScriptTag({path:'assets/app.js'});
-  for (const appearance of ['optiray','keenetic','lagoon']) {
+  for (const appearance of ['optiray','keenetic','lagoon','obsidian']) {
     for (const theme of ['light','dark']) {
       for (const width of [320,360,480,760,1100]) {
         await page.setViewportSize({width,height:800});

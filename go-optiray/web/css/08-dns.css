@@ -164,6 +164,49 @@
  #router_dns_modal#router_dns_modal#router_dns_modal .dns-template-empty{padding:24px!important;color:var(--text-2)!important;font:400 14px/1.6 var(--text-font-family)!important;border:1px dashed var(--line)!important;border-radius:10px!important}
  #dns_template_empty[hidden]{display:none!important}
 }
+
+/* Built-in templates are selectable, with a read-only configuration panel. */
+@layer optiray-appearance {
+ #dns_templates_modal .dns-template-builtin {
+  width:100%; min-width:0; text-align:left; color:var(--text); cursor:pointer;
+  box-sizing:border-box;
+ }
+ #dns_templates_modal .dns-template-builtin:hover {
+  background:var(--ui-control-hover) !important;
+ }
+ #dns_templates_modal .dns-template-builtin[aria-pressed="true"] {
+  background:color-mix(in srgb,var(--btn-info-text) 10%,var(--surface)) !important;
+  border-color:var(--btn-info-text) !important;
+ }
+ #dns_template_preview[hidden] { display:none !important; }
+ #dns_template_preview {
+  margin:0; padding:16px; color:var(--text); min-width:0;
+  --text-size:var(--text-style-7-size);
+  --text-weight:var(--text-style-7-weight);
+ }
+ #dns_template_preview #dns_template_preview_name {
+  margin:0 0 12px; line-height:1.4;
+  --text-size:var(--text-style-8-size);
+  --text-weight:var(--text-style-8-weight);
+ }
+ #dns_template_preview_configs { display:grid; gap:0; }
+ .dns-template-preview-config { padding:12px 0; border-top:1px solid var(--line); }
+ #dns_template_preview .dns-template-preview-config h4 {
+  margin:0 0 8px; line-height:1.4;
+  --text-size:var(--text-style-8-size);
+  --text-weight:var(--text-style-8-weight);
+ }
+ .dns-template-preview-config dl { display:grid; gap:4px 12px; grid-template-columns:minmax(0,160px) minmax(0,1fr); margin:0; }
+ #dns_template_preview .dns-template-preview-config :is(dt,dd) {
+  line-height:1.5;
+ }
+ .dns-template-preview-config dt { color:var(--text-2); }
+ .dns-template-preview-config dd { margin:0; overflow-wrap:anywhere; user-select:text; }
+ @media(max-width:700px) {
+  .dns-template-preview-config dl { grid-template-columns:minmax(0,1fr); }
+  .dns-template-preview-config dd+dt { margin-top:4px; }
+ }
+}
 @media(max-width:700px){@layer optiray-interactions{
  #router_dns_modal#router_dns_modal#router_dns_modal #dns_templates_modal main.dns-templates-layout{grid-template-columns:minmax(0,1fr)!important;overflow:auto!important;display:block!important;padding:14px!important}
  #router_dns_modal#router_dns_modal#router_dns_modal .dns-templates-sidebar{border-right:0!important;border-bottom:1px solid var(--line)!important;padding:0 0 10px!important;margin-bottom:14px!important;max-height:240px!important}

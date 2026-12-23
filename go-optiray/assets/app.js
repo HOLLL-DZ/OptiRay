@@ -50,6 +50,35 @@ function flagFallback(img) {
 }
 var subscriptionRefreshBusy = false;
 
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('#subs_container input.sub-url-input').forEach(function(input) {
+        const row = input.closest('.sub-row');
+        const hwid = row.querySelector('input[name^="sub_hwid_"]');
+        const isNew = !input.defaultValue.trim();
+        const field = document.createElement('div');
+        field.className = 'sub-url-field';
+        input.before(field);
+        field.appendChild(input);
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sub-url-save';
+        button.textContent = isNew ? 'Добавить' : 'Сохранить';
+        button.addEventListener('click', function() { refreshSubsIcon(button); });
+        field.appendChild(button);
+
+        function updateButton() {
+            const changed = input.value.trim() !== input.defaultValue.trim() ||
+                (hwid && hwid.checked !== hwid.defaultChecked);
+            button.hidden = !isNew && !changed;
+            button.disabled = !input.value.trim();
+        }
+        input.addEventListener('input', updateButton);
+        if (hwid) hwid.addEventListener('change', updateButton);
+        updateButton();
+    });
+});
+
 document.addEventListener('keydown', function(event) {
     var input = event.target;
     if (event.key !== 'Enter' || event.isComposing || !input.matches ||
@@ -257,6 +286,10 @@ function clearAllPingCache() { localStorage.removeItem('optiray_ping_cache'); }
 function stopPing() {
     isPinging = false;
     if (abortCtrl) abortCtrl.abort();
+    document.body.classList.remove('is-pinging');
+    document.querySelectorAll('.sub-section.is-pinging').forEach(function(el) {
+        el.classList.remove('is-pinging');
+    });
     Object.keys(pingProgressState).forEach(hidePingProgress);
 }
 /* ==== МОДАЛКА ОЖИДАНИЯ ПОДКЛЮЧЕНИЯ ==== */
@@ -433,7 +466,10 @@ async function runQueue(cards, concurrency, pingType) {
     });
     Object.keys(bySub).forEach(function(sid) {
         bySub[sid].state = showPingProgress(sid, bySub[sid].total);
+        var section = document.getElementById('sub-section-' + sid);
+        if (section) section.classList.add('is-pinging');
     });
+    if (cards.length) document.body.classList.add('is-pinging');
 
     var index = 0;
     var slots = pingType === 'tcp' ? _tcpConc : _realConc;
@@ -456,7 +492,13 @@ async function runQueue(cards, concurrency, pingType) {
     Object.keys(bySub).forEach(function(sid) {
         finishPingProgress(sid, bySub[sid].state);
     });
-    if (queueCtrl === abortCtrl) isPinging = false;
+    if (queueCtrl === abortCtrl) {
+        isPinging = false;
+        document.body.classList.remove('is-pinging');
+        document.querySelectorAll('.sub-section.is-pinging').forEach(function(el) {
+            el.classList.remove('is-pinging');
+        });
+    }
 }
 
 async function pingGroup(subId, pingType) {
@@ -587,33 +629,49 @@ function notifyFavoriteError() {
     favoriteErrorTimer = setTimeout(() => notice.remove(), 4500);
 }
 
+function applyFavorite(cards, active) {
+    const sections = new Set();
+    for (const card of cards) {
+        card.dataset.fav = active ? '1' : '0';
+        syncFavoriteButton(card.querySelector('.fav-btn'), active);
+        const section = card.closest('.sub-section');
+        if (section) sections.add(section);
+    }
+    for (const section of sections) {
+        const msg = document.getElementById('no_favs_msg_' + section.id.split('-')[2]);
+        if (section.classList.contains('collapsed') && msg) {
+            msg.style.display = section.querySelector('.server-grid').querySelector('[data-fav="1"], [data-active="1"]') ? 'none' : 'block';
+        }
+    }
+    browseServers();
+}
+
 async function toggleFav(btn, cardId) {
-    var card = document.getElementById(cardId);
+    const card = document.getElementById(cardId);
     if (!card || btn.disabled) return;
-    btn.disabled = true;
+    const sid = card.dataset.sid;
+    const cards = Array.from(document.querySelectorAll('.server-card')).filter(item => item.dataset.sid === sid);
+    const previous = card.dataset.fav === '1';
+    const desired = !previous;
+    for (const item of cards) item.querySelector('.fav-btn').disabled = true;
+    applyFavorite(cards, desired);
     try {
-        var res = await fetch('/api/toggle_favorite', {
+        const res = await fetch('/api/toggle_favorite', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: 'sid=' + encodeURIComponent(card.dataset.sid)
+            body: 'sid=' + encodeURIComponent(sid) + '&favorite=' + (desired ? '1' : '0')
         });
         if (!res.ok) throw Error('Favorite update failed');
         const result = await res.json();
         if (typeof result.favorite !== 'boolean') throw Error('Invalid favorite state');
         document.getElementById('favorite_error')?.remove();
-        const newFav = result.favorite ? '1' : '0';
-        card.dataset.fav = newFav;
-        var grid = card.parentNode;
-        var sec = card.closest('.sub-section');
-        syncFavoriteButton(btn, newFav === '1');
-        if (sec) {
-            var msg = document.getElementById('no_favs_msg_' + sec.id.split('-')[2]);
-            if (sec.classList.contains('collapsed') && msg) {
-                msg.style.display = grid.querySelectorAll('[data-fav="1"], [data-active="1"]').length ? 'none' : 'block';
-            }
-        }
-    } catch(e) { notifyFavoriteError(); } finally { btn.disabled = false; }
-    browseServers();
+        if (result.favorite !== desired) applyFavorite(cards, result.favorite);
+    } catch (e) {
+        applyFavorite(cards, previous);
+        notifyFavoriteError();
+    } finally {
+        for (const item of cards) item.querySelector('.fav-btn').disabled = false;
+    }
 }
 
 function toggleSubCollapse(subId) {
@@ -1211,6 +1269,9 @@ async function openMtModal() {
 
         mtRenderGlobal();
         mtRenderGroups();
+        if (typeof mtFilterGroups === 'function') mtFilterGroups();
+        var _mtRoot = m.querySelector('.mt-root');
+        if (_mtRoot) _mtRoot.scrollTop = 0;
         MT_STATE.dirty = false;   /* триггерит setter → кнопка «Сохранить» dim */
         _mtSetStatus('Конфиг загружен. ' + ruCount((MT_STATE.config.groups || []).length, 'группа', 'группы', 'групп'), 'ok');
 
@@ -4413,33 +4474,29 @@ window.applyPasteGroup = function () {
     }
 })();
 
+async function copyOptirayText(text) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.readOnly = true;
+    field.style.cssText = 'position:fixed;left:-10000px;top:0';
+    const previous = document.activeElement;
+    document.body.appendChild(field);
+    try {
+        field.select();
+        field.setSelectionRange(0, text.length);
+        if (!document.execCommand('copy')) throw Error('Не удалось скопировать');
+    } finally {
+        field.remove();
+        if (previous && previous.isConnected) previous.focus({preventScroll:true});
+    }
+}
+
 /* ==== OptiRout: копирование группы в буфер ==== */
 (function() {
     'use strict';
     if (window.__MT_COPY_GROUP) return;
     window.__MT_COPY_GROUP = true;
-
-    function _mtCopyText(text) {
-        if (navigator.clipboard && window.isSecureContext) {
-            return navigator.clipboard.writeText(text);
-        }
-        return new Promise(function(resolve, reject) {
-            try {
-                var ta = document.createElement('textarea');
-                ta.value = text;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.top = '-1000px';
-                ta.style.left = '-1000px';
-                document.body.appendChild(ta);
-                ta.select();
-                ta.setSelectionRange(0, ta.value.length);
-                var ok = document.execCommand('copy');
-                document.body.removeChild(ta);
-                ok ? resolve() : reject(new Error('copy failed'));
-            } catch (e) { reject(e); }
-        });
-    }
 
     function _mtFlashCopyBtn(btn, ok) {
         if (!btn) return;
@@ -4484,7 +4541,7 @@ window.applyPasteGroup = function () {
         }
 
         var text = lines.join('\n');
-        _mtCopyText(text).then(function() {
+        copyOptirayText(text).then(function() {
             _mtFlashCopyBtn(btn, true);
             if (window.console) {
                 console.log('optiray: скопирована группа:\n' + text);
@@ -5337,7 +5394,7 @@ function browseServers() {
   if(!empty){empty=document.createElement('p');empty.className='server-filter-empty settings-description';empty.textContent='Нет доступных серверов по текущему отбору. Запусти или повтори замер.';grid.after(empty);}
   empty.hidden=matched>0||filter!=='available';
   cards.sort(function(a,b){var favorite=Number(b.dataset.fav==='1')-Number(a.dataset.fav==='1');if(priorityFavorites&&favorite)return favorite;var active=Number(b.dataset.active==='1')-Number(a.dataset.active==='1');if(active)return active;if(sort==='name')return a.dataset.name.localeCompare(b.dataset.name,'ru');if(sort==='latency')return latency(a)-latency(b)||Number(a.dataset.browseOrder)-Number(b.dataset.browseOrder);return favorite||Number(a.dataset.browseOrder)-Number(b.dataset.browseOrder);});
-  cards.forEach(function(card){grid.appendChild(card);});
+  cards.forEach(function(card,index){if(grid.children[index]!==card)grid.insertBefore(card,grid.children[index]||null);});
  });
  document.getElementById('server_results_count').textContent=visible+'/'+total;
  document.getElementById('server_results_empty').hidden=visibleSections>0||total===0;
@@ -5361,9 +5418,9 @@ document.addEventListener('DOMContentLoaded',function(){
  var view='list';try{view=localStorage.getItem('optiray_server_view')||'list';}catch(e){}setServerView(view==='cards'?'cards':'list');browseServers();
  var scheduled=false;
  new MutationObserver(function(records){
-  if(!records.some(function(r){var el=r.target.nodeType===1?r.target:r.target.parentElement;return el&&(el.closest('.ping-badge')||(r.type==='attributes'&&(r.attributeName==='data-fav'||r.attributeName==='data-active')));}))return;
+  if(!records.some(function(r){var el=r.target.nodeType===1?r.target:r.target.parentElement;return el&&(el.closest('.ping-badge')||(r.type==='attributes'&&r.attributeName==='data-active'));}))return;
   if(scheduled)return;scheduled=true;setTimeout(function(){scheduled=false;browseServers();},250);
- }).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-fav','data-active']});
+ }).observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['data-active']});
 });
 
 function serverChevron(collapsed) {
@@ -5484,8 +5541,8 @@ document.addEventListener('DOMContentLoaded',function(){
    var left=rect.left-(width-rect.width)/2,top=rect.top-(buttonHeight-rect.height)/2,bottom=top+buttonHeight;
    // Keep the trigger sized to its label while allowing all options to fit.
    menu.style.width='max-content';
-   var optionWidth=Array.from(menu.querySelectorAll('.mt-global-iface-dd-name')).reduce(function(w,name){return Math.max(w,name.scrollWidth+48);},0);
-   width=Math.min(Math.max(width,optionWidth),innerWidth-24);
+   var optionWidth=Array.from(menu.querySelectorAll('.mt-global-iface-dd-name')).reduce(function(w,name){return Math.max(w,Math.ceil(name.scrollWidth)+68);},0);
+   width=Math.min(Math.max(width,optionWidth,Math.ceil(menu.scrollWidth)+12),innerWidth-24);
    menu.style.width=width+'px';
    left=Math.max(12,Math.min(left,innerWidth-width-12));
    var below=Math.max(0,innerHeight-bottom-12),above=Math.max(0,top-12);
@@ -5580,6 +5637,35 @@ document.addEventListener('DOMContentLoaded',function(){
   });
  }).observe(card,{childList:true,characterData:true,subtree:true});
  update();
+});
+
+// A sticky header moves below its normal position only while its section scrolls.
+document.addEventListener('DOMContentLoaded', function () {
+ const headers = '#servers_container .sub-section > .sub-header, #mt_modal .mt-group-head, #mt_modal .rt-group-head';
+ let pending = false;
+ function schedule() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(function () {
+   pending = false;
+   const changes = [];
+   document.querySelectorAll(headers).forEach(function (head) {
+    const section = head.parentElement;
+    // Collapsed subscriptions can still show favorites and the active server.
+    const stuck = (section.classList.contains('sub-section') || !section.classList.contains('collapsed')) &&
+     head.getBoundingClientRect().top > section.getBoundingClientRect().top + section.clientTop + 1;
+    if (stuck !== head.classList.contains('is-stuck')) changes.push([head, stuck]);
+   });
+   for (const [head, stuck] of changes) head.classList.toggle('is-stuck', stuck);
+  });
+ }
+ document.addEventListener('scroll', schedule, {capture:true, passive:true});
+ window.addEventListener('resize', schedule);
+ const observer = new MutationObserver(schedule);
+ for (const root of document.querySelectorAll('#servers_container, #mt_modal')) {
+  observer.observe(root, {subtree:true, childList:true, attributes:true, attributeFilter:['class','hidden']});
+ }
+ schedule();
 });
 
 function syncXrayOutboundOrder() {
@@ -5702,15 +5788,27 @@ document.addEventListener('change',function(event){
   var searchModal=document.getElementById('mt_modal');
   if(searchModal && searchModal.style.display!=='flex'){
    ['mt_group_search','xr_group_search'].forEach(function(id){var input=document.getElementById(id);if(input)input.value='';});
+   ['mt_group_filter','xr_group_filter'].forEach(function(id){
+    var sel=document.getElementById(id);
+    if(sel && sel.value!=='all'){sel.value='all';sel.dispatchEvent(new Event('change',{bubbles:true}));}
+   });
+   searchModal.querySelectorAll('details.mt-maintenance').forEach(function(d){d.open=false;});
+   var root=searchModal.querySelector('.mt-root');
+   if(root)root.scrollTop=0;
    mtFilterGroups();if(window.filterXrayGroups)window.filterXrayGroups();
   }
   if(mode==='optirout')await originalOpenMt();
   else{
    var modal=document.getElementById('mt_modal');
    if(modal.style.display==='flex')return;
-   modal.style.display='flex';await window.reloadXrayConfig();return;
+   modal.style.display='flex';await window.reloadXrayConfig();
+   var xrRoot=modal.querySelector('.mt-root');
+   if(xrRoot)xrRoot.scrollTop=0;
+   return;
   }
   refresh();
+  var finalRoot=searchModal&&searchModal.querySelector('.mt-root');
+  if(finalRoot)finalRoot.scrollTop=0;
   if(mode==='xray'&&window._optirayRoutingKick)window._optirayRoutingKick();
  }
  window.handleRoutingClick=function(){openUnified();};
@@ -6390,14 +6488,70 @@ document.addEventListener('DOMContentLoaded',function(){
   animation.finished.then(function(){closing.remove();},function(){closing.remove();});
  }
  function enhance(root){if(!root.querySelectorAll)return;var cards=Array.from(root.querySelectorAll('.server-card'));if(root.matches&&root.matches('.server-card'))cards.unshift(root);cards.forEach(function(card){if(card.querySelector('.server-menu-trigger'))return;var button=document.createElement('button');button.type='button';button.className='server-menu-trigger';button.setAttribute('aria-label','Действия с сервером');button.setAttribute('aria-haspopup','menu');button.setAttribute('aria-expanded','false');button.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>';card.appendChild(button);});}
- async function viewConfig(card){
+ var requestId=0, noticeTimer;
+ async function configText(card){
+  const response=await fetch('/api/server_config?sid='+encodeURIComponent(card.dataset.sid),{cache:'no-store'});
+  const data=await response.json();
+  if(!response.ok || data.config==null) throw Error(data.error||'Не удалось загрузить конфиг');
+  return JSON.stringify(data.config,null,2);
+ }
+ function notifyCopy(message){
+  let notice=document.getElementById('server_copy_notice');
+  if(!notice){
+   notice=document.createElement('div');
+   notice.id='server_copy_notice';
+   notice.setAttribute('role','status');
+   document.body.appendChild(notice);
+  }
+  notice.textContent=message;
+  clearTimeout(noticeTimer);
+  noticeTimer=setTimeout(()=>notice.remove(),2200);
+ }
+ async function copyConfig(card){
   closeMenu();
-  if(!dialog){dialog=document.createElement('div');dialog.className='modal-overlay';dialog.id='server_config_viewer';dialog.innerHTML='<div class="modal-content"><div class="modal-header"><span>Просмотр конфига <span class="server-config-name"></span></span><button type="button" class="modal-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="server-config-body"><textarea readonly spellcheck="false" aria-label="Конфигурация сервера"></textarea><div class="server-config-error" role="alert"></div></div></div>';document.body.appendChild(dialog);dialog.querySelector('.modal-close').onclick=function(){dialog.style.display='none';if(anchor)anchor.focus();};dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.querySelector('.modal-close').click();});}
-  dialog.querySelector('.server-config-name').textContent=card.dataset.name||'';dialog.querySelector('textarea').value='Загрузка…';dialog.querySelector('.server-config-error').textContent='';dialog.style.display='flex';dialog.querySelector('.modal-close').focus();
-  try{var response=await fetch('/api/server_config?sid='+encodeURIComponent(card.dataset.sid),{cache:'no-store'});var data=await response.json();if(!response.ok)throw Error(data.error||'Не удалось загрузить конфиг');dialog.querySelector('textarea').value=JSON.stringify(data.config,null,2);}catch(error){dialog.querySelector('textarea').value='';dialog.querySelector('.server-config-error').textContent=error.message;}
+  let text;
+  try {
+   text=card ? await configText(card) : dialog.querySelector('textarea').value;
+   await copyOptirayText(text);
+   notifyCopy('Конфиг скопирован');
+  } catch(error){
+   notifyCopy(text ? 'Не удалось скопировать конфиг' : 'Не удалось загрузить конфиг');
+  }
+ }
+ async function viewConfig(card){
+  const current=++requestId;
+  closeMenu();
+  if(!dialog){dialog=document.createElement('div');dialog.className='modal-overlay';dialog.id='server_config_viewer';dialog.innerHTML='<div class="modal-content"><div class="modal-header"><div class="server-config-heading"><span class="server-config-subscription"></span><span class="server-config-name"></span></div><button type="button" class="btn-settings-icon server-config-copy" title="Копировать все" aria-label="Копировать все" disabled><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M6 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="modal-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div><div class="server-config-body"><textarea readonly spellcheck="false" aria-label="Конфигурация сервера"></textarea><div class="server-config-error" role="alert"></div></div></div>';document.body.appendChild(dialog);dialog.querySelector('.modal-close').onclick=function(){dialog.style.display='none';if(anchor)anchor.focus();};dialog.addEventListener('click',function(e){if(e.target===dialog)dialog.querySelector('.modal-close').click();});}
+  const section=card.closest('.sub-section');
+  const subscription=dialog.querySelector('.server-config-subscription');
+  const name=dialog.querySelector('.server-config-name');
+  subscription.title=subscription.textContent=section?.dataset.subname || '';
+  const flag=card.querySelector('.srv-flag');
+  name.title=card.dataset.name || '';
+  name.textContent=flag ? (card.querySelector('.server-name')?.textContent || name.title) : name.title;
+  if(flag) name.prepend(flag.cloneNode(true),' ');
+  dialog.querySelector('textarea').value='Загрузка…';dialog.querySelector('.server-config-error').textContent='';dialog.style.display='flex';dialog.querySelector('.modal-close').focus();
+  const copy=dialog.querySelector('.server-config-copy');
+  copy.disabled=true;
+  copy.onclick=()=>copyConfig();
+  try{
+   const text=await configText(card);
+   if(current!==requestId)return;
+   dialog.querySelector('textarea').value=text;
+   copy.disabled=false;
+  }catch(error){
+   if(current!==requestId)return;
+   dialog.querySelector('textarea').value='';
+   dialog.querySelector('.server-config-error').textContent=error.message;
+  }
  }
  document.addEventListener('DOMContentLoaded',function(){var root=document.getElementById('servers_container');if(!root)return;enhance(root);new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(enhance);});}).observe(root,{subtree:true,childList:true});});
- document.addEventListener('click',function(e){var button=e.target.closest('.server-menu-trigger');if(button){e.preventDefault();e.stopPropagation();if(menu&&anchor===button){closeMenu();return;}closeMenu();anchor=button;menu=document.createElement('div');menu.id='server_actions_menu';menu.setAttribute('role','menu');var item=document.createElement('button');item.type='button';item.textContent='Просмотр конфига';item.setAttribute('role','menuitem');item.onclick=function(){viewConfig(button.closest('.server-card'));};menu.appendChild(item);document.body.appendChild(menu);button.setAttribute('aria-expanded','true');var rect=button.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(rect.right-menu.offsetWidth,innerWidth-menu.offsetWidth-8))+'px';menu.style.top=(rect.bottom+menu.offsetHeight+6<innerHeight?rect.bottom+6:rect.top-menu.offsetHeight-6)+'px';item.focus();}else if(menu&&!menu.contains(e.target))closeMenu();});
+ document.addEventListener('click',function(e){var button=e.target.closest('.server-menu-trigger');if(button){e.preventDefault();e.stopPropagation();if(menu&&anchor===button){closeMenu();return;}closeMenu();anchor=button;menu=document.createElement('div');menu.id='server_actions_menu';menu.setAttribute('role','menu');var item=document.createElement('button');item.type='button';item.textContent='Просмотр конфига';item.setAttribute('role','menuitem');item.onclick=function(){viewConfig(button.closest('.server-card'));};menu.appendChild(item);
+ var copy=item.cloneNode(false);
+ copy.textContent='Скопировать конфиг';
+ copy.onclick=()=>copyConfig(button.closest('.server-card'));
+ menu.appendChild(copy);
+ document.body.appendChild(menu);button.setAttribute('aria-expanded','true');var rect=button.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(rect.right-menu.offsetWidth,innerWidth-menu.offsetWidth-8))+'px';menu.style.top=(rect.bottom+menu.offsetHeight+6<innerHeight?rect.bottom+6:rect.top-menu.offsetHeight-6)+'px';item.focus();}else if(menu&&!menu.contains(e.target))closeMenu();});
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(menu){closeMenu();if(anchor)anchor.focus();}else if(dialog&&dialog.style.display!=='none'){dialog.querySelector('.modal-close').click();}}});
  window.addEventListener('resize',closeMenu);document.addEventListener('scroll',closeMenu,true);
 })();
@@ -7014,14 +7168,44 @@ window.replaceRoutingGeoGroup = async function(id){
 let dnsCardAction=null,dnsInterfaceList=[];
 let dnsBusy=false,dnsLoaded=false,dnsOriginalTransit=true,dnsLoadSequence=0;
 function dnsUpdateSave(){document.getElementById("dns_add").disabled=dnsBusy||!dnsLoaded;document.getElementById("dns_save").disabled=dnsBusy||!dnsLoaded||(dnsCardAction===null&&document.getElementById("dns_editor").hidden&&document.getElementById("dns_transit").checked===dnsOriginalTransit);}
-const dnsTemplates={yandex:['77.88.8.8','common.dot.dns.yandex.net','https://common.dot.dns.yandex.net/dns-query'],google:['8.8.8.8','dns.google','https://dns.google/dns-query'],cloudflare:['1.1.1.1','cloudflare-dns.com','https://cloudflare-dns.com/dns-query'],quad9:['9.9.9.10','dns10.quad9.net','https://dns10.quad9.net/dns-query']};
+const dnsTemplates={
+ yandex:{ipv4:'77.88.8.8',ipv6:'2a02:6b8::feed:0ff',sni:'common.dot.dns.yandex.net',doh:'https://common.dot.dns.yandex.net/dns-query'},
+ google:{ipv4:'8.8.8.8',ipv6:'2001:4860:4860::8888',sni:'dns.google',doh:'https://dns.google/dns-query'},
+ cloudflare:{ipv4:'1.1.1.1',ipv6:'2606:4700:4700::1111',sni:'cloudflare-dns.com',doh:'https://cloudflare-dns.com/dns-query'},
+ quad9:{ipv4:'9.9.9.10',ipv6:'2620:fe::10',sni:'dns10.quad9.net',doh:'https://dns10.quad9.net/dns-query'},
+ comss:{doh:'https://dns.comss.one/dns-query'}
+};
+function dnsBuiltinServer(id,kind){
+ const template=dnsTemplates[id];
+ if(!template)return null;
+ if(!template.ipv4)kind='https';
+ const address=kind==='https'?template.doh:kind==='ipv6'?template.ipv6:template.ipv4;
+ return {kind,address,sni:kind==='tls'?template.sni:''};
+}
 function closeRouterDNS(){if(!dnsBusy){dnsLoadSequence++;document.getElementById('router_dns_modal').hidden=true;document.getElementById('dns_editor').hidden=true;document.getElementById('dns_save').disabled=true;}}
 function openRouterDNS(){document.getElementById('dns_templates_modal').hidden=true;document.querySelectorAll('#dns_editor select').forEach(e=>{if(window.optirayEnhanceSelect)window.optirayEnhanceSelect(e)});dnsCardAction=null;document.getElementById('dns_preset').value='custom';document.getElementById('dns_kind').value='default';for(const id of ['dns_spki','dns_domain'])document.getElementById(id).value='';dnsTypeFields();dnsSyncSelects();document.getElementById('dns_address').value='';document.getElementById('dns_sni').value='';document.getElementById('dns_sni').disabled=false;document.getElementById('router_dns_modal').hidden=false;document.getElementById('dns_editor').hidden=true;dnsCardAction=null;document.getElementById('dns_save').disabled=true;loadRouterDNS();loadDNSUserTemplates().catch(e=>{document.getElementById('dns_status').textContent=e.message;});}
 function addRouterDNS(){if(dnsBusy||!dnsLoaded)return;dnsCardAction=null;document.querySelector("#dns_editor>b").textContent="Новый сервер";document.getElementById('dns_editor').hidden=false;dnsUpdateSave();document.getElementById('dns_status').textContent='Новый сервер будет добавлен после сохранения';document.getElementById('dns_editor').scrollIntoView({block:'nearest',behavior:'smooth'});}
 function refreshRouterDNS(){if(dnsBusy)return;if((dnsCardAction||!document.getElementById('dns_editor').hidden||(dnsLoaded&&document.getElementById('dns_transit').checked!==dnsOriginalTransit))&&!confirm('Отменить несохранённое добавление и обновить список DNS?'))return;document.getElementById('dns_editor').hidden=true;dnsCardAction=null;document.getElementById('dns_save').disabled=true;loadRouterDNS();}
 
 function dnsTypeFields(){const kind=document.getElementById('dns_kind').value;document.getElementById('dns_sni').required=kind==='tls';document.getElementById('dns_sni_field').hidden=kind!=='tls';document.getElementById('dns_spki_field').hidden=!['tls','https'].includes(kind);document.getElementById('dns_address_caption').textContent=kind==='https'?'URL сервера DNS':'Адрес сервера DNS';document.getElementById('dns_address').placeholder=kind==='https'?'https://…/dns-query':kind==='ipv6'?'IPv6-адрес':kind==='tls'?'Сервер[:TLS-порт]':'IP-адрес[:порт]';}
-function dnsPreset(){const own=dnsUserTemplates.find(v=>v.id===document.getElementById('dns_preset').value);if(own){applyDNSUserTemplate(own);return;}if(document.getElementById('dns_preset').value==='comss'){document.getElementById('dns_kind').value='https';document.getElementById('dns_address').value='https://dns.comss.one/dns-query';for(const id of ['dns_sni','dns_spki','dns_domain'])document.getElementById(id).value='';if(dnsCardAction)dnsCardAction.format='';dnsTypeFields();dnsSyncSelects();dnsValidateFields(false);document.getElementById('dns_status').textContent='Comss: DNS-over-HTTPS с фильтрацией рекламы и вредоносных сайтов';return;}dnsTypeFields();const kind=document.getElementById('dns_kind').value;const p=dnsTemplates[document.getElementById('dns_preset').value];if(p){const v6={yandex:'2a02:6b8::feed:0ff',cloudflare:'2606:4700:4700::1111',quad9:'2620:fe::10',google:'2001:4860:4860::8888'};document.getElementById('dns_address').value=kind==='https'?p[2]:kind==='ipv6'?v6[document.getElementById('dns_preset').value]:p[0];document.getElementById('dns_sni').value=kind==='tls'?p[1]:'';document.getElementById('dns_spki').value='';document.getElementById('dns_domain').value='';if(dnsCardAction)dnsCardAction.format='';dnsValidateFields(false);}}
+function dnsPreset(){
+ const id=document.getElementById('dns_preset').value;
+ const own=dnsUserTemplates.find(v=>v.id===id);
+ if(own){applyDNSUserTemplate(own);return;}
+ const kind=document.getElementById('dns_kind');
+ const server=dnsBuiltinServer(id,kind.value);
+ if(!server){dnsTypeFields();return;}
+ const changedKind=kind.value!==server.kind;
+ kind.value=server.kind;
+ document.getElementById('dns_address').value=server.address;
+ document.getElementById('dns_sni').value=server.sni;
+ for(const field of ['dns_spki','dns_domain'])document.getElementById(field).value='';
+ if(dnsCardAction)dnsCardAction.format='';
+ dnsTypeFields();
+ if(changedKind)dnsSyncSelects();
+ dnsValidateFields(false);
+ if(id==='comss')document.getElementById('dns_status').textContent='Comss: DNS-over-HTTPS с фильтрацией рекламы и вредоносных сайтов';
+}
 async function loadRouterDNS(afterSave=false){if(document.getElementById('dns_editor').hidden)dnsValidateFields(false);const sequence=++dnsLoadSequence;dnsLoaded=false;document.getElementById('dns_transit').disabled=true;dnsUpdateSave();const status=document.getElementById('dns_status');status.textContent='Загрузка…';try{const r=await fetch('/api/router_dns',{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error);if(sequence!==dnsLoadSequence)return;dnsOriginalTransit=d.transit===true;document.getElementById('dns_transit').checked=dnsOriginalTransit;dnsInterfaceList=d.interfaces;const list=document.getElementById('dns_servers');list.replaceChildren();for(const v of d.servers){const card=document.createElement('div');card.className='dns-card';for(const [field,text] of [['type',({default:'DNS',ipv6:'IPv6',tls:'DoT',https:'DoH'}[v.kind]||v.kind)],['interface',v.interface?dnsInterfaceName(v.interface):'Любой интерфейс'],['address',dnsFormatAddress(v.address,v.port)],['domain',v.sni]]){if(!text)continue;const line=document.createElement('div');line.className='dns-card-'+field;line.textContent=text;card.append(line);}const actions=document.createElement('div');actions.className='dns-card-actions mt-group-actions';for(const [action,title,svg] of [['edit','Редактировать','<path d="m15 4 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14Z"/>'],['delete','Удалить','<path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/>']]){const button=document.createElement('button');button.type='button';button.className='rt-icon-btn'+(action==='delete'?' rt-group-del':'');button.title=title;button.setAttribute('aria-label',title);button.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+svg+'</svg>';button.onclick=()=>dnsEditCard(v,action,card);actions.append(button);}card.append(actions);list.append(card);}if(!d.servers.length)list.textContent='Серверы DoT и DoH не настроены';const select=document.getElementById('dns_iface'),old=select.value;select.replaceChildren(new Option('Любой интерфейс',''));for(const i of d.interfaces){select.add(new Option(i.name,i.id));}select.value=dnsInterfaceID(old);dnsSyncSelects();
 document.getElementById('dns_transit').disabled=false;
 dnsLoaded=true;
@@ -7085,16 +7269,57 @@ document.addEventListener('input',function(e){if(e.target.matches('#dns_editor i
 document.addEventListener('change',function(e){if(e.target.matches('#dns_editor select'))dnsValidateFields(false);});
 
 
-let dnsUserTemplates=[],dnsTemplateBusy=false,dnsTemplateEditingID=null;
+let dnsUserTemplates=[],dnsTemplateBusy=false,dnsTemplateEditingID=null,dnsTemplatePreviewID=null;
 const dnsBuiltinNames={yandex:'Яндекс — базовый',google:'Google',cloudflare:'Cloudflare',quad9:'Quad9 — без фильтрации',comss:'Comss — с фильтрацией'};
 async function loadDNSUserTemplates(){const r=await fetch('/api/dns_templates',{cache:'no-store'}),d=await r.json();if(!r.ok)throw Error(d.error||'Не удалось загрузить шаблоны');dnsUserTemplates=d.templates||[];const select=document.getElementById('dns_preset'),old=select.value;select.querySelectorAll('option[data-user-template]').forEach(e=>e.remove());for(const v of dnsUserTemplates){const o=new Option(v.name+' (свой)',v.id);o.dataset.userTemplate='true';select.add(o);}select.value=Array.from(select.options).some(o=>o.value===old)?old:'custom';dnsSyncSelects();}
 function applyDNSUserTemplate(v){const x=v.server;document.getElementById('dns_kind').value=x.kind;document.getElementById('dns_address').value=dnsFormatAddress(x.address,x.port);document.getElementById('dns_sni').value=x.sni||'';document.getElementById('dns_spki').value=x.spki||'';document.getElementById('dns_domain').value=x.domain||'';if(dnsCardAction)dnsCardAction.format=x.format||'';dnsTypeFields();dnsSyncSelects();dnsValidateFields(false);}
-async function openDNSTemplates(){if(dnsBusy)return;document.getElementById('dns_templates_modal').hidden=false;document.getElementById('dns_template_empty').hidden=false;document.getElementById('dns_template_form').hidden=true;document.getElementById('dns_template_save').disabled=true;document.getElementById('dns_templates_status').textContent='Загрузка…';try{await loadDNSUserTemplates();renderDNSTemplates();document.getElementById('dns_templates_status').textContent='Свои шаблоны хранятся в конфигурации OptiRay';}catch(e){document.getElementById('dns_templates_status').textContent=e.message;}}
+async function openDNSTemplates(){if(dnsBusy)return;document.getElementById('dns_templates_modal').hidden=false;hideDNSBuiltinPreview();dnsTemplateEditingID=null;document.getElementById('dns_template_empty').hidden=false;document.getElementById('dns_template_form').hidden=true;document.getElementById('dns_template_save').disabled=true;document.getElementById('dns_templates_status').textContent='Загрузка…';try{await loadDNSUserTemplates();renderDNSTemplates();document.getElementById('dns_templates_status').textContent='Свои шаблоны хранятся в конфигурации OptiRay';}catch(e){document.getElementById('dns_templates_status').textContent=e.message;}}
 function closeDNSTemplates(){if(!dnsTemplateBusy)document.getElementById('dns_templates_modal').hidden=true;}
-function renderDNSTemplates(){const list=document.getElementById('dns_templates_list');list.replaceChildren();for(const [id,name]of Object.entries(dnsBuiltinNames)){const card=document.createElement('div');card.className='dns-template-row';const title=document.createElement('b');title.textContent=name;const note=document.createElement('span');note.textContent='Встроенный · '+(id==='comss'?'DoH': 'IPv4 / IPv6 / DoT / DoH');card.append(title,note);list.append(card);}for(const v of dnsUserTemplates){const card=document.createElement('div');card.className='dns-template-row';const info=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('div');title.textContent=v.name;detail.textContent=({default:'DNS',ipv6:'IPv6',tls:'DoT',https:'DoH'}[v.server.kind]||v.server.kind)+' · '+dnsFormatAddress(v.server.address,v.server.port);info.append(title,detail);const del=document.createElement('button');del.type='button';del.className='rt-icon-btn rt-group-del';del.title='Удалить свой шаблон';del.setAttribute('aria-label','Удалить '+v.name);del.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></svg>';del.onclick=()=>deleteDNSTemplate(v);const edit=document.createElement('button');edit.type='button';edit.className='rt-icon-btn';edit.title='Редактировать свой шаблон';edit.setAttribute('aria-label','Редактировать '+v.name);edit.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14Z"/></svg>';edit.onclick=()=>editDNSTemplate(v);const actions=document.createElement('div');actions.className='dns-template-actions';actions.append(edit,del);card.append(info,actions);list.append(card);}}
-function addDNSTemplateForm(){if(dnsTemplateBusy)return;dnsTemplateEditingID=null;document.querySelector('#dns_template_form>b').textContent='Новый шаблон';document.getElementById('dns_template_empty').hidden=true;for(const id of ['name','address','sni','spki','domain'])document.getElementById('dnst_'+id).value='';document.getElementById('dnst_kind').value='default';document.getElementById('dns_template_form').hidden=false;document.getElementById('dns_template_save').disabled=false;dnsTemplateFields(false);document.querySelectorAll('#dns_template_form select').forEach(e=>{if(window.optirayEnhanceSelect)window.optirayEnhanceSelect(e);const h=e.onchange;e.onchange=null;e.dispatchEvent(new Event('change',{bubbles:true}));e.onchange=h;});document.getElementById('dnst_name').focus();}
+function renderDNSTemplates(){const list=document.getElementById('dns_templates_list');list.replaceChildren();for(const [id,name]of Object.entries(dnsBuiltinNames)){const card=document.createElement('button');card.type='button';card.className='dns-template-row dns-template-builtin';card.dataset.templateId=id;card.setAttribute('aria-controls','dns_template_preview');card.setAttribute('aria-pressed',String(dnsTemplatePreviewID===id));card.onclick=()=>showDNSBuiltinPreview(id);const title=document.createElement('b');title.textContent=name;const note=document.createElement('span');note.textContent='Встроенный · '+(dnsTemplates[id].ipv4?'IPv4 / IPv6 / DoT / DoH':'DoH');card.append(title,note);list.append(card);}for(const v of dnsUserTemplates){const card=document.createElement('div');card.className='dns-template-row';const info=document.createElement('div'),title=document.createElement('b'),detail=document.createElement('div');title.textContent=v.name;detail.textContent=({default:'DNS',ipv6:'IPv6',tls:'DoT',https:'DoH'}[v.server.kind]||v.server.kind)+' · '+dnsFormatAddress(v.server.address,v.server.port);info.append(title,detail);const del=document.createElement('button');del.type='button';del.className='rt-icon-btn rt-group-del';del.title='Удалить свой шаблон';del.setAttribute('aria-label','Удалить '+v.name);del.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h18M9 6V4h6v2M5 6l1 14h12l1-14M10 10v6M14 10v6"/></svg>';del.onclick=()=>deleteDNSTemplate(v);const edit=document.createElement('button');edit.type='button';edit.className='rt-icon-btn';edit.title='Редактировать свой шаблон';edit.setAttribute('aria-label','Редактировать '+v.name);edit.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m15 4 5 5M4 20l5-1L20 8a2 2 0 0 0-5-5L4 14Z"/></svg>';edit.onclick=()=>editDNSTemplate(v);const actions=document.createElement('div');actions.className='dns-template-actions';actions.append(edit,del);card.append(info,actions);list.append(card);}}
+function hideDNSBuiltinPreview(){
+ dnsTemplatePreviewID=null;
+ document.getElementById('dns_template_preview').hidden=true;
+ document.querySelectorAll('.dns-template-builtin').forEach(card=>card.setAttribute('aria-pressed','false'));
+}
+function showDNSBuiltinPreview(id){
+ if(dnsTemplateBusy||!dnsTemplates[id])return;
+ dnsTemplatePreviewID=id;
+ dnsTemplateEditingID=null;
+ document.getElementById('dns_template_form').hidden=true;
+ document.getElementById('dns_template_empty').hidden=true;
+ document.getElementById('dns_template_save').disabled=true;
+ document.getElementById('dns_template_preview_name').textContent=dnsBuiltinNames[id];
+ const configs=document.getElementById('dns_template_preview_configs');
+ configs.replaceChildren();
+ const kinds=dnsTemplates[id].ipv4?['default','ipv6','tls','https']:['https'];
+ const labels={default:'IPv4',ipv6:'IPv6',tls:'DNS-over-TLS (DoT)',https:'DNS-over-HTTPS (DoH)'};
+ for(const kind of kinds){
+  const server=dnsBuiltinServer(id,kind);
+  const section=document.createElement('section');
+  section.className='dns-template-preview-config';
+  const title=document.createElement('h4');
+  title.textContent=labels[kind];
+  const fields=document.createElement('dl');
+  for(const [label,value] of [[kind==='https'?'URL':'Адрес',server.address],['Доменное имя TLS',server.sni]]){
+   if(!value)continue;
+   const term=document.createElement('dt'),detail=document.createElement('dd');
+   term.textContent=label;
+   detail.textContent=value;
+   fields.append(term,detail);
+  }
+  section.append(title,fields);
+  configs.append(section);
+ }
+ document.querySelectorAll('.dns-template-builtin').forEach(card=>card.setAttribute('aria-pressed',String(card.dataset.templateId===id)));
+ const preview=document.getElementById('dns_template_preview');
+ preview.hidden=false;
+ document.getElementById('dns_templates_status').textContent='Встроенный шаблон · только для просмотра';
+ if(matchMedia('(max-width:760px)').matches)preview.scrollIntoView({block:'nearest'});
+}
+
+function addDNSTemplateForm(){if(dnsTemplateBusy)return;hideDNSBuiltinPreview();dnsTemplateEditingID=null;document.getElementById('dns_templates_status').textContent='Новый шаблон';document.querySelector('#dns_template_form>b').textContent='Новый шаблон';document.getElementById('dns_template_empty').hidden=true;for(const id of ['name','address','sni','spki','domain'])document.getElementById('dnst_'+id).value='';document.getElementById('dnst_kind').value='default';document.getElementById('dns_template_form').hidden=false;document.getElementById('dns_template_save').disabled=false;dnsTemplateFields(false);document.querySelectorAll('#dns_template_form select').forEach(e=>{if(window.optirayEnhanceSelect)window.optirayEnhanceSelect(e);const h=e.onchange;e.onchange=null;e.dispatchEvent(new Event('change',{bubbles:true}));e.onchange=h;});document.getElementById('dnst_name').focus();}
 function dnsTemplateFields(clear){const k=document.getElementById('dnst_kind').value;document.getElementById('dnst_sni').required=k==='tls';if(clear)for(const id of ['address','sni','spki','domain'])document.getElementById('dnst_'+id).value='';document.getElementById('dnst_sni_field').hidden=k!=='tls';document.getElementById('dnst_spki_field').hidden=!['tls','https'].includes(k);document.getElementById('dnst_address').placeholder=k==='https'?'https://…/dns-query':k==='ipv6'?'IPv6-адрес':'IP-адрес[:порт]';}
-async function saveDNSTemplate(){if(dnsTemplateBusy)return;if(document.getElementById('dnst_kind').value==='tls'&&!document.getElementById('dnst_sni').value.trim()){const field=document.getElementById('dnst_sni');field.setAttribute('aria-invalid','true');field.classList.add('dns-invalid-field');document.getElementById('dns_templates_status').textContent='Укажи доменное имя TLS';field.focus();return;}const status=document.getElementById('dns_templates_status');try{const kind=document.getElementById('dnst_kind').value,raw=document.getElementById('dnst_address').value.trim(),parts=['tls','default'].includes(kind)?dnsSplitAddress(raw):{address:raw,port:0};const template={name:document.getElementById('dnst_name').value.trim(),server:{kind,...parts,sni:kind==='tls'?document.getElementById('dnst_sni').value.trim():'',spki:['tls','https'].includes(kind)?document.getElementById('dnst_spki').value.trim():'',domain:document.getElementById('dnst_domain').value.trim(),format:kind==='https'&&dnsTemplateEditingID?(dnsUserTemplates.find(v=>v.id===dnsTemplateEditingID)?.server.format||''):'',interface:''}};dnsTemplateBusy=true;document.getElementById('dns_template_save').disabled=true;const r=await fetch('/api/dns_templates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:dnsTemplateEditingID?'edit':'add',id:dnsTemplateEditingID||'',template})}),d=await r.json();if(!r.ok)throw Error(d.error);await loadDNSUserTemplates();renderDNSTemplates();document.getElementById('dns_template_form').hidden=true;document.getElementById('dns_template_empty').hidden=false;status.textContent='Свой шаблон сохранён';}catch(e){status.textContent=e.message;}finally{dnsTemplateBusy=false;document.getElementById('dns_template_save').disabled=document.getElementById('dns_template_form').hidden;}}
+async function saveDNSTemplate(){if(dnsTemplateBusy||document.getElementById('dns_template_form').hidden)return;if(document.getElementById('dnst_kind').value==='tls'&&!document.getElementById('dnst_sni').value.trim()){const field=document.getElementById('dnst_sni');field.setAttribute('aria-invalid','true');field.classList.add('dns-invalid-field');document.getElementById('dns_templates_status').textContent='Укажи доменное имя TLS';field.focus();return;}const status=document.getElementById('dns_templates_status');try{const kind=document.getElementById('dnst_kind').value,raw=document.getElementById('dnst_address').value.trim(),parts=['tls','default'].includes(kind)?dnsSplitAddress(raw):{address:raw,port:0};const template={name:document.getElementById('dnst_name').value.trim(),server:{kind,...parts,sni:kind==='tls'?document.getElementById('dnst_sni').value.trim():'',spki:['tls','https'].includes(kind)?document.getElementById('dnst_spki').value.trim():'',domain:document.getElementById('dnst_domain').value.trim(),format:kind==='https'&&dnsTemplateEditingID?(dnsUserTemplates.find(v=>v.id===dnsTemplateEditingID)?.server.format||''):'',interface:''}};dnsTemplateBusy=true;document.getElementById('dns_template_save').disabled=true;const r=await fetch('/api/dns_templates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:dnsTemplateEditingID?'edit':'add',id:dnsTemplateEditingID||'',template})}),d=await r.json();if(!r.ok)throw Error(d.error);await loadDNSUserTemplates();renderDNSTemplates();document.getElementById('dns_template_form').hidden=true;document.getElementById('dns_template_empty').hidden=false;status.textContent='Свой шаблон сохранён';}catch(e){status.textContent=e.message;}finally{dnsTemplateBusy=false;document.getElementById('dns_template_save').disabled=document.getElementById('dns_template_form').hidden;}}
 async function deleteDNSTemplate(v){if(dnsTemplateBusy||!confirm('Удалить свой шаблон «'+v.name+'»? Настроенные DNS-серверы сохранятся.'))return;dnsTemplateBusy=true;try{const r=await fetch('/api/dns_templates',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'delete',id:v.id})}),d=await r.json();if(!r.ok)throw Error(d.error);await loadDNSUserTemplates();renderDNSTemplates();document.getElementById('dns_templates_status').textContent='Свой шаблон удалён';}catch(e){document.getElementById('dns_templates_status').textContent=e.message;}finally{dnsTemplateBusy=false;}}
 
 document.addEventListener('input',function(e){if(e.target.id==='dnst_sni'&&e.target.value.trim()){e.target.removeAttribute('aria-invalid');e.target.classList.remove('dns-invalid-field');}});
@@ -7117,6 +7342,25 @@ document.addEventListener('DOMContentLoaded',function(){
   button.title=restore?'Восстановить из файла':'Сохранить в файл';button.setAttribute('aria-label',button.title);
  });
 });
+
+function copyOptirayInput(inputId,button){
+ const input=document.getElementById(inputId);
+ const text=input?String(input.value||'').trim():'';
+ if(!text)return;
+ const done=()=>{
+  if(!button)return;
+  button.classList.add('is-copied');
+  clearTimeout(button._copyTimer);
+  button._copyTimer=setTimeout(()=>button.classList.remove('is-copied'),1400);
+ };
+ if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done).catch(()=>{
+   if(input){input.select();document.execCommand('copy');done();}
+  });
+  return;
+ }
+ if(input){input.select();document.execCommand('copy');done();}
+}
 
 /* Shared palette for subscription accents and routing groups. */
 (function () {
@@ -7154,7 +7398,14 @@ document.addEventListener('DOMContentLoaded',function(){
         menu.tabIndex = -1;
         menu.setAttribute('role', 'group');
         menu.setAttribute('aria-label', 'Выбор цвета');
-        menu.innerHTML = '<div class="color-palette-preview"><span class="color-palette-circle" aria-hidden="true"></span><div><strong>Цвет</strong><small></small></div></div><div class="color-palette-grid"></div>';
+        menu.innerHTML = '<div class="color-palette-preview"><span class="color-palette-circle" aria-hidden="true"></span><div><strong>Цвет</strong><small></small></div>'
+            + '<button type="button" class="color-palette-close" title="Закрыть" aria-label="Закрыть палитру">'
+            + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>'
+            + '</button></div><div class="color-palette-grid"></div>';
+        menu.querySelector('.color-palette-close').addEventListener('click', function () {
+            menu.hidePopover();
+            if (anchor && anchor.isConnected) anchor.focus({preventScroll: true});
+        });
         preview = menu.querySelector('.color-palette-circle');
         caption = menu.querySelector('small');
         var grid = menu.querySelector('.color-palette-grid');

@@ -174,3 +174,24 @@ func TestSettingsRecoveryRestoresUIPreferences(t *testing.T) {
 		t.Fatalf("preferences recovery failed: %v", err)
 	}
 }
+
+func TestObsidianAppearancePersistsAcrossRestart(t *testing.T) {
+	dir := t.TempDir()
+	s, err := newStore(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req := httptest.NewRequest("POST", "/api/appearance", strings.NewReader(`{"appearance":"obsidian"}`))
+	res := httptest.NewRecorder()
+	(&App{store: s}).ServeHTTP(res, req)
+	if res.Code != 200 {
+		t.Fatalf("save obsidian appearance: %d %s", res.Code, res.Body)
+	}
+	reloaded, err := newStore(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := uiAppearance(reloaded.snapshot()); got != "obsidian" {
+		t.Fatalf("appearance after reload = %q, want obsidian", got)
+	}
+}

@@ -43,8 +43,8 @@
    var left=rect.left-(width-rect.width)/2,top=rect.top-(buttonHeight-rect.height)/2,bottom=top+buttonHeight;
    // Keep the trigger sized to its label while allowing all options to fit.
    menu.style.width='max-content';
-   var optionWidth=Array.from(menu.querySelectorAll('.mt-global-iface-dd-name')).reduce(function(w,name){return Math.max(w,name.scrollWidth+48);},0);
-   width=Math.min(Math.max(width,optionWidth),innerWidth-24);
+   var optionWidth=Array.from(menu.querySelectorAll('.mt-global-iface-dd-name')).reduce(function(w,name){return Math.max(w,Math.ceil(name.scrollWidth)+68);},0);
+   width=Math.min(Math.max(width,optionWidth,Math.ceil(menu.scrollWidth)+12),innerWidth-24);
    menu.style.width=width+'px';
    left=Math.max(12,Math.min(left,innerWidth-width-12));
    var below=Math.max(0,innerHeight-bottom-12),above=Math.max(0,top-12);
@@ -139,6 +139,35 @@ document.addEventListener('DOMContentLoaded',function(){
   });
  }).observe(card,{childList:true,characterData:true,subtree:true});
  update();
+});
+
+// A sticky header moves below its normal position only while its section scrolls.
+document.addEventListener('DOMContentLoaded', function () {
+ const headers = '#servers_container .sub-section > .sub-header, #mt_modal .mt-group-head, #mt_modal .rt-group-head';
+ let pending = false;
+ function schedule() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(function () {
+   pending = false;
+   const changes = [];
+   document.querySelectorAll(headers).forEach(function (head) {
+    const section = head.parentElement;
+    // Collapsed subscriptions can still show favorites and the active server.
+    const stuck = (section.classList.contains('sub-section') || !section.classList.contains('collapsed')) &&
+     head.getBoundingClientRect().top > section.getBoundingClientRect().top + section.clientTop + 1;
+    if (stuck !== head.classList.contains('is-stuck')) changes.push([head, stuck]);
+   });
+   for (const [head, stuck] of changes) head.classList.toggle('is-stuck', stuck);
+  });
+ }
+ document.addEventListener('scroll', schedule, {capture:true, passive:true});
+ window.addEventListener('resize', schedule);
+ const observer = new MutationObserver(schedule);
+ for (const root of document.querySelectorAll('#servers_container, #mt_modal')) {
+  observer.observe(root, {subtree:true, childList:true, attributes:true, attributeFilter:['class','hidden']});
+ }
+ schedule();
 });
 
 function syncXrayOutboundOrder() {
@@ -261,15 +290,27 @@ document.addEventListener('change',function(event){
   var searchModal=document.getElementById('mt_modal');
   if(searchModal && searchModal.style.display!=='flex'){
    ['mt_group_search','xr_group_search'].forEach(function(id){var input=document.getElementById(id);if(input)input.value='';});
+   ['mt_group_filter','xr_group_filter'].forEach(function(id){
+    var sel=document.getElementById(id);
+    if(sel && sel.value!=='all'){sel.value='all';sel.dispatchEvent(new Event('change',{bubbles:true}));}
+   });
+   searchModal.querySelectorAll('details.mt-maintenance').forEach(function(d){d.open=false;});
+   var root=searchModal.querySelector('.mt-root');
+   if(root)root.scrollTop=0;
    mtFilterGroups();if(window.filterXrayGroups)window.filterXrayGroups();
   }
   if(mode==='optirout')await originalOpenMt();
   else{
    var modal=document.getElementById('mt_modal');
    if(modal.style.display==='flex')return;
-   modal.style.display='flex';await window.reloadXrayConfig();return;
+   modal.style.display='flex';await window.reloadXrayConfig();
+   var xrRoot=modal.querySelector('.mt-root');
+   if(xrRoot)xrRoot.scrollTop=0;
+   return;
   }
   refresh();
+  var finalRoot=searchModal&&searchModal.querySelector('.mt-root');
+  if(finalRoot)finalRoot.scrollTop=0;
   if(mode==='xray'&&window._optirayRoutingKick)window._optirayRoutingKick();
  }
  window.handleRoutingClick=function(){openUnified();};

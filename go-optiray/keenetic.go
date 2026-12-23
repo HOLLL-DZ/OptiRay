@@ -56,7 +56,7 @@ func parseProxies(text string) map[string]proxyInterface {
 			id = ""
 			lines = nil
 			fields := strings.Fields(line)
-			if len(fields) > 1 && regexp.MustCompile(`^Proxy[0-9]+$`).MatchString(fields[1]) {
+			if len(fields) > 1 && proxyInterfacePattern.MatchString(fields[1]) {
 				id = fields[1]
 			}
 			continue
@@ -74,14 +74,18 @@ func parseProxies(text string) map[string]proxyInterface {
 	flush()
 	return out
 }
+var (
+	proxyInterfacePattern = regexp.MustCompile(`^Proxy[0-9]+$`)
+	ndmcErrorPattern      = regexp.MustCompile(`(?i)^(?:[a-z][a-z0-9_:]*\s+(?:error\[|\(error\))|unknown command\b|invalid command\b)`)
+)
+
 func commandHasError(text string) bool {
-	pattern := regexp.MustCompile(`(?i)^(?:[a-z][a-z0-9_:]*\s+(?:error\[|\(error\))|unknown command\b|invalid command\b)`)
 	for _, line := range strings.Split(text, "\n") {
 		line = strings.TrimSpace(line)
 		if strings.HasPrefix(line, "!") {
 			continue
 		}
-		if pattern.MatchString(line) {
+		if ndmcErrorPattern.MatchString(line) {
 			return true
 		}
 	}

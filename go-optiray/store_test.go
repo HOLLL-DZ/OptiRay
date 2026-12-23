@@ -84,3 +84,22 @@ func TestBackupFilename(t *testing.T) {
 		t.Fatalf("%s", got)
 	}
 }
+func TestCloneCreatesIndependentDeepCopy(t *testing.T) {
+	orig := Object{
+		"nested": Object{"list": []any{map[string]any{"k": "v"}}, "tags": []string{"a", "b"}},
+	}
+	cp := clone(orig)
+	obj(list(obj(cp["nested"])["list"])[0])["k"] = "changed"
+	// []string must be normalized to []any just like JSON round-trip.
+	tags := list(obj(cp["nested"])["tags"])
+	if len(tags) != 2 || str(tags[0]) != "a" {
+		t.Fatalf("unexpected tags after clone: %#v", obj(cp["nested"])["tags"])
+	}
+	tags[0] = "z"
+	if str(obj(list(obj(orig["nested"])["list"])[0])["k"]) != "v" {
+		t.Fatal("mutating clone mutated nested map in original")
+	}
+	if obj(orig["nested"])["tags"].([]string)[0] != "a" {
+		t.Fatal("mutating clone mutated []string in original")
+	}
+}

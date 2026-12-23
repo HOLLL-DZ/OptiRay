@@ -50,7 +50,7 @@ func recoverSettings(dir string) error {
 		return e
 	}
 	for name, v := range journal {
-		if name != "bin/geosite.dat" && name != "bin/geoip.dat" && name != "subs.json" && name != "ui.json" && name != "hwid.txt" && name != "auth.json" && name != "routing/xray.json" && name != "routing/optirout.json" {
+		if name != "bin/geosite.dat" && name != "bin/geoip.dat" && name != "subs.json" && name != "favorites.json" && name != "ui.json" && name != "hwid.txt" && name != "auth.json" && name != "routing/xray.json" && name != "routing/optirout.json" {
 			return fmt.Errorf("invalid recovery path")
 		}
 		target := filepath.Join(dir, filepath.FromSlash(name))
@@ -102,7 +102,7 @@ func writeSettingsTransaction(dir string, files map[string][]byte, diskFiles ...
 	journal := Object{}
 	names := []string{}
 	for name := range files {
-		if name != "bin/geosite.dat" && name != "bin/geoip.dat" && name != "subs.json" && name != "ui.json" && name != "hwid.txt" && name != "auth.json" && name != "routing/xray.json" && name != "routing/optirout.json" {
+		if name != "bin/geosite.dat" && name != "bin/geoip.dat" && name != "subs.json" && name != "favorites.json" && name != "ui.json" && name != "hwid.txt" && name != "auth.json" && name != "routing/xray.json" && name != "routing/optirout.json" {
 			return fmt.Errorf("invalid transaction path")
 		}
 		if name == "bin/geoip.dat" || name == "bin/geosite.dat" {

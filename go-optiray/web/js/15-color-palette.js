@@ -34,7 +34,14 @@
         menu.tabIndex = -1;
         menu.setAttribute('role', 'group');
         menu.setAttribute('aria-label', 'Выбор цвета');
-        menu.innerHTML = '<div class="color-palette-preview"><span class="color-palette-circle" aria-hidden="true"></span><div><strong>Цвет</strong><small></small></div></div><div class="color-palette-grid"></div>';
+        menu.innerHTML = '<div class="color-palette-preview"><span class="color-palette-circle" aria-hidden="true"></span><div><strong>Цвет</strong><small></small></div>'
+            + '<button type="button" class="color-palette-close" title="Закрыть" aria-label="Закрыть палитру">'
+            + '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>'
+            + '</button></div><div class="color-palette-grid"></div>';
+        menu.querySelector('.color-palette-close').addEventListener('click', function () {
+            menu.hidePopover();
+            if (anchor && anchor.isConnected) anchor.focus({preventScroll: true});
+        });
         preview = menu.querySelector('.color-palette-circle');
         caption = menu.querySelector('small');
         var grid = menu.querySelector('.color-palette-grid');

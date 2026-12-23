@@ -16,7 +16,10 @@ import (
 
 const maxGitHubResponse = 8 << 20
 
-var coreVersionPattern = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`)
+var (
+	coreVersionPattern     = regexp.MustCompile(`^[0-9]+\.[0-9]+\.[0-9]+(?:[-+][A-Za-z0-9.-]+)?$`)
+	installedSemverPattern = regexp.MustCompile(`\b[0-9]+\.[0-9]+\.[0-9]+\b`)
+)
 
 func installedCoreVersion(ctx context.Context, path string) string {
 	if path == "" {
@@ -31,7 +34,7 @@ func installedCoreVersion(ctx context.Context, path string) string {
 	if e != nil {
 		return "Неизвестно"
 	}
-	v := regexp.MustCompile(`\b[0-9]+\.[0-9]+\.[0-9]+\b`).FindString(string(b))
+	v := installedSemverPattern.FindString(string(b))
 	return first(v, "Установлено")
 }
 func fetchGitHubJSON(ctx context.Context, endpoint string) (any, error) {

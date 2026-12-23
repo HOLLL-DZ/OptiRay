@@ -14,7 +14,7 @@ var coreVersionLine = regexp.MustCompile(`(?im)^[ \t]*(?:version:[ \t]*|xray[ \t
 
 // Do not initialize defaults, recover journals or alter a running process here.
 func checkInstallationFiles(ctx context.Context, dir string) error {
-	for _, name := range []string{"subs.json", "auth.json", "routing/optirout.json", "routing/xray.json", "xray_config.json", "core_release_schedule.json", ".settings-transaction.json"} {
+	for _, name := range []string{"subs.json", "favorites.json", "auth.json", "routing/optirout.json", "routing/xray.json", "xray_config.json", "core_release_schedule.json", ".settings-transaction.json"} {
 		path := filepath.Join(dir, filepath.FromSlash(name))
 		if _, err := readObject(path); err != nil && !os.IsNotExist(err) {
 			return fmt.Errorf("повреждён или недоступен файл %s; восстановите его перед обновлением: %w", path, err)

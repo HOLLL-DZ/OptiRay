@@ -378,6 +378,7 @@ func parseSubscription(content string) ([]any, string, error) {
 	if len(servers) == 0 {
 		return nil, "", fmt.Errorf("no supported servers in subscription")
 	}
+	uniqueServerIDs(servers)
 	return servers, "", nil
 }
 func subscriptionHeaders(profile string) http.Header {
@@ -409,6 +410,7 @@ func fetchSubscription(ctx context.Context, rawURL, profile, hwid string, useHWI
 			if err != nil {
 				return nil, "", fmt.Errorf("Некорректная конфигурация: %w", err)
 			}
+			server["sid"] = serverID(server)
 			return []any{server}, str(server["name"]), nil
 		}
 	}

@@ -5,9 +5,32 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
-	"regexp"
 	"strings"
 )
+
+func validateManagedProxy(id string, v any, proxies map[string]proxyInterface, original Object) (bool, any, error) {
+	if !proxyInterfacePattern.MatchString(id) {
+		return false, nil, fmt.Errorf("invalid managed interface")
+	}
+	p, exists := proxies[id]
+	if !exists {
+		return false, nil, nil
+	}
+	last := obj(v)
+	if p.Name != str(last["proxy_name"]) || p.Host != str(last["proxy_host"]) || p.Port != integer(last["proxy_port"]) || p.Protocol != "socks5" {
+		return true, nil, fmt.Errorf("managed proxy %s was changed outside OptiRay; refusing deletion", id)
+	}
+	baseline, known := original[id]
+	if !known {
+		return true, nil, fmt.Errorf("original state missing for %s", id)
+	}
+	if baseline != nil {
+		if _, ok := baseline.(string); !ok {
+			return true, nil, fmt.Errorf("invalid proxy baseline")
+		}
+	}
+	return true, baseline, nil
+}
 
 // Restore only recorded interfaces that still match the last settings we applied.
 func (k *Keenetic) RemoveManaged(ctx context.Context) error {
@@ -30,58 +53,34 @@ func (k *Keenetic) RemoveManaged(ctx context.Context) error {
 	}
 	proxies := parseProxies(text)
 	// Preflight the entire journal before removing any interface.
-	for id, v := range managed {
-		if !regexp.MustCompile(`^Proxy[0-9]+$`).MatchString(id) {
-			return fmt.Errorf("invalid managed interface")
-		}
-		p, exists := proxies[id]
-		if !exists {
-			continue
-		}
-		last := obj(v)
-		if p.Name != str(last["proxy_name"]) || p.Host != str(last["proxy_host"]) || p.Port != integer(last["proxy_port"]) || p.Protocol != "socks5" {
-			return fmt.Errorf("managed proxy %s was changed outside OptiRay; refusing deletion", id)
-		}
-		baseline, known := original[id]
-		if !known {
-			return fmt.Errorf("original state missing for %s", id)
-		}
-		if baseline != nil {
-			if _, ok := baseline.(string); !ok {
-				return fmt.Errorf("invalid proxy baseline")
-			}
-		}
+	type removalEntry struct {
+		id       string
+		exists   bool
+		baseline any
 	}
+	entries := make([]removalEntry, 0, len(managed))
 	for id, v := range managed {
-		if !regexp.MustCompile(`^Proxy[0-9]+$`).MatchString(id) {
-			return fmt.Errorf("invalid managed interface")
+		exists, baseline, err := validateManagedProxy(id, v, proxies, original)
+		if err != nil {
+			return err
 		}
-		p, exists := proxies[id]
-		if !exists {
+		entries = append(entries, removalEntry{id: id, exists: exists, baseline: baseline})
+	}
+	for _, entry := range entries {
+		id := entry.id
+		if !entry.exists {
 			delete(managed, id)
 			if e = writeObject(filepath.Join(k.dir, "proxy-managed.json"), managed); e != nil {
 				return e
 			}
 			continue
 		}
-		last := obj(v)
-		if p.Name != str(last["proxy_name"]) || p.Host != str(last["proxy_host"]) || p.Port != integer(last["proxy_port"]) || p.Protocol != "socks5" {
-			return fmt.Errorf("managed proxy %s was changed outside OptiRay; refusing deletion", id)
-		}
-		baseline, known := original[id]
-		if !known {
-			return fmt.Errorf("original state missing for %s", id)
-		}
-		if baseline == nil {
+		if entry.baseline == nil {
 			if _, e = k.run(ctx, "no interface "+id); e != nil {
 				return e
 			}
 		} else {
-			block, ok := baseline.(string)
-			if !ok {
-				return fmt.Errorf("invalid proxy baseline")
-			}
-			for _, line := range strings.Split(block, "\n") {
+			for _, line := range strings.Split(entry.baseline.(string), "\n") {
 				line = strings.TrimSpace(line)
 				if line == "" {
 					continue

@@ -170,9 +170,13 @@ func dnsInterfaceExists(interfaces []Object, id string) bool {
 	}
 	return false
 }
+var (
+	dnsTokenPattern = regexp.MustCompile(`^[a-zA-Z0-9_.:/-]+$`)
+	dnsHostPattern  = regexp.MustCompile(`^[a-zA-Z0-9.-]+$`)
+	dnsSPKIPattern  = regexp.MustCompile(`^[A-Za-z0-9+/=_:-]+$`)
+)
+
 func dnsCommand(v routerDNSServer) (string, error) {
-	token := regexp.MustCompile(`^[a-zA-Z0-9_.:/-]+$`)
-	host := regexp.MustCompile(`^[a-zA-Z0-9.-]+$`)
 	validDomain := func(name string) bool {
 		if len(name) > 253 {
 			return false
@@ -182,13 +186,13 @@ func dnsCommand(v routerDNSServer) (string, error) {
 			return false
 		}
 		for _, label := range strings.Split(name, ".") {
-			if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' || !host.MatchString(label) {
+			if len(label) == 0 || len(label) > 63 || label[0] == '-' || label[len(label)-1] == '-' || !dnsHostPattern.MatchString(label) {
 				return false
 			}
 		}
 		return true
 	}
-	if v.Interface != "" && !token.MatchString(v.Interface) {
+	if v.Interface != "" && !dnsTokenPattern.MatchString(v.Interface) {
 		return "", fmt.Errorf("Некорректное подключение")
 	}
 	if v.Domain != "" && !validDomain(v.Domain) {
@@ -197,7 +201,7 @@ func dnsCommand(v routerDNSServer) (string, error) {
 	if v.SNI != "" && !validDomain(v.SNI) {
 		return "", fmt.Errorf("Некорректное доменное имя TLS")
 	}
-	if v.SPKI != "" && !regexp.MustCompile(`^[A-Za-z0-9+/=_:-]+$`).MatchString(v.SPKI) {
+	if v.SPKI != "" && !dnsSPKIPattern.MatchString(v.SPKI) {
 		return "", fmt.Errorf("Некорректная сигнатура SPKI")
 	}
 	if v.Port < 0 || v.Port > 65535 {

@@ -50,6 +50,35 @@ function flagFallback(img) {
 }
 var subscriptionRefreshBusy = false;
 
+document.addEventListener('DOMContentLoaded', function() {
+    document.querySelectorAll('#subs_container input.sub-url-input').forEach(function(input) {
+        const row = input.closest('.sub-row');
+        const hwid = row.querySelector('input[name^="sub_hwid_"]');
+        const isNew = !input.defaultValue.trim();
+        const field = document.createElement('div');
+        field.className = 'sub-url-field';
+        input.before(field);
+        field.appendChild(input);
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'sub-url-save';
+        button.textContent = isNew ? 'Добавить' : 'Сохранить';
+        button.addEventListener('click', function() { refreshSubsIcon(button); });
+        field.appendChild(button);
+
+        function updateButton() {
+            const changed = input.value.trim() !== input.defaultValue.trim() ||
+                (hwid && hwid.checked !== hwid.defaultChecked);
+            button.hidden = !isNew && !changed;
+            button.disabled = !input.value.trim();
+        }
+        input.addEventListener('input', updateButton);
+        if (hwid) hwid.addEventListener('change', updateButton);
+        updateButton();
+    });
+});
+
 document.addEventListener('keydown', function(event) {
     var input = event.target;
     if (event.key !== 'Enter' || event.isComposing || !input.matches ||
@@ -257,6 +286,10 @@ function clearAllPingCache() { localStorage.removeItem('optiray_ping_cache'); }
 function stopPing() {
     isPinging = false;
     if (abortCtrl) abortCtrl.abort();
+    document.body.classList.remove('is-pinging');
+    document.querySelectorAll('.sub-section.is-pinging').forEach(function(el) {
+        el.classList.remove('is-pinging');
+    });
     Object.keys(pingProgressState).forEach(hidePingProgress);
 }
 /* ==== МОДАЛКА ОЖИДАНИЯ ПОДКЛЮЧЕНИЯ ==== */

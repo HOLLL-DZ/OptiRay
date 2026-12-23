@@ -61,7 +61,70 @@ func integer(v any) int {
 	}
 	return 0
 }
-func clone(v any) Object { b, _ := json.Marshal(v); m := Object{}; _ = json.Unmarshal(b, &m); return m }
+func cloneValue(v any) any {
+	switch x := v.(type) {
+	case nil, bool, string, float64, float32, int, int64, int32, uint, uint64, uint32, json.Number:
+		return x
+	case Object:
+		if x == nil {
+			return nil
+		}
+		m := make(map[string]any, len(x))
+		for k, val := range x {
+			m[k] = cloneValue(val)
+		}
+		return m
+	case map[string]any:
+		if x == nil {
+			return nil
+		}
+		m := make(map[string]any, len(x))
+		for k, val := range x {
+			m[k] = cloneValue(val)
+		}
+		return m
+	case []any:
+		if x == nil {
+			return nil
+		}
+		a := make([]any, len(x))
+		for i, val := range x {
+			a[i] = cloneValue(val)
+		}
+		return a
+	case []string:
+		if x == nil {
+			return nil
+		}
+		a := make([]any, len(x))
+		for i, val := range x {
+			a[i] = val
+		}
+		return a
+	default:
+		b, err := json.Marshal(v)
+		if err != nil {
+			return v
+		}
+		var out any
+		if err := json.Unmarshal(b, &out); err != nil {
+			return v
+		}
+		return out
+	}
+}
+func clone(v any) Object {
+	if v == nil {
+		return Object{}
+	}
+	if m, ok := cloneValue(v).(map[string]any); ok {
+		return Object(m)
+	}
+	b, _ := json.Marshal(v)
+	m := Object{}
+	_ = json.Unmarshal(b, &m)
+	return m
+}
 func readObject(path string) (Object, error) {
 	b, e := os.ReadFile(path)
 	if e != nil {
@@ -145,8 +208,24 @@ func newStore(dir string) (*Store, error) {
 		d["backup_include_optirout"] = boolean(d["optirout_save_backups"])
 		needsHWIDSave = true
 	}
+	favoritePath := filepath.Join(dir, "favorites.json")
+	savedFavorites, favoriteErr := readObject(favoritePath)
+	if favoriteErr == nil {
+		if _, ok := savedFavorites["favorites"].([]any); !ok {
+			return nil, fmt.Errorf("invalid favorites settings")
+		}
+		d["favorites"] = savedFavorites["favorites"]
+	} else if !os.IsNotExist(favoriteErr) {
+		return nil, fmt.Errorf("favorites: %w", favoriteErr)
+	}
 	if e = migrateLoadedData(d); e != nil {
 		return nil, e
+	}
+	// Persist migrated IDs before removing legacy data in a settings write.
+	if favoriteErr != nil || !bytes.Equal(favoritesBytes(savedFavorites), favoritesBytes(d)) {
+		if e = atomicBytes(favoritePath, favoritesBytes(d)); e != nil {
+			return nil, fmt.Errorf("persist favorites migration: %w", e)
+		}
 	}
 	d["schema_version"] = 3
 	if strings.TrimSpace(str(d["hwid"])) == "" {
@@ -155,6 +234,7 @@ func newStore(dir string) (*Store, error) {
 	if needsHWIDSave {
 		persisted := clone(d)
 		delete(persisted, "routing")
+		delete(persisted, "favorites")
 		if e = writeObject(filepath.Join(dir, "subs.json"), persisted); e != nil {
 			return nil, fmt.Errorf("persist HWID migration: %w", e)
 		}
@@ -187,6 +267,7 @@ func (s *Store) persist(d Object) error {
 func (s *Store) persistExtra(d Object, extra map[string][]byte, diskFiles ...map[string]string) error {
 	persisted := clone(d)
 	delete(persisted, "routing")
+	delete(persisted, "favorites")
 	settings, e := json.MarshalIndent(persisted, "", "  ")
 	if e != nil {
 		return e
@@ -195,7 +276,7 @@ func (s *Store) persistExtra(d Object, extra map[string][]byte, diskFiles ...map
 	if e != nil {
 		return e
 	}
-	files := map[string][]byte{"subs.json": settings, "routing/xray.json": routing}
+	files := map[string][]byte{"subs.json": settings, "routing/xray.json": routing, "favorites.json": favoritesBytes(d)}
 	ui, e := json.MarshalIndent(uiPreferences(d), "", "  ")
 	if e != nil {
 		return e

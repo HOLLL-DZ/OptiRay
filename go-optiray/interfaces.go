@@ -11,6 +11,28 @@ import (
 	"unicode/utf8"
 )
 
+var (
+	interfaceHidePattern      = regexp.MustCompile(`(?i)^(apcli[0-9]+|ra[0-9]+(\.[0-9]+)?|wlan[0-9]+|eth[0-9]+(\.[0-9]+)?|ezcfg[0-9]+|ntce[0-9]+)$`)
+	interfaceTunnelPattern    = regexp.MustCompile(`(?i)^(t2s|nwg|wg|vpn|tun|tap|proxy)[0-9]+$`)
+	interfaceHexEscapePattern = regexp.MustCompile(`\\x[0-9a-fA-F]{2}`)
+)
+
+func digitsSuffix(s, prefix string) (string, bool) {
+	if !strings.HasPrefix(s, prefix) {
+		return "", false
+	}
+	rest := s[len(prefix):]
+	if rest == "" {
+		return "", false
+	}
+	for i := 0; i < len(rest); i++ {
+		if rest[i] < '0' || rest[i] > '9' {
+			return "", false
+		}
+	}
+	return rest, true
+}
+
 func collectInterfaces(root, text string) ([]any, error) {
 	entries, e := os.ReadDir(root)
 	if e != nil {
@@ -33,8 +55,8 @@ func collectInterfaces(root, text string) ([]any, error) {
 	resolve := func(id string) string {
 		lower := strings.ToLower(id)
 		for _, pair := range [][2]string{{"proxy", "t2s"}, {"wireguard", "nwg"}, {"bridge", "br"}} {
-			if m := regexp.MustCompile("^" + pair[0] + `([0-9]+)$`).FindStringSubmatch(lower); len(m) > 0 {
-				if candidate := pair[1] + m[1]; names[candidate] {
+			if suffix, ok := digitsSuffix(lower, pair[0]); ok {
+				if candidate := pair[1] + suffix; names[candidate] {
 					return candidate
 				}
 			}
@@ -69,11 +91,9 @@ func collectInterfaces(root, text string) ([]any, error) {
 	for _, name := range strings.Fields("lo sit0 tunl0 ip6tnl0 gre0 gretap0 erspan0 ip6gre0 ifb0 ifb1 dummy0") {
 		skip[name] = true
 	}
-	hide := regexp.MustCompile(`(?i)^(apcli[0-9]+|ra[0-9]+(\.[0-9]+)?|wlan[0-9]+|eth[0-9]+(\.[0-9]+)?|ezcfg[0-9]+|ntce[0-9]+)$`)
-	tunnel := regexp.MustCompile(`(?i)^(t2s|nwg|wg|vpn|tun|tap|proxy)[0-9]+$`)
 	out := []any{}
 	for name := range names {
-		if skip[name] || hide.MatchString(name) || hints[name] == "" && !tunnel.MatchString(name) && !wifiSegmentName.MatchString(name) {
+		if skip[name] || interfaceHidePattern.MatchString(name) || hints[name] == "" && !interfaceTunnelPattern.MatchString(name) && !wifiSegmentName.MatchString(name) {
 			continue
 		}
 		out = append(out, Object{"name": name, "desc": hints[name]})
@@ -96,7 +116,7 @@ func (a *App) interfaces(ctx context.Context) ([]any, error) {
 // NDMC prints non-ASCII description bytes as \xNN; decode once and keep invalid
 // or incomplete byte sequences intact instead of producing broken UTF-8 labels.
 func decodeInterfaceDescription(value string) string {
-	decoded := regexp.MustCompile(`\\x[0-9a-fA-F]{2}`).ReplaceAllStringFunc(value, func(escape string) string {
+	decoded := interfaceHexEscapePattern.ReplaceAllStringFunc(value, func(escape string) string {
 		b, _ := strconv.ParseUint(escape[2:], 16, 8)
 		return string([]byte{byte(b)})
 	})

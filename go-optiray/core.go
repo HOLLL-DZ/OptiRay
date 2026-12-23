@@ -58,8 +58,19 @@ func (c *CoreManager) stopLocked() {
 	c.cmd = nil
 }
 func (c *CoreManager) Stop() { c.mu.Lock(); defer c.mu.Unlock(); c.stopLocked() }
+func coreDisplayName(kind string) string {
+	switch kind {
+	case "hysteria2":
+		return "Hysteria2"
+	case "hysteria":
+		return "Hysteria"
+	default:
+		return "Xray"
+	}
+}
 func (c *CoreManager) startLocked(cfg Object, port int) error {
 	kind := first(c.kind, "xray")
+	name := coreDisplayName(kind)
 	path := filepath.Join(c.dir, kind+"_config.json")
 	if e := writeObject(path, cfg); e != nil {
 		return e
@@ -92,7 +103,7 @@ func (c *CoreManager) startLocked(cfg Object, port int) error {
 		select {
 		case <-done:
 			c.cmd = nil
-			return fmt.Errorf("Xray exited before its SOCKS listener was ready; see log/xray-go.log")
+			return fmt.Errorf("%s exited before its SOCKS listener was ready; see log/xray-go.log", name)
 		default:
 		}
 		conn, e := net.DialTimeout("tcp", fmt.Sprintf("127.0.0.1:%d", port), 100*time.Millisecond)
@@ -106,7 +117,7 @@ func (c *CoreManager) startLocked(cfg Object, port int) error {
 		time.Sleep(50 * time.Millisecond)
 	}
 	c.stopLocked()
-	return fmt.Errorf("Xray did not open SOCKS port %d", port)
+	return fmt.Errorf("%s did not open SOCKS port %d", name, port)
 }
 func (c *CoreManager) Apply(cfg Object, port int) error {
 	return c.ApplyKind(cfg, port, "xray")
@@ -139,9 +150,23 @@ func (c *CoreManager) ApplyKind(cfg Object, port int, kind string) error {
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 	defer cancel()
 	if kind == "xray" {
-		check := exec.CommandContext(ctx, c.bin, "run", "-test", "-c", path)
-		check.Env = append(os.Environ(), "XRAY_LOCATION_ASSET="+filepath.Dir(c.bin))
-		if output, e := check.CombinedOutput(); e != nil {
+		validate := func() ([]byte, error) {
+			check := exec.CommandContext(ctx, c.bin, "run", "-test", "-c", path)
+			check.Env = append(os.Environ(), "XRAY_LOCATION_ASSET="+filepath.Dir(c.bin))
+			return check.CombinedOutput()
+		}
+		output, e := validate()
+		if e != nil && legacyOutboundRemoved(string(output)) {
+			cfg, e = flatXrayConfig(cfg)
+			if e != nil {
+				return e
+			}
+			if e = writeObject(path, cfg); e != nil {
+				return e
+			}
+			output, e = validate()
+		}
+		if e != nil {
 			return xrayValidationError(ctx, string(output))
 		}
 	} else {

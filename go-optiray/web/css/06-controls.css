@@ -1343,6 +1343,7 @@
     :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-sticky-bar :is(.mt-add-group,.mt-global-iface-btn,.mt-paste-group-btn,.mt-reload-btn,.optiray-select-trigger):hover:not(:disabled) {
         background:rgba(0,0,0,.06) !important;
     }
+    .server-browser-toolbar #server_search,
     :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #mt_group_search {
         background-color:transparent !important; border:0 !important; border-radius:0 !important;
         box-shadow:none !important; height:40px !important;
@@ -1392,11 +1393,15 @@
     :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #mt_group_search {
         display:block !important; width:auto !important;
         flex:1 1 120px !important;
+    }
+    .server-browser-toolbar #server_search,
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #mt_group_search {
         background-image:linear-gradient(var(--ui-field-line),var(--ui-field-line)),linear-gradient(var(--ui-field-line),var(--ui-field-line)),linear-gradient(var(--ui-field-line),var(--ui-field-line)) !important;
         background-size:calc(100% - 20px) 1px,1px 4px,1px 4px !important;
         background-position:center calc(100% - 6px),left 10px bottom 6px,right 10px bottom 6px !important;
         background-repeat:no-repeat !important;
     }
+    .server-browser-toolbar #server_search:focus,
     :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #mt_group_search:focus {
         background-image:linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)),linear-gradient(var(--btn-info-text),var(--btn-info-text)) !important;
         background-size:calc(100% - 20px) 2px,2px 5px,2px 5px !important;
@@ -2407,8 +2412,8 @@
         width:min(230px,38%) !important;
         border-radius:0 !important;
         background:linear-gradient(90deg,
-            color-mix(in srgb,var(--rule-group-color,#888888) 13%,transparent) 0%,
-            color-mix(in srgb,var(--rule-group-color,#888888) 5%,transparent) 48%,
+            color-mix(in srgb,var(--rule-group-color,#888888) 20%,transparent) 0%,
+            color-mix(in srgb,var(--rule-group-color,#888888) 9%,transparent) 48%,
             transparent 100%) !important;
     }
     :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-group-head {
@@ -2671,7 +2676,7 @@
 }
 /* Text sits six pixels inside the raised baseline edges. */
 @layer optiray-interactions {
- #server_browser_toolbar#server_browser_toolbar #server_search { padding-left:18px !important; padding-right:18px !important; }
+ .server-browser-toolbar #server_search,
  :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) #mt_group_search { padding-left:16px !important; padding-right:16px !important; }
  :is(#settings_modal#settings_modal .settings-panel,#router_dns_modal#router_dns_modal .dns-editor) :is(input[type="text"],input[type="password"],input[type="number"],input[type="url"],textarea),
  #settings_modal#settings_modal #hwid_input,
@@ -2704,8 +2709,8 @@
   position:absolute !important; top:calc(50% - 19px) !important; margin:0 !important;
  }
  #settings_modal#settings_modal#settings_modal .modal-header > div:last-child > .modal-close { right:15px !important; }
- #settings_modal#settings_modal#settings_modal .modal-header > div:last-child > .theme-toggle-btn { right:58px !important; }
- #settings_modal#settings_modal#settings_modal .modal-header > div:first-child { padding-right:90px; }
+ #settings_modal#settings_modal#settings_modal .modal-header > div:last-child > .theme-toggle-btn { right:65px !important; }
+ #settings_modal#settings_modal#settings_modal .modal-header > div:first-child { padding-right:100px; }
  :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header,
  #routing_modal#routing_modal#routing_modal .modal-header { align-items:center !important; }
  :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-sticky-top > .modal-header > button.modal-close,
@@ -2833,7 +2838,7 @@
  #server_config_viewer .modal-close { width:38px;height:38px;min-width:38px;max-height:38px;flex:0 0 38px;border:0;border-radius:50%;padding:0;display:flex;align-items:center;justify-content:center;background:var(--popup-hover);color:var(--text); }
  #server_config_viewer .server-config-name { color:var(--text-2);margin-left:8px;overflow-wrap:anywhere; }
  #server_config_viewer .server-config-body { padding:12px 16px 16px; }
- #server_config_viewer textarea { width:100%;height:55dvh;resize:vertical;box-sizing:border-box;padding:12px;font:13px/1.5 Consolas,monospace;color:var(--text);background:var(--ui-control-surface);border:1px solid var(--line);border-radius:10px; }
+ #server_config_viewer textarea { width:100%;height:55dvh;resize:vertical;box-sizing:border-box;padding:12px;font:var(--text-style-9-size)/1.5 var(--text-font-family);color:var(--text);background:var(--ui-control-surface);border:1px solid var(--line);border-radius:10px; }
  #server_config_viewer .server-config-error {color:var(--danger);}
 }
 /* Server configuration viewer uses the shared menu typography and dialog header. */
@@ -2910,8 +2915,37 @@
   color:#101010 !important; box-shadow:none !important;
   transition:background-color .15s ease,transform .1s ease,opacity .2s ease !important;
  }
- :is(#scroll_top_btn,#test_float_btn):hover { background:rgba(0,0,0,.12) !important; }
+ /* Keep the scroll-up action beside the content, with a viewport-safe fallback. */
+ #scroll_top_btn {
+  right:max(14px,calc((100% - var(--container-max)) / 2 + 16px - 50px - 48px)) !important;
+  width:48px !important; min-width:48px !important; height:48px !important;
+  border:1px solid color-mix(in srgb,var(--text) 16%,transparent) !important;
+ }
+ #scroll_top_btn svg {
+  width:24px !important; height:24px !important;
+  transition:transform 180ms ease-out;
+ }
+ @media (hover:hover) {
+  #scroll_top_btn:hover svg { transform:translateY(-3px); }
+ }
+ #scroll_top_btn:hover { filter:none !important; background-image:none !important; }
+ #scroll_top_btn:focus-visible svg { transform:translateY(-3px); }
+ @media (prefers-reduced-motion:reduce) {
+  #scroll_top_btn svg { transition:none; }
+  #scroll_top_btn:is(:hover,:focus-visible) svg { transform:none; }
+ }
+ #test_float_btn:hover { background:rgba(0,0,0,.12) !important; }
  :is(#scroll_top_btn,#test_float_btn):active { transform:scale(.96) !important; }
  [data-theme="dark"] :is(#scroll_top_btn,#test_float_btn) { background:rgba(255,255,255,.06) !important; color:var(--app-dark-ink) !important; }
- [data-theme="dark"] :is(#scroll_top_btn,#test_float_btn):hover { background:rgba(255,255,255,.12) !important; }
+ [data-theme="dark"] #test_float_btn:hover { background:rgba(255,255,255,.12) !important; }
+ :root #scroll_top_btn {
+  background:var(--ui-control-bg) !important;
+  color:var(--text) !important;
+ }
+ :is([data-appearance="keenetic"],[data-appearance="lagoon"],[data-appearance="obsidian"]) #scroll_top_btn {
+  background:var(--surface) !important;
+  color:var(--btn-info-text) !important;
+  border-color:var(--line) !important;
+  border-radius:var(--skin-radius) !important;
+ }
 }

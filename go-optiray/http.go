@@ -1,7 +1,11 @@
 package main
 
 import (
+	"bytes"
+	"compress/gzip"
+	"crypto/sha256"
 	"crypto/subtle"
+	"encoding/hex"
 	"encoding/json"
 	"fmt"
 	"html"
@@ -15,6 +19,102 @@ import (
 	"sync"
 	"time"
 )
+
+var (
+	flagCodePattern            = regexp.MustCompile(`^[a-z]{2}$`)
+	backupNameUnsafePattern    = regexp.MustCompile(`[<>:"/\\|?*\x00-\x1f\x7f]`)
+	templatePlaceholderPattern = regexp.MustCompile(`__[A-Z][A-Z0-9_]*__`)
+	gzipWriterPool             = sync.Pool{
+		New: func() any {
+			w, _ := gzip.NewWriterLevel(nil, gzip.DefaultCompression)
+			return w
+		},
+	}
+	embeddedAssetCache sync.Map
+)
+
+const optirayFaviconSVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108"><defs><clipPath id="rounded"><rect width="108" height="108" rx="23"/></clipPath></defs><g clip-path="url(#rounded)"><path fill="#2D55B5" fill-rule="nonzero" d="M0,0 H108 V108 H0 Z"/><path fill="#386BD1" fill-rule="nonzero" d="M0,0 H65 C58,18 29,28 0,41 Z"/><path fill="#2447A4" fill-rule="nonzero" d="M0,108 C28,87 70,89 108,59 V108 Z"/><g transform="translate(54 54) scale(1.18) translate(-54 -54) translate(-2.5 0)"><path fill="#FFFFFF" fill-rule="evenodd" d="M65,54 A21,21 0,1 0,23 54 A21,21 0,1 0,65 54 Z M44,41 C43,41 37,44 33,45.5 C31.8,46 31.5,47 31.5,49 C31.5,59 35.5,64 43,68 C43.6,68.4 44.4,68.4 45,68 C52.5,64 56.5,59 56.5,49 C56.5,47 56.2,46 55,45.5 C51,44 45,41 44,41 Z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M61,38.5 L74,38.5 C84,38.5 88,43 88,49 C88,54 85,57 81,58.5 L90,69.5 L79.5,69.5 L70.5,59 L68,59 L68,69.5 L61,69.5 Z M68,45 L68,52.5 L74,52.5 C78,52.5 80,51 80,48.8 C80,46.4 78,45 74,45 Z"/></g></g></svg>`
+
+type cachedAsset struct {
+	raw     []byte
+	gzipped []byte
+	etag    string
+}
+
+func makeETag(b []byte) string {
+	sum := sha256.Sum256(b)
+	return `"` + hex.EncodeToString(sum[:8]) + `"`
+}
+
+func gzipBytes(b []byte) []byte {
+	var buf bytes.Buffer
+	gw := gzipWriterPool.Get().(*gzip.Writer)
+	gw.Reset(&buf)
+	_, _ = gw.Write(b)
+	_ = gw.Close()
+	gzipWriterPool.Put(gw)
+	return buf.Bytes()
+}
+
+func acceptsGzip(r *http.Request) bool {
+	return strings.Contains(strings.ToLower(r.Header.Get("Accept-Encoding")), "gzip")
+}
+
+func etagMatches(header, etag string) bool {
+	if header == "" || etag == "" {
+		return false
+	}
+	for _, part := range strings.Split(header, ",") {
+		part = strings.TrimSpace(part)
+		if part == "*" || part == etag {
+			return true
+		}
+	}
+	return false
+}
+
+func serveAssetBytes(w http.ResponseWriter, r *http.Request, contentType, cacheControl string, raw, gzipped []byte, etag string) {
+	w.Header().Set("Content-Type", contentType)
+	w.Header().Set("Cache-Control", cacheControl)
+	if etag != "" {
+		w.Header().Set("ETag", etag)
+		if etagMatches(r.Header.Get("If-None-Match"), etag) {
+			w.WriteHeader(http.StatusNotModified)
+			return
+		}
+	}
+	w.Header().Add("Vary", "Accept-Encoding")
+	if len(raw) >= 512 && acceptsGzip(r) {
+		if gzipped == nil {
+			gzipped = gzipBytes(raw)
+		}
+		if len(gzipped) < len(raw) {
+			w.Header().Set("Content-Encoding", "gzip")
+			_, _ = w.Write(gzipped)
+			return
+		}
+	}
+	_, _ = w.Write(raw)
+}
+
+func loadEmbeddedCached(key string, read func() ([]byte, error)) (*cachedAsset, error) {
+	if v, ok := embeddedAssetCache.Load(key); ok {
+		return v.(*cachedAsset), nil
+	}
+	raw, err := read()
+	if err != nil {
+		return nil, err
+	}
+	entry := &cachedAsset{
+		raw:  raw,
+		etag: makeETag(raw),
+	}
+	if len(raw) >= 512 {
+		entry.gzipped = gzipBytes(raw)
+	}
+	embeddedAssetCache.Store(key, entry)
+	return entry, nil
+}
 
 type App struct {
 	geoProgress           geoDownloadState
@@ -285,22 +385,23 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		jsonReply(w, 200, Object{"latency": latency, "type": kind})
 		return
 	case r.Method == "GET" && (r.URL.Path == "/favicon.ico" || r.URL.Path == "/favicon.svg"):
-		w.Header().Set("Content-Type", "image/svg+xml")
-		_, _ = w.Write([]byte(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#f0f0f0" stroke="#141414" stroke-width="3"/><path d="M17 27h24m-5-7 7 7-7 7M47 37H23m5-7-7 7 7 7" fill="none" stroke="#141414" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`))
+		entry, _ := loadEmbeddedCached("favicon.svg", func() ([]byte, error) { return []byte(optirayFaviconSVG), nil })
+		serveAssetBytes(w, r, "image/svg+xml", "public, max-age=86400", entry.raw, entry.gzipped, entry.etag)
 		return
 	case r.Method == "GET" && strings.HasPrefix(r.URL.Path, "/api/flag/"):
 		code := strings.TrimPrefix(r.URL.Path, "/api/flag/")
-		if !regexp.MustCompile(`^[a-z]{2}$`).MatchString(code) {
+		if !flagCodePattern.MatchString(code) {
 			http.NotFound(w, r)
 			return
 		}
-		content, e := assets.ReadFile("assets/flags/" + code + ".svg")
+		entry, e := loadEmbeddedCached("flag:"+code, func() ([]byte, error) {
+			return assets.ReadFile("assets/flags/" + code + ".svg")
+		})
 		if e != nil {
 			http.NotFound(w, r)
 			return
 		}
-		w.Header().Set("Content-Type", "image/svg+xml")
-		_, _ = w.Write(content)
+		serveAssetBytes(w, r, "image/svg+xml", "public, max-age=86400", entry.raw, entry.gzipped, entry.etag)
 		return
 	case r.Method == "POST" && r.URL.Path == "/api/restore":
 		payload := Object{}
@@ -310,18 +411,25 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	case r.Method == "GET" && (r.URL.Path == "/assets/style.css" || r.URL.Path == "/assets/app.js" || r.URL.Path == "/assets/routing-status.js"):
 		name := strings.TrimPrefix(r.URL.Path, "/assets/")
+		contentType := "text/javascript; charset=utf-8"
+		if name == "style.css" {
+			contentType = "text/css; charset=utf-8"
+		}
+		if a.uiDir == "" {
+			entry, e := loadEmbeddedCached("ui:"+name, func() ([]byte, error) { return a.uiAsset(name) })
+			if e != nil {
+				http.Error(w, "UI asset unavailable", 500)
+				return
+			}
+			serveAssetBytes(w, r, contentType, "no-cache", entry.raw, entry.gzipped, entry.etag)
+			return
+		}
 		content, e := a.uiAsset(name)
 		if e != nil {
 			http.Error(w, "UI asset unavailable", 500)
 			return
 		}
-		if name == "style.css" {
-			w.Header().Set("Content-Type", "text/css; charset=utf-8")
-		} else {
-			w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
-		}
-		w.Header().Set("Cache-Control", "no-store")
-		_, _ = w.Write(content)
+		serveAssetBytes(w, r, contentType, "no-cache", content, nil, makeETag(content))
 		return
 	case r.Method == "POST" && r.URL.Path == "/select":
 		if a.core == nil {
@@ -365,7 +473,7 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	case r.Method == "GET" && r.URL.Path == "/":
-		a.render(w)
+		a.render(w, r)
 		return
 	case r.Method == "GET" && r.URL.Path == "/api/health":
 		d := a.store.snapshot()
@@ -400,33 +508,7 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		err = r.ParseForm()
 		fav := false
 		if err == nil {
-			err = a.store.change(func(d Object) error {
-				s, _ := findServer(d, r.Form.Get("sid"), r.Form.Get("server_name"))
-				if s == nil {
-					return fmt.Errorf("server not found")
-				}
-				sid := str(s["sid"])
-				items := []any{}
-				seen := map[string]bool{}
-				exists := false
-				for _, v := range list(d["favorites"]) {
-					id := str(v)
-					if id == sid {
-						exists = true
-						continue
-					}
-					if !seen[id] {
-						items = append(items, id)
-						seen[id] = true
-					}
-				}
-				if !exists {
-					items = append(items, sid)
-					fav = true
-				}
-				d["favorites"] = items
-				return nil
-			})
+			fav, err = a.store.setFavorite(r.Form.Get("sid"), r.Form.Get("server_name"), r.Form.Get("favorite"))
 		}
 		if err == nil {
 			jsonReply(w, 200, Object{"status": "ok", "favorite": fav})
@@ -466,7 +548,7 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		err = r.ParseForm()
 		if err == nil {
 			color := r.Form.Get("color")
-			if !regexp.MustCompile(`^#[0-9a-fA-F]{6}$`).MatchString(color) {
+			if !hexColorPattern.MatchString(color) {
 				err = fmt.Errorf("invalid color")
 			} else {
 				a.connectMu.Lock()
@@ -485,35 +567,53 @@ func (a *App) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	jsonReply(w, 200, Object{"status": "ok", "ok": true})
 }
 func backupName(connection, kind, extension string, now time.Time) string {
-	connection = regexp.MustCompile(`[<>:"/\\|?*\x00-\x1f\x7f]`).ReplaceAllString(connection, "_")
+	connection = backupNameUnsafePattern.ReplaceAllString(connection, "_")
 	connection = strings.Trim(connection, " .")
 	if connection == "" {
 		connection = "OptiRay"
 	}
 	return connection + "-" + kind + "_" + now.Format("02-01-2006_1504") + "." + extension
 }
-func (a *App) render(w http.ResponseWriter) {
+func (a *App) render(w http.ResponseWriter, r *http.Request) {
 	d := a.store.snapshot()
 	page, e := a.uiAsset("page.html")
 	if e != nil {
 		http.Error(w, "UI template unavailable", 500)
 		return
 	}
-	s := string(page)
 	rows, chips := renderSubscriptionInputs(d)
-	s = strings.ReplaceAll(s, "__SUB_INPUTS__", rows)
-	s = strings.ReplaceAll(s, "__SUB_NAMES__", chips)
-	s = strings.ReplaceAll(s, "__CARDS_HTML__", renderServerCards(d))
 	powerLabel := "OptiRay выкл."
 	if optirayEnabled(d) {
 		powerLabel = "OptiRay вкл."
 	}
-	values := map[string]string{"__UI_APPEARANCE__": uiAppearance(d), "__OPTIRAY_POWER_LABEL__": powerLabel, "__APP_VER__": version, "__PROXY_NAME__": str(d["proxy_name"]), "__PROXY_HOST__": str(d["proxy_host"]), "__PROXY_PORT__": str(d["proxy_port"]), "__HWID_VAL__": str(d["hwid"]), "__TEST_URL__": str(d["test_url"]), "__TEST_BUTTON_URL__": str(d["test_button_url"]), "__ROUTING_URL__": str(d["routing_url"]), "__PING_TIMEOUT__": str(d["ping_timeout"]), "__PING_TCP_CONC__": str(d["ping_tcp_concurrency"]), "__PING_REAL_CONC__": str(d["ping_real_concurrency"]), "__PING_SAMPLE_DELAY_MS__": str(d["ping_sample_delay_ms"]), "__SUBS_COUNT__": fmt.Sprint(len(list(d["subscriptions"]))), "__ACTIVE_SUB_COLOR__": "#6c757d", "__ACTIVE_SUB_NAME__": "Не выбрано", "__ACTIVE_DOT_CLASS__": "disconnected", "__ACTIVE_CORE_HIDDEN__": "display:none;", "__ROUTING_ENGINE__": str(d["routing_engine"])}
+	values := map[string]string{
+		"__UI_APPEARANCE__":       uiAppearance(d),
+		"__OPTIRAY_POWER_LABEL__": powerLabel,
+		"__APP_VER__":             version,
+		"__PROXY_NAME__":          str(d["proxy_name"]),
+		"__PROXY_HOST__":          str(d["proxy_host"]),
+		"__PROXY_PORT__":          str(d["proxy_port"]),
+		"__HWID_VAL__":            str(d["hwid"]),
+		"__TEST_URL__":            str(d["test_url"]),
+		"__TEST_BUTTON_URL__":     str(d["test_button_url"]),
+		"__ROUTING_URL__":         str(d["routing_url"]),
+		"__PING_TIMEOUT__":        str(d["ping_timeout"]),
+		"__PING_TCP_CONC__":       str(d["ping_tcp_concurrency"]),
+		"__PING_REAL_CONC__":      str(d["ping_real_concurrency"]),
+		"__PING_SAMPLE_DELAY_MS__": str(d["ping_sample_delay_ms"]),
+		"__SUBS_COUNT__":          fmt.Sprint(len(list(d["subscriptions"]))),
+		"__ACTIVE_SUB_COLOR__":    "#6c757d",
+		"__ACTIVE_SUB_NAME__":     "Не выбрано",
+		"__ACTIVE_DOT_CLASS__":    "disconnected",
+		"__ACTIVE_CORE_HIDDEN__":  "display:none;",
+		"__ROUTING_ENGINE__":      str(d["routing_engine"]),
+	}
+	activeFlag := ""
 	if server, sub := findServer(d, str(d["selected"]), ""); server != nil {
 		values["__ACTIVE_SUB_COLOR__"] = colorOf(sub)
 		values["__ACTIVE_SUB_NAME__"] = str(sub["name"])
 		values["__ACTIVE_SERVER_NAME__"] = str(server["name"])
-		s = strings.ReplaceAll(s, "__ACTIVE_SERVER_FLAG__", serverFlag(str(server["name"])))
+		activeFlag = serverFlag(str(server["name"]))
 		if a.core != nil && a.core.Running() {
 			values["__ACTIVE_DOT_CLASS__"] = "connected"
 			values["__ACTIVE_CORE__"] = "Xray"
@@ -527,64 +627,100 @@ func (a *App) render(w http.ResponseWriter) {
 			values["__ACTIVE_CORE_HIDDEN__"] = ""
 		}
 	}
-	for k, v := range values {
-		s = strings.ReplaceAll(s, k, html.EscapeString(v))
-	}
 	auth, _ := a.store.auth()
-	s = strings.ReplaceAll(s, "__AUTH_USER__", esc(auth["user"]))
 	routes := obj(d["routing"])
-	for _, key := range []string{"block", "direct", "proxy"} {
-		s = strings.ReplaceAll(s, "__ROUTING_"+strings.ToUpper(key)+"_RULES__", esc(routes[key+"_rules"]))
-	}
-	s = strings.ReplaceAll(s, "__XRAY_AVAILABLE__", strconv.FormatBool(a.xrayInstalled()))
-	stateTokens := map[string]bool{"__OPTIRAY_ENABLED__": optirayEnabled(d), "__AUTH_ENABLED__": boolean(auth["enabled"]), "__ASRC_ALL__": str(d["auto_select_source"]) != "favorites", "__ASRC_FAVS__": str(d["auto_select_source"]) == "favorites", "__ROUTING_ENABLED__": boolean(routes["enabled"]), "__ROUTING_MODE_DIRECT__": boolean(routes["direct_default"]), "__ROUTING_MODE_PROXY__": !boolean(routes["direct_default"])}
-	for token, on := range stateTokens {
-		value := ""
-		if on {
-			value = "checked"
-		}
-		s = strings.ReplaceAll(s, token, value)
-	}
 	external := "0"
 	if boolean(d["routing_use_external"]) {
 		external = "1"
 	}
-	s = strings.ReplaceAll(s, "__ROUTING_USE_EXTERNAL_VAL__", external)
 	hidden := ""
 	if !boolean(d["show_ping_all"]) {
 		hidden = "display:none;"
 	}
-	s = strings.ReplaceAll(s, "__GLOBAL_PING_HIDDEN__", hidden)
 	floating := ""
 	if boolean(d["show_test_float"]) && validHTTPURL(str(d["test_button_url"])) {
 		floating = `<a id="test_float_btn" class="btn-test-float" href="` + esc(d["test_button_url"]) + `" target="_blank" rel="noopener noreferrer">` + openIcon + `</a>`
 	}
-	s = strings.ReplaceAll(s, "__TEST_FLOAT_BTN__", floating)
-	checked := map[string]string{"__HIDE_ROUTING_DUPLICATES__": "hide_routing_duplicates", "__ALWAYS_SHOW_FAVORITES__": "always_show_favorites", "__PRIORITIZE_FAVORITES__": "prioritize_favorites", "__REMEMBER_SERVER_BROWSE__": "remember_server_browse", "__SHOW_BR0__": "show_br0", "__LOGGING_CHECKED__": "enable_logging", "__SHOW_PING_ALL__": "show_ping_all", "__SHOW_TEST_BUTTON__": "show_test_button", "__SHOW_TEST_FLOAT__": "show_test_float", "__UPDATE_FORCE_RESTART__": "update_force_restart", "__OPTIROUT_SAVE_BACKUPS__": "optirout_save_backups", "__BACKUP_INCLUDE_OPTIROUT__": "backup_include_optirout", "__BACKUP_INCLUDE_XRAY__": "backup_include_xray", "__XRAY_AUTO_CHECK__": "xray_auto_check", "__HYSTERIA_AUTO_CHECK__": "hysteria_auto_check"}
-	for token, key := range checked {
-		v := ""
-		if boolean(d[key]) {
-			v = "checked"
-		}
-		s = strings.ReplaceAll(s, token, v)
-	}
 	profile := str(d["subscription_client_profile"])
 	browseState, _ := json.Marshal(obj(d["server_browse"]))
-	s = strings.ReplaceAll(s, "__SERVER_BROWSE_STATE__", html.EscapeString(string(browseState)))
-	for _, key := range []string{"happ", "incy", "optiray"} {
-		v := ""
-		if key == profile {
-			v = "selected"
-		}
-		s = strings.ReplaceAll(s, "__UA_"+strings.ToUpper(key)+"_SELECTED__", v)
-	}
-	s = strings.ReplaceAll(s, "__OPTIROUT_SAVE_BACKUPS_JS__", fmt.Sprint(boolean(d["optirout_save_backups"])))
 	groups, _ := json.Marshal(obj(d["routing"])["groups_ui"])
-	s = strings.ReplaceAll(s, "__ROUTING_GROUPS_JSON__", html.EscapeString(string(groups)))
-	s = regexp.MustCompile(`__[A-Z][A-Z0-9_]*__`).ReplaceAllString(s, "")
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	w.Header().Set("Cache-Control", "no-store")
-	_, _ = w.Write([]byte(s))
+
+	repl := make(map[string]string, 64)
+	for k, v := range values {
+		repl[k] = html.EscapeString(v)
+	}
+	repl["__SUB_INPUTS__"] = rows
+	repl["__SUB_NAMES__"] = chips
+	repl["__CARDS_HTML__"] = renderServerCards(d)
+	repl["__ACTIVE_SERVER_FLAG__"] = activeFlag
+	repl["__AUTH_USER__"] = esc(auth["user"])
+	for _, key := range []string{"block", "direct", "proxy"} {
+		repl["__ROUTING_"+strings.ToUpper(key)+"_RULES__"] = esc(routes[key+"_rules"])
+	}
+	repl["__XRAY_AVAILABLE__"] = strconv.FormatBool(a.xrayInstalled())
+	stateTokens := map[string]bool{
+		"__OPTIRAY_ENABLED__":     optirayEnabled(d),
+		"__AUTH_ENABLED__":        boolean(auth["enabled"]),
+		"__ASRC_ALL__":            str(d["auto_select_source"]) != "favorites",
+		"__ASRC_FAVS__":           str(d["auto_select_source"]) == "favorites",
+		"__ROUTING_ENABLED__":     boolean(routes["enabled"]),
+		"__ROUTING_MODE_DIRECT__": boolean(routes["direct_default"]),
+		"__ROUTING_MODE_PROXY__":  !boolean(routes["direct_default"]),
+	}
+	for token, on := range stateTokens {
+		if on {
+			repl[token] = "checked"
+		} else {
+			repl[token] = ""
+		}
+	}
+	repl["__ROUTING_USE_EXTERNAL_VAL__"] = external
+	repl["__GLOBAL_PING_HIDDEN__"] = hidden
+	repl["__TEST_FLOAT_BTN__"] = floating
+	checked := map[string]string{
+		"__HIDE_ROUTING_DUPLICATES__": "hide_routing_duplicates",
+		"__ALWAYS_SHOW_FAVORITES__":   "always_show_favorites",
+		"__PRIORITIZE_FAVORITES__":    "prioritize_favorites",
+		"__REMEMBER_SERVER_BROWSE__":  "remember_server_browse",
+		"__SHOW_BR0__":                "show_br0",
+		"__LOGGING_CHECKED__":         "enable_logging",
+		"__SHOW_PING_ALL__":           "show_ping_all",
+		"__SHOW_TEST_BUTTON__":        "show_test_button",
+		"__SHOW_TEST_FLOAT__":         "show_test_float",
+		"__UPDATE_FORCE_RESTART__":    "update_force_restart",
+		"__BACKUP_INCLUDE_OPTIROUT__": "backup_include_optirout",
+		"__BACKUP_INCLUDE_XRAY__":     "backup_include_xray",
+		"__XRAY_AUTO_CHECK__":         "xray_auto_check",
+		"__HYSTERIA_AUTO_CHECK__":     "hysteria_auto_check",
+		"__OPTIROUT_SAVE_BACKUPS__":   "optirout_save_backups",
+	}
+	for token, key := range checked {
+		if boolean(d[key]) {
+			repl[token] = "checked"
+		} else {
+			repl[token] = ""
+		}
+	}
+	repl["__SERVER_BROWSE_STATE__"] = html.EscapeString(string(browseState))
+	for _, key := range []string{"happ", "incy", "optiray"} {
+		if key == profile {
+			repl["__UA_"+strings.ToUpper(key)+"_SELECTED__"] = "selected"
+		} else {
+			repl["__UA_"+strings.ToUpper(key)+"_SELECTED__"] = ""
+		}
+	}
+	repl["__OPTIROUT_SAVE_BACKUPS_JS__"] = fmt.Sprint(boolean(d["optirout_save_backups"]))
+	repl["__ROUTING_GROUPS_JSON__"] = html.EscapeString(string(groups))
+
+	// Clear unknown template tokens once before injecting user-controlled values
+	// so server/rule names containing __FOO__ are preserved verbatim.
+	rendered := templatePlaceholderPattern.ReplaceAllStringFunc(string(page), func(token string) string {
+		if v, ok := repl[token]; ok {
+			return v
+		}
+		return ""
+	})
+	serveAssetBytes(w, r, "text/html; charset=utf-8", "no-store", []byte(rendered), nil, "")
 }
 
 func (a *App) saveAppearance(w http.ResponseWriter, r *http.Request) {
