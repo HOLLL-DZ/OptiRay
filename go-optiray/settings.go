@@ -26,9 +26,15 @@ func applySettings(d Object, form url.Values) error {
 	if !validProxyParams(str(d["proxy_name"]), str(d["proxy_host"]), integer(d["proxy_port"])) {
 		return fmt.Errorf("invalid proxy settings")
 	}
-	for _, key := range []string{"routing_url", "test_url", "test_button_url", "hwid"} {
+	for _, key := range []string{"routing_url", "test_url", "test_button_url", "hwid", "ping_custom_url", "ping_custom_label"} {
 		if form.Has(key) {
 			v := strings.TrimSpace(form.Get(key))
+			if key == "ping_custom_url" && v != "" && !validHTTPURL(v) {
+				return fmt.Errorf("Укажи HTTP или HTTPS адрес проверки")
+			}
+			if key == "ping_custom_label" && len([]rune(v)) > 40 {
+				return fmt.Errorf("Подпись проверки должна быть не длиннее 40 символов")
+			}
 			if key == "hwid" && v == "" {
 				return fmt.Errorf("empty HWID")
 			}

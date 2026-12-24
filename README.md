@@ -77,13 +77,13 @@ opkg remove optiray
 
 ## Установка скриптом
 
-Альтернативный вариант установки из [релиза 1.0.25](https://github.com/HOLLL-DZ/OptiRay/releases/tag/v1.0.25):
+Альтернативный вариант установки из [релиза 1.0.26](https://github.com/HOLLL-DZ/OptiRay/releases/tag/v1.0.26):
 
 ```sh
 opkg update && opkg install curl ca-bundle &&
-curl -fL https://github.com/HOLLL-DZ/OptiRay/releases/download/v1.0.25/install.sh \
+curl -fL https://github.com/HOLLL-DZ/OptiRay/releases/download/v1.0.26/install.sh \
   -o /tmp/install-optiray-go.sh &&
-sh /tmp/install-optiray-go.sh https://github.com/HOLLL-DZ/OptiRay/releases/download/v1.0.25
+sh /tmp/install-optiray-go.sh https://github.com/HOLLL-DZ/OptiRay/releases/download/v1.0.26
 ```
 
 Установщик выбирает архитектуру, проверяет SHA256 и запускает службу. Для перехода на установку через opkg используйте инструкцию выше. Перед миграцией сохраните резервную копию.

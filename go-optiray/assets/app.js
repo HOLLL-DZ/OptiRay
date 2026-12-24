@@ -5496,6 +5496,41 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 
+document.addEventListener('DOMContentLoaded', function () {
+ const root=document.querySelector('.ping-url-controls');
+ if(!root)return;
+ const input=root.querySelector('[name="test_url"]'), label=root.querySelector('[name="ping_custom_label"]'), url=root.querySelector('[name="ping_custom_url"]');
+ const pick=root.querySelector('#ping_custom_pick'),edit=root.querySelector('#ping_custom_edit'),editor=root.querySelector('#ping_custom_editor'),error=root.querySelector('#ping_custom_error');
+ function sync(){
+  pick.textContent=label.value.trim()||'Свой';
+  pick.title=url.value.trim()||'Настрой свою проверку';
+  for(const b of root.querySelectorAll('[data-ping-url]'))b.setAttribute('aria-pressed',String(input.value.trim()===b.dataset.pingUrl));
+  pick.setAttribute('aria-pressed',String(!!url.value.trim()&&input.value.trim()===url.value.trim()));
+ }
+ function show(open){
+  if(!open){editor.hidePopover();edit.focus({preventScroll:true});return;}
+  editor.showPopover();
+  const r=edit.getBoundingClientRect();
+  editor.style.left=Math.max(8,Math.min(r.right-editor.offsetWidth,innerWidth-editor.offsetWidth-8))+'px';
+  editor.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-editor.offsetHeight-8))+'px';
+  label.focus({preventScroll:true});
+ }
+ editor.addEventListener('toggle',()=>edit.setAttribute('aria-expanded',String(editor.matches(':popover-open'))));
+ root.querySelector('#ping_custom_close').onclick=()=>show(false);
+ function apply(value){input.value=value;input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));sync();}
+ for(const b of root.querySelectorAll('[data-ping-url]')){b.title=b.dataset.pingUrl;b.onclick=()=>apply(b.dataset.pingUrl);}
+ edit.onclick=()=>show(!editor.matches(':popover-open'));
+ pick.onclick=()=>{if(url.value.trim())apply(url.value.trim());else show(true);};
+ root.querySelector('#ping_custom_apply').onclick=()=>{
+  try{const u=new URL(url.value.trim());if(!['http:','https:'].includes(u.protocol)||!u.hostname)throw Error();}
+  catch(e){error.textContent='Укажи полный HTTP или HTTPS адрес';url.focus();return;}
+  error.textContent='';apply(url.value.trim());show(false);
+ };
+ input.addEventListener('input',sync);
+ label.addEventListener('input',sync);
+ sync();
+});
+
 /* Сохраняем native select как источник значения и существующих change-обработчиков. */
 (function(){
  var menu,trigger;
@@ -5603,6 +5638,26 @@ document.addEventListener('DOMContentLoaded',function(){
  window.addEventListener('resize',function(){close(false);});
  window.addEventListener('scroll',function(e){if(!menu||!menu.contains(e.target))close(false);},true);
 })();
+
+document.addEventListener('DOMContentLoaded', function () {
+ document.querySelectorAll('.keenetic-connections-link').forEach(function (link) {
+  const destination = new URL('/otherConnections', location.href);
+  destination.port = '';
+  link.href = destination.href;
+ });
+ document.querySelectorAll('.active-socks-name').forEach(function (name) {
+  const link = document.createElement('a');
+  const destination = new URL('/otherConnections', location.href);
+  destination.port = '';
+  link.href = destination.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.className = name.className;
+  link.textContent = name.textContent;
+  link.title = 'Настройки подключений Keenetic';
+  name.replaceWith(link);
+ });
+});
 
 document.addEventListener('DOMContentLoaded',function(){
  var card=document.querySelector('.header-right > .active-status-card');

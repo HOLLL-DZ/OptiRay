@@ -1,0 +1,810 @@
+/* Unified visual polish: consistent geometry, typography, spacing and card hierarchy. */
+@keyframes optirayStatusPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(46, 158, 91, .38); }
+    60%      { box-shadow: 0 0 0 5px rgba(46, 158, 91, 0); }
+}
+
+@layer optiray-appearance {
+    #settings_modal .ping-url-controls { flex:1; min-width:0; width:100%; }
+    #settings_modal .ping-url-controls > input { width:100%; box-sizing:border-box; margin-inline:0 !important; }
+    .ping-url-presets { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+    .ping-custom-actions { display:inline-flex; gap:0; border-radius:var(--skin-radius,8px); background:var(--ui-control-bg); overflow:hidden; }
+    #settings_modal .ping-url-presets .ping-custom-actions > button { border-radius:0; background:transparent; }
+    #settings_modal .ping-custom-actions #ping_custom_edit { border-left:1px solid var(--line); }
+    #settings_modal .ping-url-presets button,
+    #settings_modal #ping_custom_apply {
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        height:26px;
+        padding:0 8px;
+        border:0;
+        border-radius:var(--skin-radius,8px);
+        color:var(--text-2);
+        background:var(--ui-control-bg);
+        font-size:12px !important;
+        cursor:pointer;
+    }
+    #settings_modal .ping-url-presets button[aria-pressed="true"] { color:var(--btn-info-text); background:var(--ui-control-hover); }
+    #settings_modal #ping_custom_edit { width:26px; padding:0; }
+    #settings_modal #ping_custom_editor {
+        position:fixed;
+        inset:auto;
+        margin:0;
+        width:280px;
+        max-width:calc(100vw - 16px);
+        box-sizing:border-box;
+        padding:12px;
+        border:1px solid var(--line);
+        border-radius:12px;
+        background:var(--app-background,var(--bg));
+        color:var(--text);
+        box-shadow:0 6px 22px #0002;
+    }
+    #ping_custom_editor:popover-open { display:grid; gap:12px; }
+    #ping_custom_editor .ping-custom-title { min-height:28px; padding-right:32px; display:flex; align-items:center; font-weight:600; }
+    #settings_modal #ping_custom_close {
+        position:absolute;
+        top:9px;
+        right:9px;
+        display:grid;
+        place-items:center;
+        width:28px;
+        height:28px;
+        padding:0;
+        border:0;
+        border-radius:var(--skin-radius,50%);
+        background:var(--ui-control-bg);
+        color:var(--text);
+        cursor:pointer;
+    }
+    #settings_modal #ping_custom_editor input { width:100%; min-width:0; box-sizing:border-box; }
+    #settings_modal #ping_custom_editor .ping-custom-title {
+        font-size:14px !important;
+        line-height:20px !important;
+        border:0;
+        padding-bottom:0;
+    }
+    #settings_modal #ping_custom_editor label { font-size:13px !important; line-height:19px; }
+    #settings_modal #ping_custom_editor input.setting-input { font-size:14px !important; }
+    #settings_modal #ping_custom_apply { font-size:13px !important; }
+    #settings_modal #ping_custom_close { border-radius:50% !important; }
+    #settings_modal .ping-url-presets button:hover,
+    #settings_modal #ping_custom_editor button:hover { background:var(--ui-control-hover) !important; color:var(--btn-info-text) !important; }
+    #settings_modal .ping-url-presets button:active,
+    #settings_modal #ping_custom_editor button:active { background:color-mix(in srgb,var(--btn-info-text) 18%,var(--surface)) !important; }
+    #settings_modal .ping-url-presets button:focus:not(:focus-visible),
+    #settings_modal #ping_custom_editor button:focus:not(:focus-visible) { outline:none !important; box-shadow:none !important; }
+    #settings_modal .ping-url-presets button:focus-visible,
+    #settings_modal #ping_custom_editor button:focus-visible { outline:2px solid var(--btn-info-text); outline-offset:2px; }
+    #ping_custom_editor label { display:grid; gap:4px; color:var(--text-2); }
+    #ping_custom_apply { justify-self:start; }
+    #ping_custom_error { color:var(--ping-red); }
+    #settings_modal .proxy-name-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+    }
+    #settings_modal .proxy-name-row .setting-input { min-width: 0 !important; flex: 1; }
+    #settings_modal .keenetic-connections-link { flex: 0 0 40px; }
+    .active-proxy-name a.active-socks-name {
+        color: inherit;
+        text-decoration: none;
+    }
+    .active-proxy-name a.active-socks-name:hover {
+        text-decoration: underline;
+    }
+    #mt_modal #routing_modal .xr-outbound,
+    #mt_modal :is(.mt-group-card, .rt-group-card):not(.collapsed) {
+        overflow: clip !important;
+    }
+    @media (max-width: 760px) {
+        #mt_modal .mobile-modal-scroll #routing_modal:not([hidden]),
+        #mt_modal .mobile-modal-scroll #routing_modal:not([hidden]) > .modal-content {
+            flex: none !important;
+            height: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+        }
+    }
+    #mt_modal#mt_modal#mt_modal :is(.mt-group-card, .rt-group-card):not(.collapsed) > :is(.mt-group-head, .rt-group-head) {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 20 !important;
+        background-color: var(--surface) !important;
+        outline: 1px solid color-mix(in srgb, var(--text-2) 32%, transparent) !important;
+        outline-offset: -1px;
+        box-shadow: none !important;
+    }
+    /* Clip rounded edges without creating a scroll container for sticky headers. */
+    body:has(#servers_container) {
+        overflow-x: clip !important;
+        overflow-y: visible !important;
+    }
+    #servers_container .sub-section {
+        overflow: clip !important;
+    }
+    #servers_container .sub-section > .sub-header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 20;
+        box-shadow: none !important;
+    }
+    #servers_container#servers_container .sub-section > .sub-header.is-stuck,
+    #mt_modal#mt_modal#mt_modal :is(.mt-group-card, .rt-group-card):not(.collapsed) > :is(.mt-group-head, .rt-group-head).is-stuck {
+        box-shadow: var(--popup-shadow) !important;
+    }
+    @media (min-width: 761px) {
+        .header-right > .active-status-card.is-pinned {
+            top: 64px !important;
+            box-shadow: var(--popup-shadow) !important;
+        }
+    }
+    #servers_container .server-subtitle .tr-badge {
+        font: inherit !important;
+        letter-spacing: inherit !important;
+        border: 0 !important;
+    }
+    #servers_container .server-subtitle .badge-tr-grpc {
+        display: contents !important;
+        color: inherit !important;
+        background: none !important;
+        padding: 0 !important;
+    }
+    #servers_container .server-subtitle :is(.badge-tr-balancer,.badge-tr-hysteria) {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 4px;
+        padding: 1px 6px !important;
+        line-height: 16px !important;
+        border-radius: var(--skin-radius, 8px);
+        background: color-mix(in srgb, currentColor 5.5%, transparent) !important;
+    }
+    #servers_container .server-subtitle :is(.badge-tr-balancer,.badge-tr-hysteria)::before {
+        content: "";
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+    :is(#mt_modal, #routing_modal) :is(.mt-group-color, .xr-group-color):focus:not(:focus-visible) {
+        box-shadow: none !important;
+        outline: none !important;
+    }
+    #server_config_viewer#server_config_viewer .modal-header {
+        padding: 14px 15px !important;
+        gap: 10px !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+    #server_config_viewer .server-config-heading {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+    #server_config_viewer .server-config-heading > span {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        line-height: 20px;
+    }
+    #server_config_viewer .server-config-subscription {
+        color: var(--text-2);
+        font-size: 13px !important;
+    }
+    #server_config_viewer .server-config-name {
+        color: var(--text) !important;
+        font-weight: 600 !important;
+    }
+    #server_config_viewer#server_config_viewer .modal-header > button {
+        box-sizing: border-box !important;
+        padding: 0 !important;
+        min-width: 40px !important;
+        min-height: 40px !important;
+        max-width: 40px !important;
+        max-height: 40px !important;
+        position: static !important;
+        margin: 0 !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        height: 40px !important;
+    }
+    [data-appearance="optiray"] #server_config_viewer .modal-header > button {
+        border-radius: 50% !important;
+        border: 0 !important;
+    }
+    #server_config_viewer .server-config-copy:disabled { opacity: .5; }
+    #server_copy_notice {
+        position: fixed;
+        z-index: 2147483647;
+        bottom: 24px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--text);
+        background: var(--surface);
+        box-shadow: 0 3px 14px #0002;
+        pointer-events: none;
+        white-space: nowrap;
+    }
+    /* Keep the theme picker stationary when the heading fonts change. */
+    #settings_panel_themes .modal-section-title { line-height:22px !important; }
+    @media (min-width:761px) {
+        #settings_modal .modal-header .modal-title { line-height:25px !important; }
+    }
+    /* 1. Network data typography: tabular numerals. */
+    :is(.router-metrics-card, .ping-badge, #mt_filter_count, #server_results_count, .mt-group-rule-count, .sub-count, #ping_timeout_input, #ping_tcp_conc_input, #ping_real_conc_input, #ping_sample_delay_input) {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. Header status + router metrics cards: unified surface, height and alignment. */
+    :is([data-appearance="keenetic"],[data-appearance="lagoon"],[data-appearance="obsidian"]) .header-right > :is(.router-metrics-card, .active-status-card) {
+        background: var(--surface-2) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: var(--skin-radius, 10px) !important;
+        min-height: 68px !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+    }
+    #active-status-dot.connected {
+        background: #2e9e5b !important;
+    }
+    [data-theme="dark"] #active-status-dot.connected {
+        background: #34d399 !important;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        #active-status-dot.connected {
+            animation: optirayStatusPulse 2.4s ease-out infinite;
+        }
+    }
+
+    /* 3. Main server browser toolbar: unified 40px height, border and radius across controls. */
+    @media (min-width: 761px) {
+        .server-browser-toolbar > .optiray-select-trigger,
+        .server-browser-toolbar > .server-view-switch {
+            height: 40px !important;
+            min-height: 40px !important;
+            box-sizing: border-box !important;
+            border-radius: var(--skin-radius, 10px) !important;
+        }
+        :is([data-appearance="keenetic"],[data-appearance="lagoon"],[data-appearance="obsidian"]) .server-browser-toolbar > .optiray-select-trigger:hover {
+            border-color: color-mix(in srgb, var(--skin-accent) 45%, var(--line)) !important;
+            background: var(--surface-2) !important;
+        }
+    }
+
+    [data-appearance] .server-browser-toolbar > .optiray-select-trigger {
+        background: var(--surface) !important;
+        border: 1px solid var(--line) !important;
+    }
+    /* 4. Subscription header: clean inline ping pill instead of cramped top PING legend. */
+    #servers_container#servers_container .sub-actions .ping-block::before {
+        content: none !important;
+        display: none !important;
+    }
+    #servers_container .sub-header .ping-block-buttons {
+        --ping-button-width: 38px;
+        --ping-gap: 6px;
+        gap: var(--ping-gap) !important;
+    }
+    @media (min-width: 761px) {
+        #servers_container#servers_container .sub-header .sub-actions {
+            align-items: center !important;
+            gap: 10px !important;
+        }
+        #servers_container#servers_container .sub-header .ping-block {
+            height: 32px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+        }
+        #servers_container#servers_container .sub-header .ping-block-buttons {
+            display: inline-flex !important;
+            align-items: center !important;
+            height: 32px !important;
+            min-height: 32px !important;
+            padding: 2px !important;
+            box-sizing: border-box !important;
+            overflow: hidden !important;
+            background: var(--surface) !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 999px !important;
+        }
+        #servers_container#servers_container .sub-header .ping-block-buttons > button {
+            width: var(--ping-button-width) !important;
+            border-radius: 999px !important;
+            height: 26px !important;
+            min-height: 26px !important;
+            max-height: 26px !important;
+            line-height: 26px !important;
+        }
+    }
+    /* Show Stop ping buttons only while a ping check is running. */
+    #servers_container .sub-header .ping-block-buttons > .btn-sub-stop,
+    #global_ping_row > .btn-stop {
+        display: none !important;
+    }
+    #servers_container .sub-section.is-pinging .sub-header .ping-block-buttons > .btn-sub-stop {
+        display: inline-flex !important;
+        color: #d8404b !important;
+    }
+    body.is-pinging #global_ping_row > .btn-stop {
+        display: inline-flex !important;
+    }
+
+    /* 5. Server cards: calmer bookmark, refined active border, tabular ping width. */
+    #servers_container.server-view-cards .server-card .fav-btn {
+        width: 28px !important;
+        height: 28px !important;
+        padding: 0 5px 6px !important;
+        inset: -1px 8px auto auto !important;
+    }
+    #servers_container.server-view-cards .server-card .fav-btn svg {
+        width: 15px !important;
+        height: 21px !important;
+    }
+    #servers_container .server-card .fav-btn:not(.active):not(:hover):not(:focus-visible) {
+        opacity: .42;
+    }
+    #servers_container .server-card .fav-btn.active {
+        opacity: .92;
+    }
+    #servers_container .server-card.active-card {
+        background: color-mix(in srgb, #2e9e5b 7%, var(--surface)) !important;
+        border: 1.5px solid #2e9e5b99 !important;
+        box-shadow: none !important;
+    }
+    [data-theme="dark"] #servers_container .server-card.active-card {
+        background: color-mix(in srgb, #34d399 9%, var(--surface-2)) !important;
+        border: 1.5px solid #34d39988 !important;
+    }
+    #servers_container.server-view-cards .ping-badge {
+        min-width: 62px !important;
+        text-align: center !important;
+        border-radius: 6px !important;
+    }
+
+    /* 6. OptiRout modal fixes: inline filter counter, unclipped dropdown & interface descenders. */
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-search-toolbar > .optiray-select-trigger[data-select-id="mt_group_filter"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 0 12px !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        border: 1px solid var(--line) !important;
+        border-radius: var(--skin-radius, 8px) !important;
+        background: var(--surface) !important;
+    }
+    #server_browser_toolbar#server_browser_toolbar #server_results_count,
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-search-toolbar :is(#mt_filter_count,#xr_filter_count) {
+        position: static !important;
+        inset: auto !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        padding: 1px 6px !important;
+        border-radius: 999px !important;
+        background: var(--ui-control-bg) !important;
+        color: var(--text-2) !important;
+        font-size: 11px !important;
+        line-height: 16px !important;
+        font-weight: 500 !important;
+        margin-left: 2px !important;
+    }
+    #optiray_select_dd .mt-group-iface-dd-item {
+        padding-inline: 12px 28px !important;
+        white-space: nowrap !important;
+    }
+    #optiray_select_dd .mt-global-iface-dd-name {
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+    }
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-group-controls {
+        height: auto !important;
+        min-height: 36px !important;
+        padding: 0 4px !important;
+        overflow: hidden !important;
+        align-items: center !important;
+        border-radius: 999px !important;
+    }
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-iface-picker {
+        height: auto !important;
+        min-height: 36px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-iface-display {
+        min-height: 36px !important;
+        height: 36px !important;
+        padding: 2px 10px 2px 14px !important;
+        gap: 0 !important;
+        border-radius: 999px 0 0 999px !important;
+        overflow: hidden !important;
+        justify-content: center !important;
+    }
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-group-controls .mt-group-actions .rt-icon-btn {
+        height: 34px !important;
+        min-height: 34px !important;
+        max-height: 34px !important;
+    }
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-iface-name {
+        line-height: 14px !important;
+        font-size: 12px !important;
+    }
+    :is(#mt_modal,#router_dns_modal):is(#mt_modal,#router_dns_modal) .mt-iface-desc {
+        margin-top: 0 !important;
+        line-height: 14px !important;
+        padding-bottom: 1px !important;
+        font-size: 11.5px !important;
+    }
+    :is(#mt_modal,#router_dns_modal) .mt-rule-val,
+    #routing_modal .rt-rule-val {
+        font-size: 13px !important;
+    }
+
+    /* 7. Settings modal: sidebar icons & width, clean status pills, square action buttons, aligned HWID & Wi-Fi rows. */
+    #settings_modal .modal-header > div:last-child {
+        gap: 10px !important;
+    }
+    @media (min-width: 761px) {
+        #settings_modal#settings_modal .settings-sidebar {
+            flex: 0 0 242px !important;
+            width: 242px !important;
+        }
+    }
+    #settings_modal .settings-nav-item {
+        display: flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        text-align: left !important;
+    }
+    #settings_modal .settings-nav-item > .settings-nav-icon {
+        flex: 0 0 16px;
+        width: 16px;
+        height: 16px;
+        opacity: .76;
+        transition: opacity .15s ease;
+    }
+    #settings_modal .settings-nav-item:is(:hover, [aria-current="page"]) > .settings-nav-icon {
+        opacity: 1;
+    }
+    #settings_modal .settings-panel .badge-ver {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px;
+        padding: 4px 10px !important;
+        border-radius: var(--skin-radius, 8px) !important;
+        font-size: var(--text-style-9-size) !important;
+        font-weight: var(--text-style-9-weight) !important;
+        line-height: 18px !important;
+        border: 0 !important;
+        box-sizing: border-box;
+    }
+    #settings_modal .settings-panel .badge-ver::before {
+        content: "";
+        flex: 0 0 6px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: currentColor;
+    }
+    #settings_modal .settings-panel .badge-ver.installed {
+        background: var(--ui-on-bg) !important;
+        color: var(--ui-on-text) !important;
+    }
+    #settings_modal .settings-panel .badge-ver.missing {
+        background: color-mix(in srgb, var(--ping-red) 10%, var(--surface)) !important;
+        color: var(--ping-red) !important;
+    }
+    #settings_wifi_segments .setting-label {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+        width: auto !important;
+        white-space: nowrap !important;
+        cursor: pointer;
+    }
+    #settings_modal .hwid-input-row {
+        display: flex !important;
+        align-items: center !important;
+        gap: 8px !important;
+    }
+    #settings_modal#settings_modal :is(.core-refresh-button, .settings-hwid-generate, .settings-hwid-copy) {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 40px !important;
+        width: 40px !important;
+        min-width: 40px !important;
+        max-width: 40px !important;
+        height: 40px !important;
+        min-height: 40px !important;
+        max-height: 40px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        border-radius: var(--skin-radius, 8px) !important;
+        border: 1px solid var(--line) !important;
+        background: var(--surface) !important;
+        color: var(--btn-info-text) !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        cursor: pointer;
+        transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    }
+    #settings_modal#settings_modal :is(.core-refresh-button, .settings-hwid-generate, .settings-hwid-copy) > svg {
+        width: 18px !important;
+        height: 18px !important;
+    }
+    #settings_modal#settings_modal :is(.core-refresh-button, .settings-hwid-generate, .settings-hwid-copy):hover:not(:disabled) {
+        background: var(--ui-control-hover) !important;
+        border-color: color-mix(in srgb, var(--skin-accent, #287ec9) 45%, var(--line)) !important;
+    }
+    [data-appearance="optiray"] #settings_modal#settings_modal :is(.core-refresh-button, .settings-hwid-generate, .settings-hwid-copy) {
+        border-radius: 50% !important;
+        border: 0 !important;
+        background: var(--ui-control-bg) !important;
+        color: var(--text) !important;
+    }
+    [data-appearance="optiray"] #settings_modal#settings_modal :is(.core-refresh-button, .settings-hwid-generate, .settings-hwid-copy):hover:not(:disabled) {
+        background: var(--ui-control-hover) !important;
+        color: var(--opt-selected-text) !important;
+    }
+    #settings_modal .settings-hwid-copy .hwid-icon-done { display: none; }
+    #settings_modal .settings-hwid-copy.is-copied .hwid-icon-copy { display: none; }
+    #settings_modal .settings-hwid-copy.is-copied .hwid-icon-done { display: block; color: #2e9e5b; }
+    #settings_modal .settings-hwid-copy.is-copied {
+        border-color: color-mix(in srgb, #2e9e5b 55%, var(--line)) !important;
+    }
+
+    /* 8. DNS router modal: unified header subtitle + refined card typography hierarchy. */
+    #router_dns_modal#router_dns_modal#router_dns_modal .dns-heading {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 2px !important;
+    }
+    #router_dns_modal#router_dns_modal#router_dns_modal .modal-title {
+        font-size: 18px !important;
+        line-height: 24px !important;
+        font-weight: 700 !important;
+    }
+    :is([data-appearance="keenetic"],[data-appearance="lagoon"],[data-appearance="obsidian"]) #router_dns_modal#router_dns_modal#router_dns_modal #dns_servers > .dns-card {
+        background: var(--surface-2) !important;
+        border: 1px solid var(--line) !important;
+        border-radius: var(--skin-panel, 12px) !important;
+        padding: 16px !important;
+        gap: 6px !important;
+        transition: border-color .15s ease;
+    }
+    :is([data-appearance="keenetic"],[data-appearance="lagoon"],[data-appearance="obsidian"]) #router_dns_modal#router_dns_modal#router_dns_modal #dns_servers > .dns-card:hover {
+        border-color: color-mix(in srgb, var(--skin-accent) 45%, var(--line)) !important;
+    }
+    #router_dns_modal#router_dns_modal#router_dns_modal #dns_servers > .dns-card > .dns-card-type {
+        display: inline-flex !important;
+        align-items: center !important;
+        width: fit-content !important;
+        max-width: calc(100% - 88px) !important;
+        min-height: 24px !important;
+        padding: 2px 9px !important;
+        margin-bottom: 6px !important;
+        border-radius: 6px !important;
+        background: var(--btn-info-bg) !important;
+        color: var(--btn-info-text) !important;
+        border: 1px solid var(--btn-info-border) !important;
+        font-size: 11px !important;
+        font-weight: 600 !important;
+        letter-spacing: .04em !important;
+        text-transform: uppercase !important;
+    }
+    #router_dns_modal#router_dns_modal#router_dns_modal #dns_servers > .dns-card > .dns-card-interface {
+        font-size: 12.5px !important;
+        color: var(--text-2) !important;
+        font-weight: 500 !important;
+    }
+    #router_dns_modal#router_dns_modal#router_dns_modal #dns_servers > .dns-card > .dns-card-address {
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        color: var(--text) !important;
+        line-height: 1.4 !important;
+    }
+    #router_dns_modal#router_dns_modal#router_dns_modal #dns_servers > .dns-card > .dns-card-domain {
+        font-size: 12px !important;
+        font-weight: 400 !important;
+        color: var(--text-2) !important;
+        line-height: 1.45 !important;
+    }
+
+    /* 9. Unified theme-aware focus rings (no double browser/hardcoded blue outlines) & press feedback. */
+    :root {
+        --focus-color: var(--skin-accent, var(--btn-info-text, #287ec9));
+    }
+    :root[data-appearance="optiray"] {
+        --focus-color: var(--btn-info-text, #287ec9);
+    }
+    :root[data-appearance="keenetic"] {
+        --focus-color: #0098da;
+    }
+    :root[data-appearance="lagoon"] {
+        --focus-color: #237b71;
+    }
+    :root[data-appearance="obsidian"] {
+        --focus-color: #4f46e5;
+    }
+    :root[data-appearance="obsidian"][data-theme="dark"] {
+        --focus-color: #818cf8;
+    }
+    :root[data-appearance="lagoon"][data-theme="dark"] {
+        --focus-color: #65cebb;
+    }
+    :root[data-appearance="keenetic"][data-theme="dark"] {
+        --focus-color: #57bce5;
+    }
+
+    /* No outer glow or browser outline on any text field across all themes; keep crisp underline/border only. */
+    :is(input[type="text"], input[type="search"], input[type="url"], input[type="number"], input[type="password"], textarea, select):is(:focus, :focus-visible),
+    #server_search:is(:focus, :focus-visible),
+    #mt_group_search:is(:focus, :focus-visible),
+    #xr_group_search:is(:focus, :focus-visible),
+    .server-browser-toolbar > :is(#server_search, input):is(:focus, :focus-visible),
+    :is(#mt_modal, #router_dns_modal) .mt-search-toolbar > :is(input, #mt_group_search):is(:focus, :focus-visible),
+    #router_dns_modal#router_dns_modal .dns-editor :is(input, textarea, select):is(:focus, :focus-visible),
+    #subs_container .sub-url-input:is(:focus, :focus-visible),
+    #settings_modal .setting-input:is(:focus, :focus-visible) {
+        outline: none !important;
+        box-shadow: none !important;
+        border-color: var(--focus-color) !important;
+    }
+    /* Match keyboard focus ring on buttons, links and custom select triggers to the active theme. */
+    :is(button, a, .optiray-select-trigger, [role="menuitemradio"]):focus-visible,
+    #servers_container button:focus-visible,
+    .server-browser-toolbar > .optiray-select-trigger:focus-visible,
+    :is(#mt_modal, #router_dns_modal) button:focus-visible,
+    :is(#mt_modal, #router_dns_modal) .mt-search-toolbar > .optiray-select-trigger:focus-visible {
+        outline: 2px solid color-mix(in srgb, var(--focus-color) 65%, transparent) !important;
+        outline-offset: 2px !important;
+    }
+    :is(#mt_modal, #router_dns_modal) .mt-iface-picker:focus-within .mt-iface-display {
+        outline: none !important;
+        box-shadow: none !important;
+    }
+    :is(#mt_modal, #router_dns_modal) .mt-iface-picker .mt-iface-display:focus-visible {
+        box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--focus-color) 55%, transparent) !important;
+    }
+    /* Remove harsh mobile tap highlight and add crisp theme press feedback. */
+    button, a, input, select, textarea, summary, label {
+        -webkit-tap-highlight-color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        :is(.btn-settings-icon, .btn-connect, .btn-add, .core-btn, .core-refresh-button, .settings-hwid-copy, .settings-hwid-generate, .modal-close, .theme-toggle-btn, .rt-import-export-btn, .server-view-switch > button, .mt-add-group, .mt-global-iface-btn, .mt-paste-group-btn, .mt-reload-btn, .ping-block-buttons > button):active:not(:disabled) {
+            transform: scale(.965);
+            transition: transform .08s ease;
+        }
+    }
+    :is(.btn-settings-icon, .core-refresh-button, .settings-hwid-copy, .settings-hwid-generate, .modal-close, .theme-toggle-btn, .rt-import-export-btn, .optiray-select-trigger):active:not(:disabled) {
+        background-color: color-mix(in srgb, var(--focus-color) 14%, var(--ui-control-bg)) !important;
+    }
+
+    /* 10. Mobile phone layout polish (<=760px): prevent iOS auto-zoom, crisp spacing & unified controls. */
+    @media (max-width: 760px) {
+        #router_dns_modal .dns-sticky-top > .modal-header {
+            display: flex !important;
+            align-items: center !important;
+            padding: 10px 12px !important;
+            border-bottom: 1px solid var(--line) !important;
+        }
+        #router_dns_modal#router_dns_modal#router_dns_modal .dns-sticky-top .modal-title {
+            align-self: flex-start !important;
+            margin: 0 !important;
+            text-align: left !important;
+            font-size: 15px !important;
+            line-height: 20px !important;
+            font-weight: 600 !important;
+        }
+        #router_dns_modal .dns-sticky-top .dns-subtitle {
+            font-size: 12px !important;
+            line-height: 18px !important;
+            margin: 0 !important;
+        }
+        #router_dns_modal .dns-sticky-top .dns-toolbar {
+            display: grid !important;
+            grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+            gap: 4px !important;
+            padding: 8px 12px !important;
+        }
+        #router_dns_modal .dns-sticky-top .dns-toolbar > button {
+            justify-content: center !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            padding: 0 4px !important;
+            gap: 6px !important;
+            font-size: 14px !important;
+            white-space: nowrap;
+        }
+        #router_dns_modal .dns-sticky-top .dns-transit-label {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            min-height: 36px !important;
+            gap: 10px !important;
+        }
+        #router_dns_modal .dns-sticky-top #dns_transit { margin: 0 !important; }
+        @media (max-width: 369px) {
+            #router_dns_modal .dns-sticky-top .dns-toolbar {
+                grid-template-columns: max-content minmax(0,1fr) !important;
+            }
+            #router_dns_modal .dns-sticky-top .dns-transit-label { grid-column: 1; }
+            #router_dns_modal .dns-sticky-top .dns-toolbar > button:first-child { justify-content: flex-start !important; }
+        }
+        :is(#server_search, #mt_group_search, #xr_group_search, .setting-input, .sub-url-input, .mt-rule-input, .rt-rule-input, textarea) {
+            font-size: 16px !important;
+        }
+        .header-top {
+            padding: 12px !important;
+            border-radius: var(--skin-panel, 14px) !important;
+        }
+        .server-browser-toolbar > .optiray-select-trigger {
+            height: 40px !important;
+            min-height: 40px !important;
+            border-radius: var(--skin-radius, 10px) !important;
+            padding-inline: clamp(4px, 10vw - 28px, 10px) !important;
+            box-sizing: border-box !important;
+        }
+        #server_results_count { flex-shrink: 0 !important; }
+        .server-browser-toolbar > .server-view-switch {
+            height: 40px !important;
+            border-radius: var(--skin-radius, 10px) !important;
+        }
+        .subs-header-actions {
+            gap: 6px !important;
+        }
+        #servers_container .sub-header .ping-block-buttons {
+            --ping-button-width: 34px;
+            height: 34px !important;
+            min-height: 34px !important;
+            padding: 2px !important;
+            background: var(--surface) !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 999px !important;
+            overflow: hidden !important;
+            box-sizing: border-box !important;
+        }
+        #servers_container .sub-header .ping-block-buttons > button {
+            height: 28px !important;
+            min-height: 28px !important;
+            max-height: 28px !important;
+            width: var(--ping-button-width) !important;
+            min-width: var(--ping-button-width) !important;
+            border-radius: 999px !important;
+        }
+        #servers_container .sub-section {
+            border-radius: var(--skin-panel, 14px) !important;
+        }
+        #servers_container .sub-header .sub-title {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            min-width: 0 !important;
+            flex-wrap: nowrap !important;
+        }
+        #servers_container .sub-header .sub-title > span:not(.sub-count):not(.stale-badge):not(.hwid-badge) {
+            min-width: 0 !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+        }
+        #servers_container .sub-header .sub-title > .sub-count {
+            position: static !important;
+            margin-left: auto !important;
+            flex: 0 0 auto !important;
+            white-space: nowrap !important;
+        }
+        #settings_modal .settings-sidebar .settings-nav-item {
+            white-space: nowrap !important;
+            flex: 0 0 auto !important;
+        }
+    }
+}
