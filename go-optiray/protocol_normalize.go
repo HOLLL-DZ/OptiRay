@@ -90,7 +90,7 @@ func compositeServer(cfg Object) Object {
 	s := serverFromOutbound(name, host, port, "balancer", "balancer", "tls", nil, "JSON")
 	s["composite"] = true
 	s["candidates_count"] = count
-	s["composite_data"] = Object{"outbounds": outbounds, "balancers": balancers, "dns": cfg["dns"], "observatory": cfg["observatory"], "routing_extra_rules": rules, "routing_domainStrategy": first(str(rt["domainStrategy"]), "IPIfNonMatch"), "routing_domainMatcher": first(str(rt["domainMatcher"]), "hybrid")}
+	s["composite_data"] = Object{"outbounds": outbounds, "balancers": balancers, "dns": cfg["dns"], "observatory": cfg["observatory"], "burstObservatory": cfg["burstObservatory"], "routing_extra_rules": rules, "routing_domainStrategy": first(str(rt["domainStrategy"]), "IPIfNonMatch"), "routing_domainMatcher": first(str(rt["domainMatcher"]), "hybrid")}
 	s["sid"] = serverID(s)
 	return s
 }

@@ -282,7 +282,7 @@ func xrayConfig(server, data Object, port int) (Object, error) {
 	rt := Object{"domainStrategy": first(str(routing["domainStrategy"]), "IPIfNonMatch")}
 	extra := []any{}
 	if boolean(server["composite"]) {
-		cd := obj(server["composite_data"])
+		cd := optimizedCompositeData(obj(server["composite_data"]))
 		outbounds = list(cd["outbounds"])
 		balancers := list(cd["balancers"])
 		if len(balancers) > 0 {
@@ -299,7 +299,7 @@ func xrayConfig(server, data Object, port int) (Object, error) {
 				}
 			}
 		}
-		for _, k := range []string{"observatory", "dns"} {
+		for _, k := range []string{"observatory", "burstObservatory", "dns"} {
 			if cd[k] != nil {
 				cfg[k] = cd[k]
 			}
