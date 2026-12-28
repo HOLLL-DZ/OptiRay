@@ -70,6 +70,13 @@ func (g *keeneticPolicyGuard) read(path string, out any) error {
 }
 
 func (g *keeneticPolicyGuard) load() (policyScope, error) {
+	if g.required && g.runCLI != nil {
+		scopes, err := g.loadCLI()
+		if err == nil {
+			g.source = "cli"
+		}
+		return scopes, err
+	}
 	s, err := g.loadHTTP()
 	if err == nil {
 		g.source = "http"

@@ -329,6 +329,7 @@ func xrayConfig(server, data Object, port int) (Object, error) {
 	if !existing["blocked"] {
 		outbounds = append(outbounds, Object{"protocol": "blackhole", "tag": "blocked"})
 	}
+	outbounds = normalizeXICMPOutbounds(outbounds)
 	rules := xrayRules(routing, tag, key)
 	fallback := Object{"type": "field", "inboundTag": []any{"proxy0"}, key: tag}
 	if boolean(routing["enabled"]) && boolean(routing["direct_default"]) {
