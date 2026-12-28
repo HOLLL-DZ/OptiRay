@@ -1,5 +1,5 @@
 Package: optiray
-Version: 1.0.27-1
+Version: 1.0.28-1
 Architecture: aarch64-3.10
 Maintainer: HOLLL-DZ
 Section: net
@@ -7,15 +7,15 @@ Priority: optional
 Depends: curl, ca-bundle, wget-ssl, iptables, ip-full
 License: GPL-3.0
 Homepage: https://github.com/HOLLL-DZ/OptiRay
-Installed-Size: 21417415
+Installed-Size: 21418069
 Description: Go manager for Xray, Hysteria and OptiRout on Keenetic
-Filename: optiray_1.0.27-1_aarch64-3.10.ipk
-Size: 9172257
-MD5Sum: d28979e82a64a266aa1e0f6984d80a91
-SHA256sum: e68ee2e41ee963995ccc660dee4fcfaeff94d17bdfb77dac55380c06edf5d2e9
+Filename: optiray_1.0.28-1_aarch64-3.10.ipk
+Size: 9175158
+MD5Sum: 0cef044e549745b6140f64c6f23bc85c
+SHA256sum: 640799cd44720d6530d7ec655cb6132fa7f329de38862cb6dedd1847f4cebb31
 
 Package: optiray
-Version: 1.0.27-1
+Version: 1.0.28-1
 Architecture: mipsel-3.4
 Maintainer: HOLLL-DZ
 Section: net
@@ -23,10 +23,10 @@ Priority: optional
 Depends: curl, ca-bundle, wget-ssl, iptables, ip-full
 License: GPL-3.0
 Homepage: https://github.com/HOLLL-DZ/OptiRay
-Installed-Size: 23580166
+Installed-Size: 23646356
 Description: Go manager for Xray, Hysteria and OptiRout on Keenetic
-Filename: optiray_1.0.27-1_mipsel-3.4.ipk
-Size: 8930019
-MD5Sum: 7e50b0bdec221f1765c16bee86ba583a
-SHA256sum: 8bb56589c008807c91bf6e7e62e052e90cfe97f9c516f2374ea2187c1f88f47e
+Filename: optiray_1.0.28-1_mipsel-3.4.ipk
+Size: 8930517
+MD5Sum: 20997691105da035a05bf3a7f6ba722e
+SHA256sum: ea534cacfc32e40f1994d17d9c0d92d16888603dca2a693a705b8529aff0ab68
 
